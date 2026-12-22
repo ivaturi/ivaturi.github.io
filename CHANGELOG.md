@@ -2,6 +2,17 @@
 
 Newest first. Each entry carries the stakeholder summary that also goes in the GitHub Release.
 
+## 0.1.1 · Bora (2026-12-22)
+
+**What's new for you**
+
+- Bora is on the page, among the apps that are ready.
+- Fika, Fairbairn, Bora, Spark lab and Note Quest show without being tagged. A tag is only needed to add a new app, or to move Spark lab or Note Quest up when they're ready.
+
+**Known gaps**
+
+- The tags are tested with made-up replies from GitHub; no repository is tagged yet.
+
 ## 0.1.0 · A plain list (2026-12-22)
 
 **What's new for you**
