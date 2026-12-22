@@ -15,7 +15,8 @@ One place to open any of Abhi's apps from.
 1. One tap to any app. *(Device: phone)*
 2. Everything fits one phone screen. *(Device: phone)*
 3. Quiet: paper, ink and type. No cards, icons or badges. *(Same look as Fika and Fairbairn)*
-4. Each app keeps its own look; the launchpad doesn't imitate them.
+4. Small type, all lowercase; the app name in bold. *(Abhi, 2026-12-22)*
+5. Each app keeps its own look; the launchpad doesn't imitate them.
 
 ## Persona
 
