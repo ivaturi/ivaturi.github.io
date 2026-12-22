@@ -22,9 +22,16 @@ span { display: block; margin-top: .1rem; font-size: .9rem; color: var(--soft); 
 a:active b { color: var(--accent); }
 @media (hover: hover) { a:hover b { color: var(--accent); } }
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+/* Apps that aren't ready: still a tap away, but nothing in ink or bold. To promote one, move its line up. */
+h2 { margin-top: clamp(2rem, 8vh, 4.5rem); font-size: .85rem; font-weight: 400; color: var(--soft); }
+.making { margin-top: .6rem; }
+.making b { font-weight: 400; color: var(--soft); }
+
 /* Small phones: keep all of it on one screen. */
 @media (max-height: 640px) {
   main { padding-top: calc(1.5rem + env(safe-area-inset-top)); padding-bottom: 1rem; }
   ul { margin-top: 1rem; }
+  h2 { margin-top: 1.2rem; }
+  .making { margin-top: .2rem; }
   a { padding: .7rem 0; }
 }

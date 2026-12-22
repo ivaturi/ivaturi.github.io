@@ -6,7 +6,8 @@ Newest first. Each entry carries the stakeholder summary that also goes in the G
 
 **What's new for you**
 
-- One page with Fika, Fairbairn, Spark lab and Note Quest. Tap a name to open it.
+- One page with Fika and Fairbairn. Tap a name to open it.
+- Spark lab and Note Quest sit apart, muted, under "in the making". They still open.
 - It has its own icon for the Home Screen.
 
 **What we're testing**
