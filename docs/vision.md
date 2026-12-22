@@ -1,0 +1,32 @@
+# Launchpad: vision, principles and persona
+
+Draft, not yet accepted by the product owner.
+
+## Vision
+
+One place to open any of Abhi's apps from.
+
+**What it is:** a plain list on the phone, each app's name and one line on what it is.
+
+**What it isn't:** a dashboard, a portfolio or a server app. It keeps no data.
+
+## Principles
+
+1. One tap to any app. *(Device: phone)*
+2. Everything fits one phone screen. *(Device: phone)*
+3. Quiet: paper, ink and type. No cards, icons or badges. *(Same look as Fika and Fairbairn)*
+4. Each app keeps its own look; the launchpad doesn't imitate them.
+
+## Persona
+
+| Field | Abhi |
+| --- | --- |
+| Who | Product owner of the apps, and their user |
+| Device | Phone |
+| Goal | Open the right app without hunting for it |
+| Turn-offs | Gamified, noisy screens |
+| How we learn | Uses it for about a week, then writes two lines: what stuck, what grated |
+
+## Release 0.1
+
+Hypothesis: with one page on the Home Screen, Abhi opens the apps from it instead of from separate icons or bookmarks.
