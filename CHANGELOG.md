@@ -2,6 +2,21 @@
 
 Newest first. Each entry carries the stakeholder summary that also goes in the GitHub Release.
 
+## 0.3.0 · Groups in the margin, and Flux (2026-12-22)
+
+**What's new for you**
+
+- The group names sit in their own column on the left and the apps form one list on the right, under a larger title, so title, group and app no longer look alike.
+- Flux is on the page, under "how things work".
+
+**What we're testing**
+
+- Can you tell at a glance what is a group and what is an app?
+
+**Known gaps**
+
+- Flux's own page wasn't online when this was released, so its link gave a "not found" page until it was.
+
 ## 0.2.0 · Groups (2026-12-22)
 
 **What's new for you**

@@ -64,10 +64,11 @@
       groups.get(app.group).push(app);
     }
     if (loose.length) groups.set(NO_GROUP, [...(groups.get(NO_GROUP) || []), ...loose]);
-    place.replaceChildren(...[...groups].filter(([, list]) => list.length).flatMap(([name, list]) => {
-      const ul = el("ul");
+    place.replaceChildren(...[...groups].filter(([, list]) => list.length).map(([name, list]) => {
+      const section = el("section"), ul = el("ul");
       ul.append(...list.map(row));
-      return [el("h2", name), ul];
+      section.append(el("h2", name), ul);
+      return section;
     }));
   }
 
