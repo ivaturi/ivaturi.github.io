@@ -6,6 +6,7 @@
 // Name = the repository's name, line = its description, link = /<repository>/ on this site.
 // The groups in index.html are the starting point. A tagged repository is added to them, or, if it is
 // already there, takes the place its tags say (and its description, when it has one).
+// The dot after a name: green and filled when the app holds a gist token here, red and hollow when not (see markSynced).
 // The last answer from GitHub is kept in this browser, so the page opens at once and works offline.
 (function () {
   const ASK = "https://api.github.com/search/repositories?per_page=100&q=user:ivaturi+topic:launchpad";
@@ -70,7 +71,35 @@
       section.append(el("h2", name), ul);
       return section;
     }));
+    markSynced();
   }
+
+  // Every app on this site keeps its token under "<repo>.gist.token" in storage this page shares with it.
+  // Only whether one is there is looked at: it is never kept, shown or sent. An app with its own icon on an
+  // iPhone's Home Screen has storage of its own there, which this page can't see.
+  function hasToken(repo) {
+    try { return !!localStorage.getItem(repo + ".gist.token"); } catch (e) { return false; }
+  }
+  function markSynced() {
+    for (const a of place.querySelectorAll("a")) {
+      const name = a.querySelector("b");
+      const on = hasToken(decodeURIComponent(a.getAttribute("href")).replace(/\//g, ""));
+      let dot = name.querySelector("u");
+      if (!dot) {
+        dot = el("u");
+        dot.setAttribute("role", "img");
+        name.append(dot);
+      }
+      dot.className = on ? "on" : "";
+      dot.setAttribute("aria-label", on ? "connected to your gist" : "not connected to your gist");
+    }
+  }
+
+  markSynced();
+  // Coming back from an app, where a token may have been added or removed.
+  addEventListener("pageshow", markSynced);
+  addEventListener("storage", markSynced);
+  document.addEventListener("visibilitychange", markSynced);
 
   let kept = null;
   try { kept = localStorage.getItem(KEY); if (kept) show(merge(JSON.parse(kept))); } catch (e) { kept = null; }

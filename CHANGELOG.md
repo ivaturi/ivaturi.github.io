@@ -2,6 +2,22 @@
 
 Newest first. Each entry carries the stakeholder summary that also goes in the GitHub Release.
 
+## 0.4.0 · A quiet sync dot (2026-12-22)
+
+**What's new for you**
+
+- A small dot after each app's name: green and filled when the app is connected to your gist on this device, red and hollow when it isn't.
+
+**What we're testing**
+
+- Do you notice an app that isn't syncing, without the dots getting in the way?
+
+**Known gaps**
+
+- A green dot says that a token is saved, not that the last sync worked.
+- On an iPhone, an app opened from its own Home Screen icon keeps its token apart from the launchpad, so the dot only speaks for apps opened from here.
+- An app that doesn't sync at all would show red. All six apps sync today.
+
 ## 0.3.1 · Circuits (2026-12-22)
 
 **What's new for you**

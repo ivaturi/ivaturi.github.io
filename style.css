@@ -2,7 +2,7 @@
   font-family: "Inter"; font-weight: 100 900; font-display: swap;
   src: url("fonts/inter-latin-wght-normal.woff2") format("woff2");
 }
-:root { --paper: #f6f5f1; --ink: #1b1b1b; --soft: #6f6d68; --accent: #c0392b; }
+:root { --paper: #f6f5f1; --ink: #1b1b1b; --soft: #6f6d68; --accent: #c0392b; --synced: #3d8b57; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
   background: var(--paper); color: var(--ink);
@@ -25,6 +25,9 @@ span { display: block; text-wrap: balance; margin-top: .1rem; font-size: .9rem; 
 /* An app that isn't ready: still a tap away, but not in ink or bold, and it says so. */
 .making b { font-weight: 400; color: var(--soft); }
 i { margin-left: .6rem; font-size: .8rem; font-style: normal; font-weight: 400; color: var(--soft); }
+/* Sync: red and hollow until the app holds a gist token on this device, then green and filled. */
+u { display: inline-block; width: 6px; height: 6px; margin-left: .5rem; border: 1px solid var(--accent); border-radius: 50%; vertical-align: 2.5px; }
+u.on { border-color: var(--synced); background: var(--synced); }
 a:active b { color: var(--accent); }
 @media (hover: hover) { a:hover b { color: var(--accent); } }
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
