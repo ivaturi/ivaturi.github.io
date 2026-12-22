@@ -2,6 +2,12 @@
 
 Newest first. Each entry carries the stakeholder summary that also goes in the GitHub Release.
 
+## 0.1.3 · Only what's ready (2026-12-22)
+
+**What's new for you**
+
+- Spark lab and Note Quest are off the page for now, and so is the "in the making" heading. Both apps are still online at their own addresses. Tag either one `launchpad` to bring it back.
+
 ## 0.1.2 · Agora (2026-12-22)
 
 **What's new for you**
