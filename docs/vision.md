@@ -18,6 +18,7 @@ One place to open any of Abhi's apps from.
 4. Small type, all lowercase; the app name in bold. *(Abhi, 2026-12-22)*
 5. Each app keeps its own look; the launchpad doesn't imitate them.
 6. The repositories say what shows: a tag adds or promotes an app, with no edit here. *(Abhi, 2026-12-22)*
+7. An app's line is its own tagline, word for word, in lowercase. *(Abhi, 2026-12-22)*
 
 ## Persona
 
