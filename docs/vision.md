@@ -1,6 +1,6 @@
 # Launchpad: vision, principles and persona
 
-Draft, not yet accepted by the product owner.
+Written by Claude from what the product owner chose on 2026-12-22; not yet reviewed line by line.
 
 ## Vision
 

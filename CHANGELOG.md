@@ -2,7 +2,7 @@
 
 Newest first. Each entry carries the stakeholder summary that also goes in the GitHub Release.
 
-## 0.1.0 · A plain list (unreleased)
+## 0.1.0 · A plain list (2026-12-22)
 
 **What's new for you**
 
