@@ -1,49 +1,74 @@
-// Fills the two lists from GitHub topics, so adding or promoting an app needs no change here:
-//   launchpad                    the app shows, as ready
-//   launchpad + in-the-making    it shows in the second list instead
+// Fills the groups from GitHub topics, so adding or promoting an app needs no change here:
+//   launchpad                    the app shows
+//   launchpad-<group>            in this group, e.g. launchpad-languages or launchpad-how-things-work;
+//                                a group that isn't on the page yet is added at the end
+//   in-the-making                muted, until the topic is removed
 // Name = the repository's name, line = its description, link = /<repository>/ on this site.
-// The lists in index.html are the starting point. A tagged repository is added to them, or, if it is
+// The groups in index.html are the starting point. A tagged repository is added to them, or, if it is
 // already there, takes the place its tags say (and its description, when it has one).
 // The last answer from GitHub is kept in this browser, so the page opens at once and works offline.
 (function () {
   const ASK = "https://api.github.com/search/repositories?per_page=100&q=user:ivaturi+topic:launchpad";
   const KEY = "launchpad.apps.v1";
+  const NO_GROUP = "more";
+  const place = document.getElementById("groups");
 
+  const groupOf = topics => {
+    const t = topics.find(t => t.startsWith("launchpad-"));
+    return t ? t.slice("launchpad-".length).replace(/-/g, " ") : "";
+  };
   const toApps = repos => repos
     .sort((a, b) => a.created_at.localeCompare(b.created_at))
-    .map(r => ({ repo: r.name, line: r.description || "", making: r.topics.includes("in-the-making") }));
+    .map(r => ({ repo: r.name, line: r.description || "", making: r.topics.includes("in-the-making"), group: groupOf(r.topics) }));
+
+  function el(tag, text) {
+    const e = document.createElement(tag);
+    if (text) e.textContent = text;
+    return e;
+  }
 
   function row(app) {
-    const li = document.createElement("li"), a = document.createElement("a");
-    const name = document.createElement("b"), line = document.createElement("span");
+    const li = el("li"), a = el("a"), name = el("b", app.repo.replace(/-/g, " ").toLowerCase());
     a.href = "/" + encodeURIComponent(app.repo) + "/";
-    name.textContent = app.repo.replace(/-/g, " ").toLowerCase();
-    line.textContent = app.line.toLowerCase();
+    if (app.making) { li.className = "making"; name.append(el("i", "in the making")); }
     a.append(name);
-    if (app.line) a.append(line);
+    if (app.line) a.append(el("span", app.line.toLowerCase()));
     li.append(a);
     return li;
   }
 
-  function show(apps) {
-    const making = apps.filter(a => a.making);
-    document.getElementById("ready").replaceChildren(...apps.filter(a => !a.making).map(row));
-    document.getElementById("making").replaceChildren(...making.map(row));
-    document.getElementById("making-title").hidden = !making.length;
-  }
-
   // The apps written in index.html, read before anything is replaced.
-  const read = (id, making) => [...document.querySelectorAll("#" + id + " a")].map(a => ({
-    repo: a.getAttribute("href").replace(/\//g, ""), line: a.querySelector("span").textContent, making }));
-  const written = [...read("ready", false), ...read("making", true)];
+  const written = [...place.querySelectorAll("ul")].flatMap(ul => [...ul.querySelectorAll("li")].map(li => ({
+    repo: li.querySelector("a").getAttribute("href").replace(/\//g, ""),
+    line: li.querySelector("span").textContent,
+    making: li.classList.contains("making"),
+    group: ul.previousElementSibling.textContent })));
 
   function merge(tagged) {
-    const find = repo => tagged.find(t => t.repo === repo);
     const known = new Set(written.map(w => w.repo));
     return [
-      ...written.map(w => { const t = find(w.repo); return t ? { repo: w.repo, line: t.line || w.line, making: t.making } : w; }),
+      ...written.map(w => {
+        const t = tagged.find(t => t.repo === w.repo);
+        return t ? { repo: w.repo, line: t.line || w.line, making: t.making, group: t.group || w.group } : w;
+      }),
       ...tagged.filter(t => !known.has(t.repo)),
     ];
+  }
+
+  function show(apps) {
+    const groups = new Map(written.map(w => [w.group, []]));   // keeps the page's own order of groups
+    const loose = [];
+    for (const app of apps) {
+      if (!app.group) { loose.push(app); continue; }
+      if (!groups.has(app.group)) groups.set(app.group, []);
+      groups.get(app.group).push(app);
+    }
+    if (loose.length) groups.set(NO_GROUP, [...(groups.get(NO_GROUP) || []), ...loose]);
+    place.replaceChildren(...[...groups].filter(([, list]) => list.length).flatMap(([name, list]) => {
+      const ul = el("ul");
+      ul.append(...list.map(row));
+      return [el("h2", name), ul];
+    }));
   }
 
   let kept = null;

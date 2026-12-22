@@ -6,7 +6,7 @@ Written by Claude from what the product owner chose on 2026-12-22; not yet revie
 
 One place to open any of Abhi's apps from.
 
-**What it is:** a plain list on the phone, each app's name and one line on what it is.
+**What it is:** a plain list on the phone, grouped by subject, each app's name and one line on what it is.
 
 **What it isn't:** a dashboard, a portfolio or a server app. It keeps nothing but a copy of the app list.
 
@@ -19,6 +19,7 @@ One place to open any of Abhi's apps from.
 5. Each app keeps its own look; the launchpad doesn't imitate them.
 6. The repositories say what shows: a tag adds or promotes an app, with no edit here. *(Abhi, 2026-12-22)*
 7. An app's line is its own tagline, word for word, in lowercase. *(Abhi, 2026-12-22)*
+8. Apps are grouped by subject; readiness shows on the app, not as a group. *(Abhi, 2026-12-22)*
 
 ## Persona
 

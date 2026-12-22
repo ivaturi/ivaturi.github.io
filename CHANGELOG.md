@@ -2,6 +2,22 @@
 
 Newest first. Each entry carries the stakeholder summary that also goes in the GitHub Release.
 
+## 0.2.0 · Groups (2026-12-22)
+
+**What's new for you**
+
+- The apps are grouped by subject: languages (Fika, Bora), how things work (Agora) and books (Fairbairn).
+- An app that isn't ready will sit in its own group, muted and marked "in the making", instead of in a section at the bottom.
+- A tag can name the group, such as `launchpad-languages`.
+
+**What we're testing**
+
+- As more apps arrive, can you still find the right one at a glance?
+
+**Known gaps**
+
+- The tags are tested with made-up replies from GitHub; no repository is tagged yet.
+
 ## 0.1.3 · Only what's ready (2026-12-22)
 
 **What's new for you**
