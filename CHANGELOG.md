@@ -2,6 +2,12 @@
 
 Newest first. Each entry carries the stakeholder summary that also goes in the GitHub Release.
 
+## 0.1.2 · Agora (2026-12-22)
+
+**What's new for you**
+
+- Agora is on the page, among the apps that are ready. It shows without being tagged.
+
 ## 0.1.1 · Bora (2026-12-22)
 
 **What's new for you**
