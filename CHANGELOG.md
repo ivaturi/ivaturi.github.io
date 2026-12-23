@@ -24,6 +24,7 @@ Newest first. Each entry carries the stakeholder summary that also goes in the G
 - What you set aside stays on this device only until you connect again. Clearing the browser's data clears it too; what had synced is still in your gists.
 - The code keeps a child out. It isn't a lock against someone who knows their way around a browser.
 - A newly connected app syncs when you next open it.
+- "add it to mine" keeps everything finished on either side. Where only one can stand, such as an edited book, the level in Fika or your place in a lesson, the newest wins.
 - The question covers all the apps you connect in one go. To choose app by app, connect them one at a time.
 - The apps don't ask it themselves yet: connecting inside an app still adds the two together.
 - Checked in a simulated phone and iPad only, with a made-up GitHub.

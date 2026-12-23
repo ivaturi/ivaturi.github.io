@@ -210,7 +210,7 @@
     return [
       lead("there's progress on this device."),
       note(`${inWords(list)} ${list.length === 1 ? "has" : "have"} something here that isn't in your gist. what should happen to it?`),
-      ...choice("add it to mine", "keeps both.", false),
+      ...choice("add it to mine", "keeps both. where they clash, the newest wins.", false),
       ...choice("leave it out", "clears it here, and uses what's saved.", true)];
   };
 
