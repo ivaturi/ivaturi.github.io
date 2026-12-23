@@ -182,7 +182,8 @@
       if (!last.day) { if (tag) tag.remove(); continue; }
       if (!tag) { tag = el("time"); a.querySelector("b").append(tag); }
       tag.dateTime = last.time ? new Date(last.time).toISOString() : last.day;
-      tag.textContent = inWords(last) + (known && known.newer ? " · " + NEWER[known.newer] : "");
+      tag.textContent = inWords(last);
+      if (known && known.newer) tag.append(" ", el("mark", NEWER[known.newer]));
       tag.setAttribute("aria-label", "last updated " + tag.textContent);
     }
   }

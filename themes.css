@@ -1,0 +1,20 @@
+/* The themes: their fonts and colors, and nothing about any page, so that other pages on this site can use them too. */
+@font-face {
+  font-family: "Inter"; font-weight: 100 900; font-display: swap;
+  src: url("fonts/inter-latin-wght-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Fraunces"; font-weight: 100 900; font-display: swap;
+  src: url("fonts/fraunces-latin-opsz-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Fraunces"; font-weight: 100 900; font-style: italic; font-display: swap;
+  src: url("fonts/fraunces-latin-opsz-italic.woff2") format("woff2");
+}
+:root { --title: "Fraunces", Georgia, serif; --text: "Inter", -apple-system, "Helvetica Neue", sans-serif; }
+/* The themes, each light and dark. accent: the title's full stop, not connected, and what you touch. synced: connected. mark: the highlighter.
+   theme.js puts data-theme and data-mode on the page; the samples in settings carry their own. */
+:root, [data-theme=autumn] { --paper: #f3e3cf; --ink: #3b1a12; --soft: #7a4e3e; --accent: #b8391f; --synced: #5c6b2f; --mark: #e39a3b80; --grain: .5; color-scheme: light; }
+[data-theme=autumn][data-mode=dark] { --paper: #4a1f18; --ink: #f8e6cf; --soft: #dcb79d; --accent: #f58f42; --synced: #b9c96c; --mark: #e39a3b55; --grain: .3; color-scheme: dark; }
+[data-theme=ocean] { --paper: #d9eae8; --ink: #0f3440; --soft: #3f626d; --accent: #b93a25; --synced: #1c7560; --mark: #f3d08ab0; --grain: .5; color-scheme: light; }
+[data-theme=ocean][data-mode=dark] { --paper: #0f2e3d; --ink: #e6f2ee; --soft: #a6c3c7; --accent: #ff8069; --synced: #6fd0a5; --mark: #3f8fa080; --grain: .3; color-scheme: dark; }

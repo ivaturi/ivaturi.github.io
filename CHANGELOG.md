@@ -2,6 +2,27 @@
 
 Newest first. Each entry carries the stakeholder summary that also goes in the GitHub Release.
 
+## 0.9.0 · Autumn and ocean, light and dark (2026-12-23)
+
+**What's new for you**
+
+- A new look: a warmer typeface for the title and the app names, on colored paper.
+- Two themes, in settings at the foot of the page: autumn, which it opens with, and ocean.
+- Each has a light and a dark side. Switch by the title. Until you do, it follows your device.
+- "newer here", "newer in gist" and "new in both" are highlighted.
+
+**What we're testing**
+
+- Does the launchpad feel like yours, and is it still as quick to find an app?
+
+**Known gaps**
+
+- The apps keep their own look, so opening one from the dark side can be bright.
+- The theme and the switch are kept on each device, not in your gist.
+- The Home Screen icon still has the old colors.
+- On phones shorter than about 780 points, the lines at the foot need a scroll.
+- Checked in a simulated phone and iPad only.
+
 ## 0.8.0 · Minutes and hours (2026-12-23)
 
 **What's new for you**

@@ -33,6 +33,10 @@ The line at the foot of the page opens `#sync` (`sync.js`). It connects apps by 
 
 A new app fits in if it keeps everything in `localStorage`, under names that start with `<repository>.`, and finds its gist from the token alone.
 
+## Themes
+
+`theme.js` puts `data-theme` (autumn or ocean) and `data-mode` (light or dark) on the page, and `themes.css` has the fonts and the colors for each. The choice is kept in `launchpad.look.v1`. For another theme, add its light and dark colors to `themes.css`, its name to `THEMES`, and a button in `#settings` in `index.html`.
+
 ## Release notes
 
 The version at the foot of the page opens `#versions`: the "What's new for you" part of every entry in `CHANGELOG.md` (`versions.js`). For a release, add an entry and change the version everywhere it appears in `index.html`.
@@ -47,4 +51,4 @@ After it, "newer here", "newer in gist" or "new in both": `Connect.newer` in `co
 
 A new app gets this by using those names. An app with neither shows nothing.
 
-MIT, see [LICENSE](LICENSE). The Inter font has [its own licence](fonts/Inter-OFL.txt).
+MIT, see [LICENSE](LICENSE). The fonts have their own licences: [Inter](fonts/Inter-OFL.txt), [Fraunces](fonts/Fraunces-OFL.txt).
