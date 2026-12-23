@@ -8,13 +8,13 @@ One place to open any of Abhi's apps from.
 
 **What it is:** a plain list on the phone, grouped by subject, each app's name and one line on what it is.
 
-**What it isn't:** a dashboard, a portfolio or a server app. It keeps nothing but a copy of the app list.
+**What it isn't:** a dashboard, a portfolio or a server app. It keeps nothing but a copy of the app list and when each gist last changed.
 
 ## Principles
 
 1. One tap to any app. *(Device: phone)*
 2. Everything fits one phone screen. *(Device: phone)*
-3. Quiet: paper, ink and type. No cards, icons or badges, except the small sync dot. *(Same look as Fika and Fairbairn; dot: Abhi, 2026-12-22)*
+3. Quiet: paper, ink and type. No cards, icons or badges, except the small sync dot and the day you last changed something. *(Same look as Fika and Fairbairn; dot: Abhi, 2026-12-22; day: Abhi, 2026-12-23)*
 4. Small type, all lowercase; the app name in bold. *(Abhi, 2026-12-22)*
 5. Each app keeps its own look; the launchpad doesn't imitate them.
 6. The repositories say what shows: a tag adds or promotes an app, with no edit here. *(Abhi, 2026-12-22)*

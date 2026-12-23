@@ -9,10 +9,10 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=0.5.0">
 </head>
 <body>
-<main>
+<main id="home">
 <h1>launchpad</h1>
 <div id="groups">
 <section>
@@ -37,7 +37,13 @@
 </ul>
 </section>
 </div>
+<footer><a href="#versions"><span id="version">0.5.0</span><span>release notes &nbsp;→</span></a></footer>
 </main>
-<script src="launchpad.js"></script>
+<main id="versions" hidden>
+<header><h2>versions</h2><a href="#">close</a></header>
+<div id="log"></div>
+</main>
+<script src="launchpad.js?v=0.5.0"></script>
+<script src="versions.js?v=0.5.0"></script>
 </body>
 </html>

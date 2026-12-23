@@ -2,6 +2,26 @@
 
 Newest first. Each entry carries the stakeholder summary that also goes in the GitHub Release.
 
+## 0.5.0 · Last updated (2026-12-23)
+
+**What's new for you**
+
+- Each app shows when you last changed something in it: today, yesterday, 3 days ago, then the date.
+- For a connected app that is when its gist last changed, or a newer change on this device. For one that isn't connected, it is the last change on this device.
+- An app you haven't used yet shows nothing.
+- The version at the foot of the page opens these release notes, laid out as in your other apps.
+
+**What we're testing**
+
+- Can you tell at a glance which apps you've been in lately?
+
+**Known gaps**
+
+- To ask when your gists last changed, the launchpad now sends the token your apps saved on this device to GitHub, and nowhere else.
+- On an iPhone, changes made in an app opened from its own Home Screen icon show only once that app has synced, and only if it is also connected here.
+- If you use Fika or Fairbairn on two devices at the same time, a sync can now and then rewrite the gist without a new change, and the day moves with it.
+- Checked in a simulated phone and iPad only.
+
 ## 0.4.0 · A quiet sync dot (2026-12-22)
 
 **What's new for you**

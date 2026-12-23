@@ -23,6 +23,19 @@ The apps written in `index.html` show even without a tag, in the group they are 
 
 ## The sync dot
 
-The dot after a name is green and filled when the app has a gist token on this device, red and hollow when not: `launchpad.js` looks for `<repository>.gist.token` in the storage the apps share with this page. A new app turns green by keeping its token under that name. The token itself is never kept, shown or sent.
+The dot after a name is green and filled when the app has a gist token on this device, red and hollow when not: `launchpad.js` looks for `<repository>.gist.token` in the storage the apps share with this page. A new app turns green by keeping its token under that name. The token is sent only to GitHub (see below), and never shown or kept anywhere else.
+
+## Release notes
+
+The version at the foot of the page opens `#versions`: the "What's new for you" part of every entry in `CHANGELOG.md` (`versions.js`). For a release, add an entry and change the version everywhere it appears in `index.html`.
+
+## Last updated
+
+The day after the dot is the later of two:
+
+- when the app's gist last changed. `launchpad.js` asks GitHub for the list of gists with the app's own token, and finds the one in `<repository>.gist.id`. The times are kept in this browser, so they also show offline.
+- the newest day in the app's own record, `<repository>.progress.v<n>` or `<repository>.data.v<n>`. If its entries carry `updatedAt`, only that counts; otherwise every date in it does, except ones still to come.
+
+A new app gets its day by using those names. An app with neither shows no day.
 
 MIT, see [LICENSE](LICENSE). The Inter font has [its own licence](fonts/Inter-OFL.txt).

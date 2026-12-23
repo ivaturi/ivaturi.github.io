@@ -7,6 +7,7 @@
 // The groups in index.html are the starting point. A tagged repository is added to them, or, if it is
 // already there, takes the place its tags say (and its description, when it has one).
 // The dot after a name: green and filled when the app holds a gist token here, red and hollow when not (see markSynced).
+// The day after the dot: when you last changed something in the app (see markUpdated).
 // The last answer from GitHub is kept in this browser, so the page opens at once and works offline.
 (function () {
   const ASK = "https://api.github.com/search/repositories?per_page=100&q=user:ivaturi+topic:launchpad";
@@ -71,19 +72,19 @@
       section.append(el("h2", name), ul);
       return section;
     }));
-    markSynced();
+    mark();
   }
 
   // Every app on this site keeps its token under "<repo>.gist.token" in storage this page shares with it.
-  // Only whether one is there is looked at: it is never kept, shown or sent. An app with its own icon on an
-  // iPhone's Home Screen has storage of its own there, which this page can't see.
-  function hasToken(repo) {
-    try { return !!localStorage.getItem(repo + ".gist.token"); } catch (e) { return false; }
-  }
+  // It is sent only to GitHub, to ask when the gists last changed (see askGists), and never kept elsewhere or shown.
+  // An app with its own icon on an iPhone's Home Screen has storage of its own there, which this page can't see.
+  const stored = key => { try { return localStorage.getItem(key); } catch (e) { return null; } };
+  const tokenOf = repo => stored(repo + ".gist.token");
+  const repoOf = a => decodeURIComponent(a.getAttribute("href")).replace(/\//g, "");
   function markSynced() {
     for (const a of place.querySelectorAll("a")) {
       const name = a.querySelector("b");
-      const on = hasToken(decodeURIComponent(a.getAttribute("href")).replace(/\//g, ""));
+      const on = !!tokenOf(repoOf(a));
       let dot = name.querySelector("u");
       if (!dot) {
         dot = el("u");
@@ -95,11 +96,105 @@
     }
   }
 
-  markSynced();
-  // Coming back from an app, where a token may have been added or removed.
-  addEventListener("pageshow", markSynced);
-  addEventListener("storage", markSynced);
-  document.addEventListener("visibilitychange", markSynced);
+  // ---- Last updated ----
+  // The later of two days: when the app's gist last changed (if it is connected), and the newest day in what the app
+  // has saved in this browser. The second covers an app without a gist, and a change that hasn't reached the gist yet.
+  // An app with neither shows no day. Days are "YYYY-MM-DD", local, so they compare as text.
+  const GISTS = "launchpad.gists.v1";   // { repo: when its gist last changed }, kept so the days show at once and offline
+  const dayOf = time => new Date(time).toLocaleDateString("sv-SE");
+
+  function gistTimes() {
+    try { return JSON.parse(stored(GISTS)) || {}; } catch (e) { return {}; }
+  }
+
+  // An app keeps its record under "<repo>.progress.v<n>" or "<repo>.data.v<n>". If its entries carry updatedAt, only that
+  // counts, because their other dates can be ones you typed (Fairbairn's due dates). Otherwise every date in it is a day
+  // you did something. A date still to come is never a change.
+  function savedDay(repo) {
+    const today = dayOf(Date.now()), stamps = [], dates = [];
+    const note = (v, key) => {
+      let day = "";
+      if (typeof v === "number") { if (v > Date.UTC(2020, 0) && v < Date.UTC(2100, 0)) day = dayOf(v); }
+      else if (/^(s:)?\d{4}-\d\d-\d\d$/.test(v)) day = v.slice(-10);   // Fika marks some of its days "s:"
+      else if (/^\d{4}-\d\d-\d\dT/.test(v) && !isNaN(Date.parse(v))) day = dayOf(v);
+      if (day && day <= today) (key === "updatedAt" ? stamps : dates).push(day);
+    };
+    const walk = (v, key) => {
+      if (v && typeof v === "object") for (const k in v) { if (!Array.isArray(v)) note(k); walk(v[k], k); }
+      else if (v) note(v, key);
+    };
+    try {
+      for (const key of Object.keys(localStorage)) {
+        if (key.startsWith(repo + ".") && /^(progress|data)\.v\d+$/.test(key.slice(repo.length + 1))) walk(JSON.parse(stored(key)));
+      }
+    } catch (e) {}
+    return (stamps.length ? stamps : dates).sort().pop() || "";
+  }
+
+  function inWords(day) {
+    const ago = Math.round((Date.parse(dayOf(Date.now())) - Date.parse(day)) / 864e5);
+    if (ago <= 0) return "today";
+    if (ago === 1) return "yesterday";
+    if (ago < 7) return ago + " days ago";
+    const [y, m, d] = day.split("-").map(Number);
+    const month = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"][m - 1];
+    return `${d} ${month}${y === new Date().getFullYear() ? "" : " " + y}`;
+  }
+
+  function markUpdated() {
+    const times = gistTimes();
+    for (const a of place.querySelectorAll("a")) {
+      const repo = repoOf(a), gist = tokenOf(repo) && times[repo];
+      const day = [savedDay(repo), gist ? dayOf(gist) : ""].sort().pop();
+      let tag = a.querySelector("time");
+      if (!day) { if (tag) tag.remove(); continue; }
+      if (!tag) { tag = el("time"); a.querySelector("b").append(tag); }
+      tag.dateTime = day;
+      tag.textContent = inWords(day);
+      tag.setAttribute("aria-label", "last updated " + tag.textContent);
+    }
+  }
+
+  // One question to GitHub covers every app whose gist its token can see. An app connected with another account's
+  // token is asked about with that one. Only the times are kept; if GitHub can't be reached, the last ones stay.
+  let asking = false;
+  async function askGists() {
+    if (asking) return;
+    asking = true;
+    try {
+      const left = new Map();   // gist id -> repo
+      const tokens = new Set();
+      for (const a of place.querySelectorAll("a")) {
+        const repo = repoOf(a), token = tokenOf(repo), id = stored(repo + ".gist.id");
+        if (token && id) { left.set(id, repo); tokens.add(token); }
+      }
+      const found = {};
+      for (const token of tokens) {
+        try {
+          for (let page = 1; page <= 5 && left.size; page++) {
+            const res = await fetch(`https://api.github.com/gists?per_page=100&page=${page}`, { cache: "no-store",
+              headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github+json" } });
+            if (!res.ok) break;
+            const list = await res.json();
+            for (const g of list) if (left.has(g.id)) { found[left.get(g.id)] = g.updated_at; left.delete(g.id); }
+            if (list.length < 100) break;
+          }
+        } catch (e) {}   // offline, or a token GitHub won't take: go on with the next
+      }
+      if (Object.keys(found).length) {
+        try { localStorage.setItem(GISTS, JSON.stringify({ ...gistTimes(), ...found })); } catch (e) {}
+        markUpdated();
+      }
+    } finally { asking = false; }
+  }
+
+  function mark() { markSynced(); markUpdated(); }
+
+  mark();
+  // On opening, and on coming back from an app, where something may have changed.
+  addEventListener("pageshow", () => { mark(); askGists(); });
+  addEventListener("storage", mark);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) { mark(); askGists(); } });
 
   let kept = null;
   try { kept = localStorage.getItem(KEY); if (kept) show(merge(JSON.parse(kept))); } catch (e) { kept = null; }
