@@ -1,9 +1,9 @@
-// The theme (autumn or ocean, chosen in #settings) and light or dark (the switch by the title). The fonts and colors are in themes.css.
+// The theme (autumn, ocean or simple, chosen in #settings) and light or dark (the switch by the title). The fonts and colors are in themes.css.
 // Loaded in the head, before anything shows, so the page never opens in the wrong colors.
 // Until the switch is used, light or dark follows the device. After that, it stays as you left it.
 // Kept on this device under "launchpad.look.v1": { theme, mode }. "disconnect all" leaves it alone, like everything of the launchpad's own.
 (function () {
-  const KEY = "launchpad.look.v1", THEMES = ["autumn", "ocean"], root = document.documentElement;
+  const KEY = "launchpad.look.v1", THEMES = ["autumn", "ocean", "simple"], root = document.documentElement;
   const device = matchMedia("(prefers-color-scheme: dark)");
   let look = {};
 
@@ -26,7 +26,6 @@
     const button = document.getElementById("mode");
     if (!button) return;   // still in the head
     button.setAttribute("aria-checked", dark);
-    document.getElementById("theme").textContent = theme;
     for (const b of document.querySelectorAll("[data-pick]")) b.setAttribute("aria-checked", b.dataset.pick === theme);
   }
 

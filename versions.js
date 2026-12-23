@@ -1,6 +1,6 @@
 // The release notes, at #versions, laid out as in the other apps: what's new in each version, newest first.
 // They are read straight from CHANGELOG.md, so the history is written once.
-// The version at the foot of index.html is the one in use.
+// The version in index.html is the one in use.
 (function () {
   const home = document.getElementById("home"), log = document.getElementById("versions"), list = document.getElementById("log");
   const number = document.getElementById("version").textContent;

@@ -9,13 +9,13 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="themes.css?v=0.9.0">
-<link rel="stylesheet" href="style.css?v=0.9.0">
-<script src="theme.js?v=0.9.0"></script>
+<link rel="stylesheet" href="themes.css?v=0.10.0">
+<link rel="stylesheet" href="style.css?v=0.10.0">
+<script src="theme.js?v=0.10.0"></script>
 </head>
 <body>
 <main id="home">
-<div class="top"><h1><em>launch</em>pad<span>.</span></h1><button id="mode" type="button" role="switch" aria-label="dark mode"><span>light</span><span>dark</span></button></div>
+<div class="top"><h1><em>launch</em>pad<span>.</span></h1><a id="gear" href="#settings" aria-label="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 5.6L10.5 2.9L13.5 2.9L13.7 5.6L15.3 6.3L17.3 4.5L19.5 6.7L17.7 8.7L18.4 10.3L21.1 10.5L21.1 13.5L18.4 13.7L17.7 15.3L19.5 17.3L17.3 19.5L15.3 17.7L13.7 18.4L13.5 21.1L10.5 21.1L10.3 18.4L8.7 17.7L6.7 19.5L4.5 17.3L6.3 15.3L5.6 13.7L2.9 13.5L2.9 10.5L5.6 10.3L6.3 8.7L4.5 6.7L6.7 4.5L8.7 6.3Z"/><circle cx="12" cy="12" r="2.8"/></svg></a><button id="mode" type="button" role="switch" aria-label="dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M19.2 12.0L21.6 12.0M17.1 17.1L18.8 18.8M12.0 19.2L12.0 21.6M6.9 17.1L5.2 18.8M4.8 12.0L2.4 12.0M6.9 6.9L5.2 5.2M12.0 4.8L12.0 2.4M17.1 6.9L18.8 5.2"/></svg></button></div>
 <div id="groups">
 <section>
 <h2>languages</h2>
@@ -39,31 +39,32 @@
 </ul>
 </section>
 </div>
-<footer><a href="#sync"><span>github sync</span><span><span id="status"></span> &nbsp;→</span></a><a href="#settings"><span>settings</span><span><span id="theme"></span> &nbsp;→</span></a><a href="#versions"><span id="version">0.9.0</span><span>release notes &nbsp;→</span></a></footer>
 </main>
 <main id="versions" hidden>
-<header><h2>versions</h2><a href="#">close</a></header>
+<header><h2>versions</h2><a href="#settings">close</a></header>
 <div id="log"></div>
 </main>
 <main id="sync" class="sheet" hidden>
-<header><h2>github sync</h2><a href="#">close</a></header>
+<header><h2>github sync</h2><a href="#settings">close</a></header>
 <div></div>
 </main>
 <main id="settings" class="sheet" hidden>
 <header><h2>settings</h2><a href="#">close</a></header>
 <div role="radiogroup" aria-label="theme">
 <p class="lead">theme</p>
-<button class="theme" type="button" role="radio" data-pick="autumn"><span><b>autumn</b>maple in light, bonfire in dark</span><i data-theme="autumn" data-mode="light"></i><i data-theme="autumn" data-mode="dark"></i></button>
-<button class="theme" type="button" role="radio" data-pick="ocean"><span><b>ocean</b>shore in light, deep in dark</span><i data-theme="ocean" data-mode="light"></i><i data-theme="ocean" data-mode="dark"></i></button>
+<button class="theme" type="button" role="radio" data-pick="autumn"><span><b>autumn</b>maple in light, bonfire in dark</span><span class="strip" aria-hidden="true"><i data-theme="autumn" data-mode="light"></i><i data-theme="autumn" data-mode="dark"></i></span></button>
+<button class="theme" type="button" role="radio" data-pick="ocean"><span><b>ocean</b>shore in light, deep in dark</span><span class="strip" aria-hidden="true"><i data-theme="ocean" data-mode="light"></i><i data-theme="ocean" data-mode="dark"></i></span></button>
+<button class="theme" type="button" role="radio" data-pick="simple"><span><b>simple</b>the first look, in light or dark</span><span class="strip" aria-hidden="true"><i data-theme="simple" data-mode="light"></i><i data-theme="simple" data-mode="dark"></i></span></button>
 </div>
+<footer><a href="#sync"><span>github sync</span><span><span id="status"></span> &nbsp;→</span></a><a href="#versions"><span>version <span id="version">0.10.0</span></span><span>release notes &nbsp;→</span></a></footer>
 </main>
 <main id="disconnect" class="sheet" hidden>
 <header><h2>disconnect all</h2><a href="#sync">close</a></header>
 <div></div>
 </main>
-<script src="connect.js?v=0.9.0"></script>
-<script src="launchpad.js?v=0.9.0"></script>
-<script src="sync.js?v=0.9.0"></script>
-<script src="versions.js?v=0.9.0"></script>
+<script src="connect.js?v=0.10.0"></script>
+<script src="launchpad.js?v=0.10.0"></script>
+<script src="sync.js?v=0.10.0"></script>
+<script src="versions.js?v=0.10.0"></script>
 </body>
 </html>

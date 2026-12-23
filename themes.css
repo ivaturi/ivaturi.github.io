@@ -18,3 +18,6 @@
 [data-theme=autumn][data-mode=dark] { --paper: #4a1f18; --ink: #f8e6cf; --soft: #dcb79d; --accent: #f58f42; --synced: #b9c96c; --mark: #e39a3b55; --grain: .3; color-scheme: dark; }
 [data-theme=ocean] { --paper: #d9eae8; --ink: #0f3440; --soft: #3f626d; --accent: #b93a25; --synced: #1c7560; --mark: #f3d08ab0; --grain: .5; color-scheme: light; }
 [data-theme=ocean][data-mode=dark] { --paper: #0f2e3d; --ink: #e6f2ee; --soft: #a6c3c7; --accent: #ff8069; --synced: #6fd0a5; --mark: #3f8fa080; --grain: .3; color-scheme: dark; }
+/* The launchpad's look before it had themes: one typeface, no grain and no highlighter. */
+[data-theme=simple] { --title: var(--text); --paper: #f6f5f1; --ink: #1b1b1b; --soft: #6f6d68; --accent: #c0392b; --synced: #3d8b57; --mark: transparent; --grain: 0; color-scheme: light; }
+[data-theme=simple][data-mode=dark] { --paper: #1a1a19; --ink: #efeeea; --soft: #a5a39d; --accent: #ec7565; --synced: #6cbf8a; --mark: transparent; --grain: 0; color-scheme: dark; }

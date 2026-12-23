@@ -1,4 +1,4 @@
-// GitHub sync for all the apps at once: the status line at the foot of the page, and what it opens (#sync, #disconnect).
+// GitHub sync for all the apps at once: the status line in settings, and what it opens (#sync, #disconnect).
 // Nothing here is needed to use an app: each one still connects and disconnects by itself, and this page shows the result.
 //
 // Connecting puts a token where an app looks for it, "<repo>.gist.token". The app does the rest when it next opens:

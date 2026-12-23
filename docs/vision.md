@@ -14,7 +14,7 @@ One place to open any of Abhi's apps from.
 
 1. One tap to any app. *(Device: phone)*
 2. Everything fits one phone screen. *(Device: phone)*
-3. Quiet: paper, ink and type. No cards, icons or badges, except the small sync dot, when you last changed something, and a highlight on which side is newer. *(Dot: Abhi, 2026-12-22; day: Abhi, 2026-12-23)*
+3. Quiet: paper, ink and type. No cards, icons or badges, except the sun (light or dark) and the settings gear, the small sync dot, when you last changed something, and a highlight on which side is newer. *(Dot: Abhi, 2026-12-22; day, sun and gear: Abhi, 2026-12-23)*
 4. Small type, all lowercase; the app name in bold. *(Abhi, 2026-12-22)*
 5. Each app keeps its own look; the launchpad doesn't imitate them.
 6. The repositories say what shows: a tag adds or promotes an app, with no edit here. *(Abhi, 2026-12-22)*
@@ -22,7 +22,7 @@ One place to open any of Abhi's apps from.
 8. Apps are grouped by subject; readiness shows on the app, not as a group. *(Abhi, 2026-12-22)*
 9. Every app works, connects and disconnects without the launchpad. *(Abhi, 2026-12-23)*
 10. No horizontal lines, except the one you type on. *(Abhi, 2026-12-23)*
-11. Two themes, autumn (the default) and ocean, each with a light and a dark side. The switch is on the home page, the theme in settings. *(Abhi, 2026-12-23)*
+11. Three themes, autumn (the default), ocean and simple (the first look), each with a light and a dark side. The switch is on the home page, the theme in settings. *(Abhi, 2026-12-23)*
 
 ## Persona
 

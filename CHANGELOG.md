@@ -2,6 +2,25 @@
 
 Newest first. Each entry carries the stakeholder summary that also goes in the GitHub Release.
 
+## 0.10.0 · Simple, a sun and a gear (2026-12-23)
+
+**What's new for you**
+
+- The launchpad's first look is back as a third theme, simple, in settings.
+- It has a dark side now, too.
+- The light and dark switch is now a sun at the top right: hollow in light, filled in dark. Tap it to switch.
+- A gear beside the title opens settings. The theme, github sync and the release notes are in there, and the foot of the page is clear.
+- In settings, each theme shows its colors as a flat strip, not as circles that looked like buttons, and its name in its own typeface.
+
+**What we're testing**
+
+- Which of the three do you stay with?
+- Do the dots by the names say enough about syncing, without the count on the home page?
+
+**Known gaps**
+
+- Checked in a simulated phone and iPad only.
+
 ## 0.9.0 · Autumn and ocean, light and dark (2026-12-23)
 
 **What's new for you**

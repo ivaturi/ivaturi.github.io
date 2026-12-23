@@ -27,7 +27,7 @@ The dot after a name is green and filled when the app has a gist token on this d
 
 ## GitHub sync
 
-The line at the foot of the page opens `#sync` (`sync.js`). It connects apps by saving a token under `<repository>.gist.token`, and the app does the rest when it next opens. "disconnect all" moves everything the apps keep in this browser into one entry, `launchpad.away.v1`; connecting again puts it back exactly as it was. The top of `sync.js` explains both.
+The github sync line in settings opens `#sync` (`sync.js`). It connects apps by saving a token under `<repository>.gist.token`, and the app does the rest when it next opens. "disconnect all" moves everything the apps keep in this browser into one entry, `launchpad.away.v1`; connecting again puts it back exactly as it was. The top of `sync.js` explains both.
 
 `connect.js` checks an app's progress here against its gist before connecting, and asks which to keep if they differ. The apps load it too, as `/connect.js`, and call `Connect.check(repository, token)`. A change to it reaches all of them at once.
 
@@ -35,11 +35,11 @@ A new app fits in if it keeps everything in `localStorage`, under names that sta
 
 ## Themes
 
-`theme.js` puts `data-theme` (autumn or ocean) and `data-mode` (light or dark) on the page, and `themes.css` has the fonts and the colors for each. The choice is kept in `launchpad.look.v1`. For another theme, add its light and dark colors to `themes.css`, its name to `THEMES`, and a button in `#settings` in `index.html`.
+`theme.js` puts `data-theme` (autumn, ocean or simple) and `data-mode` (light or dark) on the page, and `themes.css` has the fonts and the colors for each. The choice is kept in `launchpad.look.v1`. For another theme, add its light and dark colors to `themes.css`, its name to `THEMES`, and a button in `#settings` in `index.html`. Simple also has its own sizes and weights, at the end of `style.css`.
 
 ## Release notes
 
-The version at the foot of the page opens `#versions`: the "What's new for you" part of every entry in `CHANGELOG.md` (`versions.js`). For a release, add an entry and change the version everywhere it appears in `index.html`.
+The version in settings opens `#versions`: the "What's new for you" part of every entry in `CHANGELOG.md` (`versions.js`). For a release, add an entry and change the version everywhere it appears in `index.html`.
 
 ## Last updated
 

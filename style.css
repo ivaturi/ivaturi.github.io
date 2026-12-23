@@ -26,10 +26,15 @@ a { display: block; padding: .6rem 0; color: inherit; text-decoration: none; }
 b { display: flex; flex-wrap: wrap; align-items: baseline; font: 800 1.35rem/1.25 var(--title); letter-spacing: -.02em; }
 span { display: block; text-wrap: balance; margin-top: .1rem; font-size: .9rem; color: var(--soft); }
 h1 span { display: inline; margin: 0; font-size: inherit; color: var(--accent); }
-/* Light or dark: the one in use is in ink. */
-#mode { display: flex; gap: .6rem; min-height: 44px; padding-left: 1rem; align-items: center; }
-#mode span { margin: 0; font-size: .8rem; }
-#mode[aria-checked=false] span:first-child, #mode[aria-checked=true] span:last-child { font-weight: 600; color: var(--ink); }
+/* The gear, right beside the title, opens settings. The sun, apart from it at the top right, switches between light and dark, and is filled in dark.
+   Its right edge lines up with the page's. */
+#mode, #gear { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; color: var(--soft); }
+#gear { margin-left: .2rem; }
+#mode { margin: 0 -12px 0 auto; }
+.top svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+[data-mode=dark] #mode circle { fill: currentColor; }
+#mode:active, #gear:active { color: var(--accent); }
+@media (hover: hover) { #mode:hover, #gear:hover { color: var(--accent); } }
 /* An app that isn't ready: still a tap away, but not in ink or bold, and it says so. */
 .making b { font-weight: 400; color: var(--soft); }
 b i { margin-left: .6rem; font: 400 .8rem var(--text); letter-spacing: 0; color: var(--soft); }
@@ -44,12 +49,13 @@ a:active b { color: var(--accent); }
 @media (hover: hover) { a:hover b { color: var(--accent); } }
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
-/* The version, at the foot of the list, opens the release notes. */
+/* The rest of settings: github sync, and the version, which opens the release notes. */
 [hidden] { display: none; }
-footer { margin-top: 1.8rem; }
+footer { margin-top: 2.4rem; }
 footer a { display: flex; justify-content: space-between; }
-footer a { padding: .45rem 0; }
-footer span { margin: 0; font-size: .8rem; }
+footer a { padding: .7rem 0; }
+footer span { margin: 0; font-size: .9rem; }
+footer a > span:first-child, footer #version { color: var(--ink); }
 footer span span { display: inline; }
 /* Release notes: only what's new, newest first; plain and small, as in the other apps. */
 header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1.4rem; font-size: .85rem; color: var(--soft); }
@@ -92,14 +98,38 @@ input::placeholder { color: var(--soft); opacity: 1; }
 .sheet li { padding: .3rem 0; }
 .sheet li button { min-height: 44px; padding-left: 2rem; font-size: .8rem; color: var(--soft); }
 
-/* Settings: a theme shows its light and dark paper, and says which is in use. */
+/* Settings: tap anywhere on a theme. Its name is in its own typeface, and a flat strip has its colors, light then dark:
+   nothing round or with a ring, which would look like a button of its own. */
 .theme { display: flex; align-items: center; gap: .5rem; width: 100%; min-height: 48px; margin-top: 1.2rem; text-align: left; }
-.theme span { flex: 1; margin: 0; }
+.theme > span { flex: 1; margin: 0; }
 .theme b { font-size: 1.15rem; font-weight: 400; color: var(--ink); }
 .theme[aria-checked=true] b { font-weight: 800; }
 .theme[aria-checked=true] b::after { content: "in use"; margin-left: .6rem; font: 400 .8rem var(--text); letter-spacing: 0; color: var(--soft); }
-.theme i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--paper); box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 35%, transparent); }
-.theme i::after { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+.theme .strip { flex: none; display: flex; height: 18px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 25%, transparent); }
+.theme i { width: 26px; background: linear-gradient(90deg, var(--paper) 50%, var(--accent) 50%); }
+.theme i + i { background: linear-gradient(90deg, var(--accent) 50%, var(--paper) 50%); }
+[data-pick=autumn] b, [data-pick=ocean] b { font-family: "Fraunces", Georgia, serif; }
+[data-pick=simple] b { font-family: var(--text); }
+
+/* Simple: the sizes and weights that go with its typeface. The title is plain, and which side is newer follows a dot. */
+html[data-theme=simple] {
+  & main { padding-top: calc(3rem + env(safe-area-inset-top)); }
+  & .top { margin-bottom: 2.8rem; }
+  & h1 { font-size: 2rem; font-weight: 300; line-height: 1.4; letter-spacing: -.02em; }
+  & h1 em { font-style: normal; }
+  & h1 span { display: none; }
+  & h2 { padding-top: .82rem; }
+  & header h2 { padding: 0; }
+  & b { font-size: 1.15rem; font-weight: 600; line-height: 1.3; letter-spacing: 0; }
+  & .sheet li b { font-size: 1rem; }
+  & .theme b { font-size: 1rem; font-weight: 400; }
+  & .theme[aria-checked=true] b { font-weight: 600; }
+  & u { width: 6px; height: 6px; margin: 0 .6rem 0 .5rem; border-width: 1px; transform: translateY(1px); }
+  & time { font-weight: 300; line-height: inherit; }
+  & mark { margin: 0; padding: 0; color: inherit; }
+  & mark::before { content: "· "; }
+  & .lead { font-size: 1.35rem; font-weight: 300; line-height: 1.35; letter-spacing: -.01em; }
+}
 
 /* Small phones: closer together. */
 @media (max-height: 640px) {
@@ -108,5 +138,12 @@ input::placeholder { color: var(--soft); opacity: 1; }
   h1 { font-size: 2rem; }
   section { margin-top: .6rem; }
   h2 { padding-top: .8rem; }
+  html[data-theme=simple] {
+    & main { padding-top: calc(1.5rem + env(safe-area-inset-top)); }
+    & .top { margin-bottom: .6rem; }
+    & h1 { font-size: 1.6rem; }
+    & h2 { padding-top: .66rem; }
+    & header h2 { padding: 0; }
+  }
   a { padding: .45rem 0; }
 }
