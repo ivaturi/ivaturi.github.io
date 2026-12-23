@@ -8,7 +8,7 @@ Newest first. Each entry carries the stakeholder summary that also goes in the G
 
 - A line at the foot of the page says how many apps are connected. Tap it to connect or disconnect.
 - Connect once: paste your token here and it goes to every app. If one app has it already, the others can use it with one tap.
-- If an app has progress on this device that isn't in your gist, the launchpad asks before connecting: add it to mine, or leave it out.
+- If an app has progress on this device that isn't in your gist, the launchpad asks which to keep before connecting: what's here, or what's saved.
 - "disconnect all" sets your progress aside on this device, so someone else can use the apps without touching it. Connect again and everything is as you left it, with nothing to paste.
 - You can set a 4-digit code for connecting again.
 - Each app still connects and disconnects by itself, so you never need the launchpad for it.
@@ -24,7 +24,7 @@ Newest first. Each entry carries the stakeholder summary that also goes in the G
 - What you set aside stays on this device only until you connect again. Clearing the browser's data clears it too; what had synced is still in your gists.
 - The code keeps a child out. It isn't a lock against someone who knows their way around a browser.
 - A newly connected app syncs when you next open it.
-- "add it to mine" keeps everything finished on either side. Where only one can stand, such as an edited book, the level in Fika or your place in a lesson, the newest wins.
+- After "keep what's here", another connected device that still has the old progress adds it back when it next syncs. Fika is the exception. GitHub keeps the gist's earlier versions, so a wrong choice can be undone there by hand.
 - The question covers all the apps you connect in one go. To choose app by app, connect them one at a time.
 - The apps don't ask it themselves yet: connecting inside an app still adds the two together.
 - Checked in a simulated phone and iPad only, with a made-up GitHub.

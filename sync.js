@@ -27,22 +27,23 @@
   }
 
   // ---- What the buttons do ----
-  // GitHub is asked first, so a mistyped token is never saved. Resolves to a page of the gists the token can see, or to one gist.
-  async function askGitHub(token, page = 1, one = "") {
+  // GitHub is asked first, so a mistyped token is never saved. Resolves to a page of the gists the token can see, or to one gist, changed first if `change` is given.
+  async function askGitHub(token, page = 1, one = "", change) {
     let res;
     try {
       res = await fetch("https://api.github.com/gists" + (one || `?per_page=100&page=${page}`), { cache: "no-store",
+        method: change ? "PATCH" : "GET", body: change && JSON.stringify(change),
         headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github+json" } });
     } catch (e) { throw new Error(OFFLINE); }
     if (res.status === 401) throw new Error("github didn't accept that token. check you copied all of it, and that it hasn't expired.");
-    if (res.status === 403 || res.status === 404) throw new Error("that token can't read gists. it needs gists: read and write.");
+    if (res.status === 403 || res.status === 404) throw new Error(`that token can't ${change ? "change" : "read"} gists. it needs gists: read and write.`);
     if (!res.ok) throw new Error("github had a problem. try again in a while.");
     return res.json();
   }
 
   // An app's own record here, and the file it keeps in its gist: "<repo>-progress.json" or "<repo>.json".
   const recordKey = repo => Object.keys(localStorage).find(k => k.startsWith(repo + ".") && /^(progress|data)\.v\d+$/.test(k.slice(repo.length + 1)));
-  const fileOf = (gist, repo) => gist.files[repo + "-progress.json"] || gist.files[repo + ".json"];
+  const fileName = (gist, repo) => [repo + "-progress.json", repo + ".json"].find(name => gist.files[name]);
   const parse = text => { try { return JSON.parse(text) || {}; } catch (e) { return {}; } };
 
   // Whether everything in `a` is in `b` already. Empty values say nothing, and neither does when Fika was last started over (see settle).
@@ -67,11 +68,11 @@
       gists.push(...more);
     }
     const found = await Promise.all(list.map(async app => {
-      const gist = gists.find(g => fileOf(g, app.repo));
+      const gist = gists.find(g => fileName(g, app.repo));
       if (!gist) return { app };   // nothing saved yet: what is here becomes the first copy
-      const full = await askGitHub(token, 1, "/" + gist.id), file = fileOf(full, app.repo);
+      const full = await askGitHub(token, 1, "/" + gist.id), name = fileName(full, app.repo), file = full.files[name];
       const text = file.truncated ? await fetch(file.raw_url).then(r => r.text()).catch(() => { throw new Error(OFFLINE); }) : file.content;
-      return { app, id: gist.id, saved: parse(text) };
+      return { app, id: gist.id, name, saved: parse(text) };
     }));
     for (const f of found) {
       const key = recordKey(f.app.repo);
@@ -80,18 +81,24 @@
     return { token, found };
   }
 
-  // Connects what was found. `leave`: where the two differ, what is saved takes the place of what is here. Otherwise the app adds them up.
-  function settle({ token, found }, leave) {
-    for (const { app, id, saved, differs } of found) {
+  // Connects what was found. Where the two differ, `keep` says which one stays: "here" or "saved". It takes the other's place.
+  // An app is connected only once its own part is done, so if GitHub can't be reached halfway, the rest stay as they were.
+  async function settle({ token, found }, keep) {
+    for (const { app, id, name, saved, differs } of found) {
       if (on(app)) continue;   // connected meanwhile, in the app itself
       const key = recordKey(app.repo);
       if (key && saved) {
         const here = parse(localStorage.getItem(key));
-        if (leave && differs) {
+        if (differs && keep === "here") {
+          // Fika drops what other devices still have from before a fresh start, so this counts as one. The other apps can't do that.
+          const stays = JSON.stringify("resetAt" in here ? { ...here, resetAt: new Date().toISOString() } : here);
+          await askGitHub(token, 1, "/" + id, { files: { [name]: { content: stays } } });
+          localStorage.setItem(key, stays);
+        } else if (differs) {
           localStorage.setItem(key, JSON.stringify(saved));
           for (const place of [".place.v1", ".quiz.v1"]) localStorage.removeItem(app.repo + place);   // where you left off, in Bora and Agora
         } else if ((here.resetAt || "") !== (saved.resetAt || "")) {
-          // Fika started over here while disconnected: synced as it is, that would empty the gist too.
+          // Fika started over here while disconnected, and nothing done since: synced as it is, that would empty the gist too.
           localStorage.setItem(key, JSON.stringify({ ...here, resetAt: saved.resetAt || "" }));
         }
       }
@@ -104,7 +111,7 @@
   async function connect(list) {
     const plan = await look(list);
     if (plan.found.some(f => f.differs)) { asking = plan; return STAY; }
-    settle(plan);
+    await settle(plan);
   }
 
   const disconnect = app => LINK.forEach(end => localStorage.removeItem(app.repo + end));
@@ -200,18 +207,18 @@
     return `${d.getDate()} ${["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"][d.getMonth()]}, ${time}`;
   }
 
-  function choice(text, about, leave) {
+  function choice(text, about, keep) {
     const b = go(text);
-    b.onclick = () => run(() => { const plan = asking; asking = null; settle(plan, leave); }, "");
+    b.onclick = () => run(() => { const plan = asking; asking = null; return settle(plan, keep); }, "");
     return [b, el("p", about, { className: "about" })];
   }
   const askPage = () => {
     const list = asking.found.filter(f => f.differs).map(f => f.app);
     return [
       lead("there's progress on this device."),
-      note(`${inWords(list)} ${list.length === 1 ? "has" : "have"} something here that isn't in your gist. what should happen to it?`),
-      ...choice("add it to mine", "keeps both. where they clash, the newest wins.", false),
-      ...choice("leave it out", "clears it here, and uses what's saved.", true)];
+      note(`${inWords(list)} ${list.length === 1 ? "has" : "have"} something here that isn't in your gist. which do you want to keep?`),
+      ...choice("keep what's here", "replaces what's saved in your gist.", "here"),
+      ...choice("keep what's saved", "replaces what's on this device.", "saved")];
   };
 
   function syncPage() {
