@@ -29,6 +29,8 @@ The dot after a name is green and filled when the app has a gist token on this d
 
 The line at the foot of the page opens `#sync` (`sync.js`). It connects apps by saving a token under `<repository>.gist.token`, and the app does the rest when it next opens. "disconnect all" moves everything the apps keep in this browser into one entry, `launchpad.away.v1`; connecting again puts it back exactly as it was. The top of `sync.js` explains both.
 
+`connect.js` checks an app's progress here against its gist before connecting, and asks which to keep if they differ. The apps load it too, as `/connect.js`, and call `Connect.check(repository, token)`. A change to it reaches all of them at once.
+
 A new app fits in if it keeps everything in `localStorage`, under names that start with `<repository>.`, and finds its gist from the token alone.
 
 ## Release notes

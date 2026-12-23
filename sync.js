@@ -2,10 +2,11 @@
 // Nothing here is needed to use an app: each one still connects and disconnects by itself, and this page shows the result.
 //
 // Connecting puts a token where an app looks for it, "<repo>.gist.token". The app does the rest when it next opens:
-// it merges what is on this device into its gist. If there is something here that the gist doesn't have, this page asks first.
+// it syncs. If there is something here that the gist doesn't have, this page asks first which to keep (connect.js, which the apps use too).
 // "disconnect all" also sets aside everything the apps keep in this browser, tokens included, so they start empty and
 // nothing done in them afterwards can reach your gists. Connecting again clears that and puts yours back as it was.
-// It all stays on this device, under AWAY: { since, code, keys: { every key that isn't the launchpad's own } }.
+// It all stays on this device, under AWAY: { since, code, keys: { every key that isn't the launchpad's own }, back: [repo] }.
+// back: apps that were connected in the app itself since. They have brought their own part back (connect.js), so they are left alone.
 // The code keeps a child from connecting again; it is not a lock. Anyone who can read this browser's storage can read it.
 (function () {
   const AWAY = "launchpad.away.v1", OWN = "launchpad.";
@@ -13,7 +14,7 @@
   const LINK = [".gist.token", ".gist.id", ".synced", ".lastSync", ".share.id", ".share.prefs"];
   const line = document.getElementById("status");
   const pages = { "#sync": document.getElementById("sync"), "#disconnect": document.getElementById("disconnect") };
-  const STAY = {}, OFFLINE = "couldn't reach github. check you're online and try again.";
+  const STAY = {}, { away, askGitHub, look, settle } = Connect;
   let problem = "", typed = "", busy = false;   // typed: what was in the box, kept when the page is drawn again
   let asking = null;   // what look() found, while the page asks what to do with progress that is only here
 
@@ -22,94 +23,12 @@
   const tokenOf = repo => localStorage.getItem(repo + ".gist.token");
   const on = app => !!tokenOf(app.repo);
   const appKeys = () => Object.keys(localStorage).filter(k => !k.startsWith(OWN));
-  function away() {
-    try { return JSON.parse(localStorage.getItem(AWAY)); } catch (e) { return null; }
-  }
 
   // ---- What the buttons do ----
-  // GitHub is asked first, so a mistyped token is never saved. Resolves to a page of the gists the token can see, or to one gist, changed first if `change` is given.
-  async function askGitHub(token, page = 1, one = "", change) {
-    let res;
-    try {
-      res = await fetch("https://api.github.com/gists" + (one || `?per_page=100&page=${page}`), { cache: "no-store",
-        method: change ? "PATCH" : "GET", body: change && JSON.stringify(change),
-        headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github+json" } });
-    } catch (e) { throw new Error(OFFLINE); }
-    if (res.status === 401) throw new Error("github didn't accept that token. check you copied all of it, and that it hasn't expired.");
-    if (res.status === 403 || res.status === 404) throw new Error(`that token can't ${change ? "change" : "read"} gists. it needs gists: read and write.`);
-    if (!res.ok) throw new Error("github had a problem. try again in a while.");
-    return res.json();
-  }
-
-  // An app's own record here, and the file it keeps in its gist: "<repo>-progress.json" or "<repo>.json".
-  const recordKey = repo => Object.keys(localStorage).find(k => k.startsWith(repo + ".") && /^(progress|data)\.v\d+$/.test(k.slice(repo.length + 1)));
-  const fileName = (gist, repo) => [repo + "-progress.json", repo + ".json"].find(name => gist.files[name]);
-  const parse = text => { try { return JSON.parse(text) || {}; } catch (e) { return {}; } };
-
-  // Whether everything in `a` is in `b` already. Empty values say nothing, and neither does when Fika was last started over (see settle).
-  function within(a, b) {
-    if (!a) return true;
-    if (Array.isArray(a)) return a.every(x => Array.isArray(b) && b.some(y => within(x, y)));
-    if (typeof a === "object") return Object.keys(a).every(k => k === "resetAt" || within(a[k], b && b[k]));
-    return a === b;
-  }
-
-  // Finds the token that works and what each app has saved with it. Changes nothing.
-  async function look(list) {
-    const known = [...new Set(apps().map(a => tokenOf(a.repo)).filter(Boolean))];
-    let token, gists, failed;
-    for (const t of known.length && !typed ? known : [typed]) {
-      try { gists = await askGitHub(t); token = t; break; } catch (e) { failed = failed || e; }
-    }
-    if (!token) throw failed;
-    for (let page = 2, got = gists.length; got === 100 && page <= 5; page++) {
-      const more = await askGitHub(token, page);
-      got = more.length;
-      gists.push(...more);
-    }
-    const found = await Promise.all(list.map(async app => {
-      const gist = gists.find(g => fileName(g, app.repo));
-      if (!gist) return { app };   // nothing saved yet: what is here becomes the first copy
-      const full = await askGitHub(token, 1, "/" + gist.id), name = fileName(full, app.repo), file = full.files[name];
-      const text = file.truncated ? await fetch(file.raw_url).then(r => r.text()).catch(() => { throw new Error(OFFLINE); }) : file.content;
-      return { app, id: gist.id, name, saved: parse(text) };
-    }));
-    for (const f of found) {
-      const key = recordKey(f.app.repo);
-      f.differs = !!f.saved && !!key && !within(parse(localStorage.getItem(key)), f.saved);
-    }
-    return { token, found };
-  }
-
-  // Connects what was found. Where the two differ, `keep` says which one stays: "here" or "saved". It takes the other's place.
-  // An app is connected only once its own part is done, so if GitHub can't be reached halfway, the rest stay as they were.
-  async function settle({ token, found }, keep) {
-    for (const { app, id, name, saved, differs } of found) {
-      if (on(app)) continue;   // connected meanwhile, in the app itself
-      const key = recordKey(app.repo);
-      if (key && saved) {
-        const here = parse(localStorage.getItem(key));
-        if (differs && keep === "here") {
-          // Fika drops what other devices still have from before a fresh start, so this counts as one. The other apps can't do that.
-          const stays = JSON.stringify("resetAt" in here ? { ...here, resetAt: new Date().toISOString() } : here);
-          await askGitHub(token, 1, "/" + id, { files: { [name]: { content: stays } } });
-          localStorage.setItem(key, stays);
-        } else if (differs) {
-          localStorage.setItem(key, JSON.stringify(saved));
-          for (const place of [".place.v1", ".quiz.v1"]) localStorage.removeItem(app.repo + place);   // where you left off, in Bora and Agora
-        } else if ((here.resetAt || "") !== (saved.resetAt || "")) {
-          // Fika started over here while disconnected, and nothing done since: synced as it is, that would empty the gist too.
-          localStorage.setItem(key, JSON.stringify({ ...here, resetAt: saved.resetAt || "" }));
-        }
-      }
-      if (id) localStorage.setItem(app.repo + ".gist.id", id); else localStorage.removeItem(app.repo + ".gist.id");
-      localStorage.setItem(app.repo + ".gist.token", token);
-    }
-  }
-
   // Asks first if an app has something here that its gist doesn't.
   async function connect(list) {
-    const plan = await look(list);
+    const known = [...new Set(apps().map(a => tokenOf(a.repo)).filter(Boolean))];
+    const plan = await look(list.map(a => a.repo), known.length && !typed ? known : [typed]);
     if (plan.found.some(f => f.differs)) { asking = plan; return STAY; }
     await settle(plan);
   }
@@ -132,18 +51,18 @@
 
   // The copy goes last, so if anything stops this halfway, doing it again finishes it.
   function bringBack(token) {
-    const { keys } = away();
-    appKeys().forEach(k => localStorage.removeItem(k));
+    const { keys, back = [] } = away();
+    appKeys().filter(k => !back.some(repo => k.startsWith(repo + "."))).forEach(k => localStorage.removeItem(k));
     for (const k in keys) localStorage.setItem(k, token && k.endsWith(".gist.token") && keys[k] ? token : keys[k]);
     localStorage.removeItem(AWAY);
   }
 
   // With a code set, it takes the code or a GitHub token that is yours: one of those set aside, or a new one that sees the same gists.
   async function connectAgain() {
-    const { code, keys } = away();
+    const { code, keys, back = [] } = away();
     if (!code || typed === code) return bringBack();
     if (typed.length < 20) throw new Error(typed ? "that isn't the code." : "type your code first.");
-    const values = end => Object.keys(keys).filter(k => k.endsWith(end)).map(k => keys[k]);
+    const values = end => [...Object.keys(keys).filter(k => k.endsWith(end)).map(k => keys[k]), ...back.map(repo => localStorage.getItem(repo + end))].filter(Boolean);
     if (values(".gist.token").includes(typed)) return bringBack();
     const mine = values(".gist.id");
     for (let page = 1; page <= 5; page++) {
@@ -213,7 +132,7 @@
     return [b, el("p", about, { className: "about" })];
   }
   const askPage = () => {
-    const list = asking.found.filter(f => f.differs).map(f => f.app);
+    const list = apps().filter(a => asking.found.some(f => f.differs && f.repo === a.repo));
     return [
       lead("there's progress on this device."),
       note(`${inWords(list)} ${list.length === 1 ? "has" : "have"} something here that isn't in your gist. which do you want to keep?`),
@@ -262,7 +181,7 @@
     return [
       lead("every app disconnects, and your progress is set aside on this device."),
       note("the apps start empty. whatever happens in them stays apart from yours, and never reaches your gists."),
-      note("connect again from here and everything is as you left it. no token to paste."),
+      note("connect again and everything is as you left it. from here, there's no token to paste."),
       form(() => {
         if (typed && !/^\d{4}$/.test(typed)) throw new Error("a code is 4 digits. or leave it empty.");
         setAside(typed);
@@ -272,7 +191,7 @@
 
   function draw() {
     const kept = away();
-    line.textContent = kept ? "disconnected" : count(apps());
+    line.textContent = kept && !(kept.back || []).length ? "disconnected" : count(apps());
     if (!pages["#sync"].hidden) pages["#sync"].querySelector("div").replaceChildren(...syncPage());
     if (!pages["#disconnect"].hidden) pages["#disconnect"].querySelector("div").replaceChildren(...disconnectPage());
   }

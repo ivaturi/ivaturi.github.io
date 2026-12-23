@@ -159,7 +159,7 @@
   // token is asked about with that one. Only the times are kept; if GitHub can't be reached, the last ones stay.
   let asking = false;
   async function askGists() {
-    if (asking || stored("launchpad.away.v1")) return;
+    if (asking) return;
     asking = true;
     try {
       const left = new Map();   // gist id -> repo
@@ -189,9 +189,13 @@
   }
 
   // While everything is disconnected (sync.js), the page says nothing about the apps but their names: what is in them isn't yours.
+  // An app connected in the app itself since is yours again.
   function mark() {
-    if (stored("launchpad.away.v1")) place.querySelectorAll("u, time").forEach(e => e.remove());
-    else { markSynced(); markUpdated(); }
+    markSynced(); markUpdated();
+    const away = JSON.parse(stored("launchpad.away.v1"));
+    if (away) for (const a of place.querySelectorAll("a")) {
+      if (!(away.back || []).includes(repoOf(a))) a.querySelectorAll("u, time").forEach(e => e.remove());
+    }
     document.dispatchEvent(new Event("marked"));
   }
   document.addEventListener("changed", () => { mark(); askGists(); });
