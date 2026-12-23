@@ -38,10 +38,12 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 [hidden] { display: none; }
 footer { margin-top: 2.4rem; }
 footer a { display: flex; justify-content: space-between; }
+footer a { padding: .45rem 0; }
 footer span { margin: 0; font-size: .8rem; }
+footer span span { display: inline; }
 /* Release notes: only what's new, newest first; plain and small, as in the other apps. */
-#versions header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1.4rem; font-size: .85rem; color: var(--soft); }
-#versions h2 { padding: 0; }
+header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1.4rem; font-size: .85rem; color: var(--soft); }
+header h2 { padding: 0; }
 #versions article { margin-top: 2.2rem; }
 h3 { display: flex; align-items: baseline; font-size: .9rem; font-weight: 400; line-height: 1.4; }
 small { flex: none; width: 2.8rem; font-size: inherit; color: var(--soft); }
@@ -52,6 +54,29 @@ article ul { margin-top: .5rem; padding-left: 2.8rem; }
 article li { font-size: .82rem; line-height: 1.6; color: var(--soft); }
 article li + li { margin-top: .4rem; }
 #log p { font-size: .9rem; color: var(--soft); }
+
+/* GitHub sync: one thing to do at a time, in bold with an arrow; no lines but the one you type on. */
+.sheet p { margin-top: .8rem; font-size: .9rem; line-height: 1.55; color: var(--soft); }
+.sheet .lead { font-size: 1.35rem; line-height: 1.35; letter-spacing: -.01em; color: var(--ink); text-wrap: balance; }
+.sheet .problem { color: var(--accent); }
+.sheet .problem:empty { display: none; }
+button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; -webkit-appearance: none; }
+button:disabled { opacity: .5; }
+.go { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 48px; margin-top: 1.2rem; font-weight: 600; text-align: left; }
+.go em { font-style: normal; }
+.go:active { color: var(--accent); }
+@media (hover: hover) { .go:hover { color: var(--accent); } }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+label { display: block; margin-top: 1.4rem; font-size: .8rem; color: var(--soft); }
+input {
+  display: block; width: 100%; height: 48px; border: 0; border-bottom: 1px solid var(--soft); border-radius: 0;
+  background: none; color: var(--ink); font: 300 1rem "Inter", -apple-system, sans-serif; outline-offset: 4px;
+}
+input::placeholder { color: var(--soft); opacity: 1; }
+.sheet ul { margin-top: 1.6rem; }
+.sheet li { display: flex; justify-content: space-between; align-items: center; }
+.sheet li b { font-size: 1rem; }
+.sheet li button { min-height: 44px; padding-left: 2rem; font-size: .8rem; color: var(--soft); }
 
 /* Small phones: closer together. */
 @media (max-height: 640px) {

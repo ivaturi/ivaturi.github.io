@@ -43,7 +43,7 @@
   let loaded = false;
   function route() {
     const on = location.hash === "#versions";
-    home.hidden = on;
+    home.hidden = on || location.hash === "#sync" || location.hash === "#disconnect";   // those two: sync.js
     log.hidden = !on;
     scrollTo(0, 0);
     if (!on || loaded) return;

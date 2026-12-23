@@ -2,6 +2,29 @@
 
 Newest first. Each entry carries the stakeholder summary that also goes in the GitHub Release.
 
+## 0.6.0 · GitHub sync, all at once (2026-12-23)
+
+**What's new for you**
+
+- A line at the foot of the page says how many apps are connected. Tap it to connect or disconnect.
+- Connect once: paste your token here and it goes to every app. If one app has it already, the others can use it with one tap.
+- "disconnect all" sets your progress aside on this device, so someone else can use the apps without touching it. Connect again and everything is as you left it, with nothing to paste.
+- You can set a 4-digit code for connecting again.
+- Each app still connects and disconnects by itself, so you never need the launchpad for it.
+
+**What we're testing**
+
+- Do you use "disconnect all" before handing over the iPad, and is everything there when you connect again?
+
+**Known gaps**
+
+- After "disconnect all", connect again from here, not in an app: pasting the token into an app would sync what was done there since.
+- An app opened from its own Home Screen icon on an iPhone or iPad keeps its data apart, so this can't connect it or set its progress aside.
+- What you set aside stays on this device only until you connect again. Clearing the browser's data clears it too; what had synced is still in your gists.
+- The code keeps a child out. It isn't a lock against someone who knows their way around a browser.
+- A newly connected app syncs when you next open it.
+- Checked in a simulated phone and iPad only, with a made-up GitHub.
+
 ## 0.5.0 · Last updated (2026-12-23)
 
 **What's new for you**

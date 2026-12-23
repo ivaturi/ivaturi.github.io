@@ -9,7 +9,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="style.css?v=0.5.0">
+<link rel="stylesheet" href="style.css?v=0.6.0">
 </head>
 <body>
 <main id="home">
@@ -37,13 +37,22 @@
 </ul>
 </section>
 </div>
-<footer><a href="#versions"><span id="version">0.5.0</span><span>release notes &nbsp;→</span></a></footer>
+<footer><a href="#sync"><span>github sync</span><span><span id="status"></span> &nbsp;→</span></a><a href="#versions"><span id="version">0.6.0</span><span>release notes &nbsp;→</span></a></footer>
 </main>
 <main id="versions" hidden>
 <header><h2>versions</h2><a href="#">close</a></header>
 <div id="log"></div>
 </main>
-<script src="launchpad.js?v=0.5.0"></script>
-<script src="versions.js?v=0.5.0"></script>
+<main id="sync" class="sheet" hidden>
+<header><h2>github sync</h2><a href="#">close</a></header>
+<div></div>
+</main>
+<main id="disconnect" class="sheet" hidden>
+<header><h2>disconnect all</h2><a href="#sync">close</a></header>
+<div></div>
+</main>
+<script src="launchpad.js?v=0.6.0"></script>
+<script src="sync.js?v=0.6.0"></script>
+<script src="versions.js?v=0.6.0"></script>
 </body>
 </html>

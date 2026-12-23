@@ -25,6 +25,12 @@ The apps written in `index.html` show even without a tag, in the group they are 
 
 The dot after a name is green and filled when the app has a gist token on this device, red and hollow when not: `launchpad.js` looks for `<repository>.gist.token` in the storage the apps share with this page. A new app turns green by keeping its token under that name. The token is sent only to GitHub (see below), and never shown or kept anywhere else.
 
+## GitHub sync
+
+The line at the foot of the page opens `#sync` (`sync.js`). It connects apps by saving a token under `<repository>.gist.token`, and the app does the rest when it next opens. "disconnect all" moves everything the apps keep in this browser into one entry, `launchpad.away.v1`; connecting again puts it back exactly as it was. The top of `sync.js` explains both.
+
+A new app fits in if it keeps everything in `localStorage`, under names that start with `<repository>.`, and finds its gist from the token alone.
+
 ## Release notes
 
 The version at the foot of the page opens `#versions`: the "What's new for you" part of every entry in `CHANGELOG.md` (`versions.js`). For a release, add an entry and change the version everywhere it appears in `index.html`.

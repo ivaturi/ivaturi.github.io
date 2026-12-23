@@ -8,7 +8,7 @@ One place to open any of Abhi's apps from.
 
 **What it is:** a plain list on the phone, grouped by subject, each app's name and one line on what it is.
 
-**What it isn't:** a dashboard, a portfolio or a server app. It keeps nothing but a copy of the app list and when each gist last changed.
+**What it isn't:** a dashboard, a portfolio or a server app. It keeps nothing of its own but a copy of the app list and when each gist last changed, and, while everything is disconnected, the progress it has set aside for you.
 
 ## Principles
 
@@ -20,6 +20,8 @@ One place to open any of Abhi's apps from.
 6. The repositories say what shows: a tag adds or promotes an app, with no edit here. *(Abhi, 2026-12-22)*
 7. An app's line is its own tagline, word for word, in lowercase. *(Abhi, 2026-12-22)*
 8. Apps are grouped by subject; readiness shows on the app, not as a group. *(Abhi, 2026-12-22)*
+9. Every app works, connects and disconnects without the launchpad. *(Abhi, 2026-12-23)*
+10. No horizontal lines, except the one you type on. *(Abhi, 2026-12-23)*
 
 ## Persona
 
