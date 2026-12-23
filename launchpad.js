@@ -7,7 +7,7 @@
 // The groups in index.html are the starting point. A tagged repository is added to them, or, if it is
 // already there, takes the place its tags say (and its description, when it has one).
 // The dot after a name: green and filled when the app holds a gist token here, red and hollow when not (see markSynced).
-// The day after the dot: when you last changed something in the app (see markUpdated).
+// After the dot: when you last changed something in the app (see markUpdated).
 // The last answer from GitHub is kept in this browser, so the page opens at once and works offline.
 (function () {
   const ASK = "https://api.github.com/search/repositories?per_page=100&q=user:ivaturi+topic:launchpad";
@@ -97,70 +97,98 @@
   }
 
   // ---- Last updated, and which is newer ----
-  // The later of two days: the newest one in what the app has saved in its gist, and the newest one in what it has here.
-  // An app with neither shows no day. Days are "YYYY-MM-DD", local, so they compare as text.
-  // After the day: whether this device or the gist has something the other doesn't. It compares what is in them (Connect.newer),
-  // because the side with the later day can still be missing something. When they match, it says nothing.
-  const GISTS = "launchpad.gists.v2";   // { repo: the newest day in its gist }, kept so the days show at once and offline
+  // The later of two: the newest moment in what the app has saved in its gist, and the newest one in what it has here.
+  // A moment is { day, time }: the day is "YYYY-MM-DD", local, so days compare as text. The time is in milliseconds, or 0 when only
+  // the day is known: then the page says the day and no more. An app with neither shows nothing.
+  // After it: whether this device or the gist has something the other doesn't. It compares what is in them (Connect.newer),
+  // because the side with the later moment can still be missing something. When they match, it says nothing.
+  const GISTS = "launchpad.gists.v3";   // { repo: { day, time, here } }, kept so the page has them at once and offline (see newest for `here`)
+  const NONE = { day: "", time: 0 };
   const dayOf = time => new Date(time).toLocaleDateString("sv-SE");
   const saved = new Map();   // repo -> { at, saved }: what its gist held when last asked, and when that was last changed
   const checked = new Set();   // the apps compared since the page was last opened or come back to
 
-  function gistDays() {
+  function gistMoments() {
     try { return JSON.parse(stored(GISTS)) || {}; } catch (e) { return {}; }
   }
 
   // If the entries carry updatedAt, only that counts, because their other dates can be ones you typed (Fairbairn's due dates).
   // Otherwise every date in it is a day you did something. A date still to come is never a change.
-  function dayIn(record) {
-    const today = dayOf(Date.now()), stamps = [], dates = [];
+  // Only some apps note the time of everything you do: with updatedAt (Fairbairn), or with where you left off, place.at (Flux, Circuits).
+  // The others note the day. For those, the time is when the gist was last changed (`changed`), if that was on the same day:
+  // they save to it as soon as you finish something.
+  function momentIn(record, changed) {
+    const now = Date.now(), today = dayOf(now), stamps = [], dates = [];
     const note = (v, key) => {
-      let day = "";
-      if (typeof v === "number") { if (v > Date.UTC(2020, 0) && v < Date.UTC(2100, 0)) day = dayOf(v); }
+      let day = "", time = 0;
+      if (typeof v === "number") { if (v > Date.UTC(2020, 0) && v < Date.UTC(2100, 0)) time = v; }
       else if (/^(s:)?\d{4}-\d\d-\d\d$/.test(v)) day = v.slice(-10);   // Fika marks some of its days "s:"
-      else if (/^\d{4}-\d\d-\d\dT/.test(v) && !isNaN(Date.parse(v))) day = dayOf(v);
-      if (day && day <= today) (key === "updatedAt" ? stamps : dates).push(day);
+      else if (/^\d{4}-\d\d-\d\dT/.test(v)) time = Date.parse(v) || 0;
+      if (time) day = dayOf(time);
+      if (day && day <= today) (key === "updatedAt" ? stamps : dates).push({ day, time: Math.min(time, now) });
     };
     const walk = (v, key) => {
       if (v && typeof v === "object") for (const k in v) { if (!Array.isArray(v)) note(k); walk(v[k], k); }
       else if (v) note(v, key);
     };
     walk(record);
-    return (stamps.length ? stamps : dates).sort().pop() || "";
+    const all = stamps.length ? stamps : dates, day = all.map(m => m.day).sort().pop();
+    if (!day) return NONE;
+    let time = 0;
+    if (stamps.length || record.place?.at) time = Math.max(...all.filter(m => m.day === day).map(m => m.time));
+    if (!time && changed && dayOf(changed) === day) time = Math.min(Date.parse(changed), now);
+    return { day, time };
   }
 
-  function inWords(day) {
-    const ago = Math.round((Date.parse(dayOf(Date.now())) - Date.parse(day)) / 864e5);
-    if (ago <= 0) return "today";
-    if (ago === 1) return "yesterday";
-    if (ago < 7) return ago + " days ago";
+  const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+  function inWords({ day, time }) {
+    const ago = (n, unit) => `${n} ${unit}${n === 1 ? "" : "s"} ago`, minutes = Math.floor((Date.now() - time) / 6e4);
+    if (time && minutes < 1) return "just now";
+    if (time && minutes < 60) return ago(minutes, "minute");
+    if (time && minutes < 24 * 60) return ago(Math.floor(minutes / 60), "hour");
+    const days = Math.round((Date.parse(dayOf(Date.now())) - Date.parse(day)) / 864e5);
+    if (days <= 0) return "today";
+    if (days === 1) return "yesterday";
+    if (days <= 3) return ago(days, "day");
     const [y, m, d] = day.split("-").map(Number);
-    const month = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"][m - 1];
-    return `${d} ${month}${y === new Date().getFullYear() ? "" : " " + y}`;
+    return `${d} ${MONTHS[m - 1]}${y === new Date().getFullYear() ? "" : " " + y}`;
   }
 
-  // What the sync page says about an app too: { newer: "here" | "gist" | "both" | "", here: day, gist: day }, or null before it is known.
+  // What the sync page says about an app too: { newer: "here" | "gist" | "both" | "", here: moment, gist: moment }, or null before it is known.
   function compare(repo) {
-    return checked.has(repo) ? { newer: Connect.newer(repo, saved.get(repo).saved), here: dayIn(Connect.record(repo)), gist: dayIn(saved.get(repo).saved) } : null;
+    if (!checked.has(repo)) return null;
+    const last = saved.get(repo);
+    return { newer: Connect.newer(repo, last.saved), here: momentIn(Connect.record(repo)), gist: momentIn(last.saved, last.at) };
   }
   const NEWER = { here: "newer here", gist: "newer in gist", both: "new in both" };
 
+  // A short stand-in for what an app has here, to see later whether it has changed.
+  const printOf = repo => [...JSON.stringify(Connect.record(repo))].reduce((h, c) => (h * 31 + c.codePointAt(0)) | 0, 0);
+
+  // On the same day, with a time for the gist only, that time counts unless this device has something newer, whose time nobody knows.
+  // Before GitHub has answered: unless what is here has changed since the gist was last seen to have all of it (`here` in GISTS).
+  function newest(repo, known) {
+    const here = known ? known.here : momentIn(Connect.record(repo)), kept = !known && tokenOf(repo) && gistMoments()[repo];
+    const gist = known ? known.gist : kept || NONE;
+    if (here.day !== gist.day) return here.day > gist.day ? here : gist;
+    if (here.time || !gist.time) return here.time > gist.time ? here : gist;
+    return (known ? known.newer === "here" || known.newer === "both" : kept.here !== printOf(repo)) ? here : gist;
+  }
+
   function markUpdated() {
-    const days = gistDays();
     for (const a of place.querySelectorAll("a")) {
-      const repo = repoOf(a), known = compare(repo);
-      const day = [dayIn(Connect.record(repo)), known ? known.gist : tokenOf(repo) && days[repo] || ""].sort().pop();
+      const repo = repoOf(a), known = compare(repo), last = newest(repo, known);
       let tag = a.querySelector("time");
-      if (!day) { if (tag) tag.remove(); continue; }
+      if (!last.day) { if (tag) tag.remove(); continue; }
       if (!tag) { tag = el("time"); a.querySelector("b").append(tag); }
-      tag.dateTime = day;
-      tag.textContent = inWords(day) + (known && known.newer ? " · " + NEWER[known.newer] : "");
+      tag.dateTime = last.time ? new Date(last.time).toISOString() : last.day;
+      tag.textContent = inWords(last) + (known && known.newer ? " · " + NEWER[known.newer] : "");
       tag.setAttribute("aria-label", "last updated " + tag.textContent);
     }
   }
 
   // Asks GitHub with the tokens the apps have here. An app that isn't connected is looked up with the others' tokens.
-  // A gist is read again only when it has changed. If GitHub can't be reached, the last days stay.
+  // A gist is read again only when it has changed. If GitHub can't be reached, the last ones stay.
   let asking = false, again = false;
   async function askGists() {
     if (asking) { again = true; return; }
@@ -186,9 +214,15 @@
         } catch (e) {}   // offline, or a token GitHub won't take: go on with the next
       }
       if (checked.size) {
-        const days = gistDays();
-        for (const repo of checked) days[repo] = dayIn(saved.get(repo).saved);
-        try { localStorage.setItem(GISTS, JSON.stringify(days)); localStorage.removeItem("launchpad.gists.v1"); } catch (e) {}
+        const moments = gistMoments();
+        for (const repo of checked) {
+          const { newer, gist } = compare(repo);
+          moments[repo] = { ...gist, here: newer === "here" || newer === "both" ? null : printOf(repo) };
+        }
+        try {
+          localStorage.setItem(GISTS, JSON.stringify(moments));
+          ["launchpad.gists.v1", "launchpad.gists.v2"].forEach(old => localStorage.removeItem(old));
+        } catch (e) {}
         mark();
       }
     } finally { asking = false; }
@@ -208,12 +242,14 @@
   // On opening, on coming back from an app, and after connecting, both sides may have changed: say nothing about them until GitHub has answered.
   function look() { checked.clear(); mark(); askGists(); }
   document.addEventListener("changed", look);
-  window.Launchpad = { compare, dayIn, inWords };
+  window.Launchpad = { compare, momentIn, inWords };
 
   mark();
   addEventListener("pageshow", look);
   addEventListener("storage", mark);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) look(); });
+  // The minutes move on while the page is open.
+  setInterval(() => { if (!document.hidden && !document.getElementById("home").hidden) mark(); }, 6e4);
 
   let kept = null;
   try { kept = localStorage.getItem(KEY); if (kept) show(merge(JSON.parse(kept))); } catch (e) { kept = null; }

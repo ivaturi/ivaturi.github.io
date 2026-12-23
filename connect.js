@@ -75,7 +75,7 @@ const Connect = (() => {
     const found = await Promise.all(repos.map(async repo => {
       const gist = gists.find(g => fileName(g, repo));
       if (!gist) return { repo };   // nothing saved yet: what is here becomes the first copy
-      return read(token, repo, gist.id);
+      return { ...await read(token, repo, gist.id), at: gist.updated_at };
     }));
     for (const f of found) f.differs = !!f.saved && extra(record(f.repo), f.saved);
     return { token, found };

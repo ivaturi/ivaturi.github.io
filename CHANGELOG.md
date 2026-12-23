@@ -2,6 +2,23 @@
 
 Newest first. Each entry carries the stakeholder summary that also goes in the GitHub Release.
 
+## 0.8.0 · Minutes and hours (2026-12-23)
+
+**What's new for you**
+
+- "Last updated" is finer: just now, 5 minutes ago, 2 hours ago, then yesterday, up to 3 days ago, and after that the date. The same on the github sync page and in the question about which to keep.
+- When only the day is known, it says "today" and doesn't guess the time.
+
+**What we're testing**
+
+- Does the time tell you at a glance whether what you just did has been saved?
+
+**Known gaps**
+
+- Fairbairn, Flux and Circuits note the time of what you do. Fika, Bora and Agora note only the day, so their time is when your gist last changed, if that was the same day. Without a connected gist they show only days.
+- If something reached the gist later the same day, say after being offline, the time is when it arrived.
+- Checked in a simulated phone and iPad only, with a made-up GitHub.
+
 ## 0.7.0 · Which is newer (2026-12-23)
 
 **What's new for you**

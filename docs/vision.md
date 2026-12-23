@@ -14,7 +14,7 @@ One place to open any of Abhi's apps from.
 
 1. One tap to any app. *(Device: phone)*
 2. Everything fits one phone screen. *(Device: phone)*
-3. Quiet: paper, ink and type. No cards, icons or badges, except the small sync dot and the day you last changed something. *(Same look as Fika and Fairbairn; dot: Abhi, 2026-12-22; day: Abhi, 2026-12-23)*
+3. Quiet: paper, ink and type. No cards, icons or badges, except the small sync dot and when you last changed something. *(Same look as Fika and Fairbairn; dot: Abhi, 2026-12-22; day: Abhi, 2026-12-23)*
 4. Small type, all lowercase; the app name in bold. *(Abhi, 2026-12-22)*
 5. Each app keeps its own look; the launchpad doesn't imitate them.
 6. The repositories say what shows: a tag adds or promotes an app, with no edit here. *(Abhi, 2026-12-22)*

@@ -39,10 +39,12 @@ The version at the foot of the page opens `#versions`: the "What's new for you" 
 
 ## Last updated
 
-The day after the dot is the newest day in the app's own record, `<repository>.progress.v<n>` or `<repository>.data.v<n>`, here or in its gist, whichever is later. If the entries carry `updatedAt`, only that counts; otherwise every date does, except ones still to come. The gist's day is kept in this browser, so it also shows offline.
+After the dot is the newest moment in the app's own record, `<repository>.progress.v<n>` or `<repository>.data.v<n>`, here or in its gist, whichever is later. If the entries carry `updatedAt`, only that counts; otherwise every date does, except ones still to come. The gist's moment is kept in this browser, so it also shows offline.
+
+It reads "just now", minutes, hours, "yesterday", up to "3 days ago", then the date. The time comes from the record if the app notes one for everything you do: `updatedAt` on its entries (Fairbairn), or `place.at` with other times beside it (Flux, Circuits). For an app that notes only days (Fika, Bora, Agora), it is when the gist last changed, if that was on the same day. Otherwise the page says only the day.
 
 After it, "newer here", "newer in gist" or "new in both": `Connect.newer` in `connect.js` compares what is in the two. Nothing is said when they match.
 
-A new app gets its day by using those names. An app with neither shows no day.
+A new app gets this by using those names. An app with neither shows nothing.
 
 MIT, see [LICENSE](LICENSE). The Inter font has [its own licence](fonts/Inter-OFL.txt).

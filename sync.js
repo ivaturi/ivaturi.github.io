@@ -126,13 +126,17 @@
     return `${d.getDate()} ${["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"][d.getMonth()]}, ${time}`;
   }
 
-  // Both days, unless they would seem to contradict it: a side can have something new and still the earlier day.
+  // When each side last changed, unless that would seem to contradict it: a side can have something new and still the earlier moment.
+  // On the same day, two moments can be told apart only if both have a time; if not, the newer side's is enough.
   function sideBySide({ newer, here, gist }) {
-    const { inWords } = Launchpad, both = here && gist;
-    if (!newer) return here ? "same here and in your gist" : "";
+    const { inWords } = Launchpad, both = here.day && gist.day;
+    if (!newer) return here.day ? "same here and in your gist" : "";
     if (newer === "both") return "new in both." + (both ? ` here: ${inWords(here)}. gist: ${inWords(gist)}` : "");
-    if (newer === "here") return !gist ? "only here" + (here ? ": " + inWords(here) : "") : "newer here" + (both && here >= gist ? `: ${inWords(here)}. gist: ${inWords(gist)}` : "");
-    return !here ? "only in gist" + (gist ? ": " + inWords(gist) : "") : "newer in gist" + (both && gist >= here ? `: ${inWords(gist)}. here: ${inWords(here)}` : "");
+    const [first, other, name, otherName] = newer === "here" ? [here, gist, "here", "gist"] : [gist, here, "in gist", "here"];
+    if (!other.day) return "only " + name + (first.day ? ": " + inWords(first) : "");
+    const sameDay = first.day === other.day, timed = first.time && other.time;
+    if (first.day < other.day || sameDay && timed && first.time < other.time) return "newer " + name;
+    return `newer ${name}: ${inWords(first)}` + (sameDay && !timed ? "" : `. ${otherName}: ${inWords(other)}`);
   }
   const compared = repo => { const c = Launchpad.compare(repo); return c ? sideBySide(c) : ""; };
 
@@ -144,11 +148,11 @@
   const askPage = () => {
     const list = apps().filter(a => asking.found.some(f => f.differs && f.repo === a.repo));
     const sides = list.map(app => {
-      const { saved } = asking.found.find(f => f.repo === app.repo);
-      return { app, newer: Connect.newer(app.repo, saved), here: Launchpad.dayIn(Connect.record(app.repo)), gist: Launchpad.dayIn(saved) };
+      const { saved, at } = asking.found.find(f => f.repo === app.repo);
+      return { app, newer: Connect.newer(app.repo, saved), here: Launchpad.momentIn(Connect.record(app.repo)), gist: Launchpad.momentIn(saved, at) };
     });
-    // One app: its days go with the choices. More: a line for each.
-    const [one] = sides, from = day => list.length === 1 && day ? `from ${Launchpad.inWords(day)}. ` : "";
+    // One app: its moments go with the choices. More: a line for each.
+    const [one] = sides, from = moment => list.length === 1 && moment.day ? `from ${Launchpad.inWords(moment)}. ` : "";
     return [
       lead("there's progress on this device."),
       note(`${inWords(list)} ${list.length === 1 ? "has" : "have"} something here that isn't in your gist. which do you want to keep?`),
