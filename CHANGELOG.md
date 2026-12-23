@@ -2,6 +2,24 @@
 
 Newest first. Each entry carries the stakeholder summary that also goes in the GitHub Release.
 
+## 0.12.0 · Choose the typeface (2026-12-23)
+
+**What's new for you**
+
+- A typeface setting, under the theme: lora, a soft serif, or space, a crisp sans. It goes with every theme, and the apps follow it.
+- Simple takes the typeface you choose too. It is now the plain paper colors, and no longer has a look of its own.
+- A device where you haven't chosen anything starts in ocean, light, with space. What you have chosen stays.
+- Until you tap the sun it is light, and no longer follows the device.
+
+**What we're testing**
+
+- Do you settle on one typeface, or change it with the theme?
+
+**Known gaps**
+
+- Inside the apps, each needs its own small release to follow.
+- Checked in a simulated phone only.
+
 ## 0.11.0 · One settings page for every app (2026-12-23)
 
 **What's new for you**

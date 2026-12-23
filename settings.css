@@ -1,5 +1,5 @@
 /* The settings page, the same in the launchpad and in every app (they load this file as /settings.css).
-   The order is the same everywhere too: theme, github sync, launchpad; then what only that app has; then version and sources.
+   The order is the same everywhere too: theme, typeface, github sync, launchpad; then what only that app has; then version and sources.
    The markup is in the README, under "The settings page". Colors and fonts come from themes.css. Everything is lowercase, and there are no lines. */
 :is(#app, main):has(> .settings, > * > .settings) {
   max-width: 34rem; padding: calc(1.25rem + env(safe-area-inset-top)) 1.5rem calc(1.25rem + env(safe-area-inset-bottom));
@@ -28,10 +28,12 @@
 .settings .s-tight .s-row { min-height: 40px; padding: .3rem 0; }
 .settings .s-side { display: flex; gap: 1.6rem; }
 .settings .s-side .s-row { width: auto; }
-/* A theme: its name in its own typeface, and a flat strip of its light and dark paper with two colors between them that the others don't have.
+/* A theme: its name in the typeface in use, and a flat strip of its light and dark paper with two colors between them that the others don't have.
    Nothing round or with a ring, which would look like a button of its own. */
-.settings :is(.s-autumn, .s-ocean) b { font-family: "Fraunces", Georgia, serif; }
-.settings :is(.s-autumn, .s-ocean)[aria-checked=true] b { font-weight: 800; }
+.settings :is(.s-autumn, .s-ocean, .s-simple) b { font-family: var(--title); }
+/* A typeface: its name in itself. */
+.settings .s-lora b { font-family: "Lora", Georgia, serif; }
+.settings .s-space b { font-family: "Space Grotesk", "Helvetica Neue", sans-serif; }
 .settings .s-row i { flex: none; width: 104px; height: 18px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 25%, transparent); background: linear-gradient(90deg, var(--s1) 25%, var(--s2) 25% 50%, var(--s3) 50% 75%, var(--s4) 75%); }
 .s-autumn { --s1: #f3e3cf; --s2: #e39a3b; --s3: #b8391f; --s4: #4a1f18; }
 .s-ocean { --s1: #d9eae8; --s2: #6fb3b8; --s3: #1c7560; --s4: #0f2e3d; }

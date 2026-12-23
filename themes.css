@@ -1,8 +1,43 @@
-/* The themes: their fonts and colors, and nothing about any page, so that other pages on this site can use them too. */
+/* The themes: their colors and the typefaces, and nothing about any page, so that other pages on this site can use them too. */
 @font-face {
   font-family: "Inter"; font-weight: 100 900; font-display: swap;
   src: url("fonts/inter-latin-wght-normal.woff2") format("woff2");
 }
+/* The two typefaces to choose from. The second file of each has the letters beyond western Europe, such as ō and ź. */
+@font-face {
+  font-family: "Lora"; font-weight: 400 700; font-style: normal; font-display: swap;
+  src: url("fonts/lora-latin-wght-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Lora"; font-weight: 400 700; font-style: normal; font-display: swap;
+  src: url("fonts/lora-latin-ext-wght-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Lora"; font-weight: 400 700; font-style: italic; font-display: swap;
+  src: url("fonts/lora-latin-wght-italic.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Lora"; font-weight: 400 700; font-style: italic; font-display: swap;
+  src: url("fonts/lora-latin-ext-wght-italic.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Space Grotesk"; font-weight: 300 700; font-style: normal; font-display: swap;
+  src: url("fonts/space-grotesk-latin-wght-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Space Grotesk"; font-weight: 300 700; font-style: normal; font-display: swap;
+  src: url("fonts/space-grotesk-latin-ext-wght-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Space Grotesk has no italic, so it stays upright where one is asked for, and isn't slanted by the browser. */
+@font-face {
+  font-family: "Space Grotesk"; font-weight: 300 700; font-style: italic; font-display: swap;
+  src: url("fonts/space-grotesk-latin-wght-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Space Grotesk"; font-weight: 300 700; font-style: italic; font-display: swap;
+  src: url("fonts/space-grotesk-latin-ext-wght-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Fraunces: only until every app has moved to the two above. */
 @font-face {
   font-family: "Fraunces"; font-weight: 100 900; font-display: swap;
   src: url("fonts/fraunces-latin-opsz-normal.woff2") format("woff2");
@@ -11,13 +46,16 @@
   font-family: "Fraunces"; font-weight: 100 900; font-style: italic; font-display: swap;
   src: url("fonts/fraunces-latin-opsz-italic.woff2") format("woff2");
 }
-:root { --title: "Fraunces", Georgia, serif; --text: "Inter", -apple-system, "Helvetica Neue", sans-serif; }
+:root { --text: "Inter", -apple-system, "Helvetica Neue", sans-serif; }
+/* The typeface for titles and names, the same choice in every theme. theme.js puts data-font on the page. */
+:root, [data-font=space] { --title: "Space Grotesk", "Helvetica Neue", sans-serif; }
+[data-font=lora] { --title: "Lora", Georgia, serif; }
 /* The themes, each light and dark. accent: the title's full stop, not connected, and what you touch. synced: connected. mark: the highlighter.
    theme.js puts data-theme and data-mode on the page; the samples in settings carry their own. */
-:root, [data-theme=autumn] { --paper: #f3e3cf; --ink: #3b1a12; --soft: #7a4e3e; --accent: #b8391f; --synced: #5c6b2f; --mark: #e39a3b80; --grain: .5; color-scheme: light; }
-[data-theme=autumn][data-mode=dark] { --paper: #4a1f18; --ink: #f8e6cf; --soft: #dcb79d; --accent: #f58f42; --synced: #b9c96c; --mark: #e39a3b55; --grain: .3; color-scheme: dark; }
-[data-theme=ocean] { --paper: #d9eae8; --ink: #0f3440; --soft: #3f626d; --accent: #b93a25; --synced: #1c7560; --mark: #f3d08ab0; --grain: .5; color-scheme: light; }
+:root, [data-theme=ocean] { --paper: #d9eae8; --ink: #0f3440; --soft: #3f626d; --accent: #b93a25; --synced: #1c7560; --mark: #f3d08ab0; --grain: .5; color-scheme: light; }
 [data-theme=ocean][data-mode=dark] { --paper: #0f2e3d; --ink: #e6f2ee; --soft: #a6c3c7; --accent: #ff8069; --synced: #6fd0a5; --mark: #3f8fa080; --grain: .3; color-scheme: dark; }
-/* The launchpad's look before it had themes: one typeface, no grain and no highlighter. */
-[data-theme=simple] { --title: var(--text); --paper: #f6f5f1; --ink: #1b1b1b; --soft: #6f6d68; --accent: #c0392b; --synced: #3d8b57; --mark: transparent; --grain: 0; color-scheme: light; }
+[data-theme=autumn] { --paper: #f3e3cf; --ink: #3b1a12; --soft: #7a4e3e; --accent: #b8391f; --synced: #5c6b2f; --mark: #e39a3b80; --grain: .5; color-scheme: light; }
+[data-theme=autumn][data-mode=dark] { --paper: #4a1f18; --ink: #f8e6cf; --soft: #dcb79d; --accent: #f58f42; --synced: #b9c96c; --mark: #e39a3b55; --grain: .3; color-scheme: dark; }
+/* Plain: no grain and no highlighter. */
+[data-theme=simple] { --paper: #f6f5f1; --ink: #1b1b1b; --soft: #6f6d68; --accent: #c0392b; --synced: #3d8b57; --mark: transparent; --grain: 0; color-scheme: light; }
 [data-theme=simple][data-mode=dark] { --paper: #1a1a19; --ink: #efeeea; --soft: #a5a39d; --accent: #ec7565; --synced: #6cbf8a; --mark: transparent; --grain: 0; color-scheme: dark; }

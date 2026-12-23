@@ -15,15 +15,15 @@ main {
   padding: calc(2.4rem + env(safe-area-inset-top)) 1.5rem calc(2rem + env(safe-area-inset-bottom));
 }
 .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2.1rem; }
-h1 { font: 900 2.7rem/1.1 var(--title); letter-spacing: -.035em; }
-h1 em { font-weight: 300; }
+h1 { font: 700 2.65rem/1.1 var(--title); letter-spacing: -.035em; }
+h1 em { font-weight: 400; }
 /* A group: its name in the margin, level with the first app; its apps in one column down the page. */
 section { display: grid; grid-template-columns: 5.4rem 1fr; column-gap: 1.1rem; margin-top: 1.7rem; }
 h2 { padding-top: .95rem; font-size: .85rem; font-weight: 400; line-height: 1.35; color: var(--soft); overflow-wrap: break-word; }
 ul { list-style: none; }
 /* The padding makes the whole row, and the space around it, easy to hit with a thumb. */
 a { display: block; padding: .6rem 0; color: inherit; text-decoration: none; }
-b { display: flex; flex-wrap: wrap; align-items: baseline; font: 800 1.35rem/1.25 var(--title); letter-spacing: -.02em; }
+b { display: flex; flex-wrap: wrap; align-items: baseline; font: 700 1.35rem/1.25 var(--title); letter-spacing: -.02em; }
 span { display: block; text-wrap: balance; margin-top: .1rem; font-size: .9rem; color: var(--soft); }
 h1 span { display: inline; margin: 0; font-size: inherit; color: var(--accent); }
 /* The gear, right beside the title, opens settings. The sun, apart from it at the top right, switches between light and dark, and is filled in dark.
@@ -91,22 +91,18 @@ input::placeholder { color: var(--soft); opacity: 1; }
 .sheet li { padding: .3rem 0; }
 .sheet li button { min-height: 44px; padding-left: 2rem; font-size: .8rem; color: var(--soft); }
 
-/* Simple: the sizes and weights that go with its typeface. The title is plain, and which side is newer follows a dot. */
+/* Simple has no highlighter: which side is newer follows a dot. */
 html[data-theme=simple] {
-  & main { padding-top: calc(3rem + env(safe-area-inset-top)); }
-  & .top { margin-bottom: 2.8rem; }
-  & h1 { font-size: 2rem; font-weight: 300; line-height: 1.4; letter-spacing: -.02em; }
-  & h1 em { font-style: normal; }
-  & h1 span { display: none; }
-  & h2 { padding-top: .82rem; }
-  & header h2 { padding: 0; }
-  & b { font-size: 1.15rem; font-weight: 600; line-height: 1.3; letter-spacing: 0; }
-  & .sheet li b { font-size: 1rem; }
-  & u { width: 6px; height: 6px; margin: 0 .6rem 0 .5rem; border-width: 1px; transform: translateY(1px); }
-  & time { font-weight: 300; line-height: inherit; }
   & mark { margin: 0; padding: 0; color: inherit; }
   & mark::before { content: "· "; }
-  & .lead { font-size: 1.35rem; font-weight: 300; line-height: 1.35; letter-spacing: -.01em; }
+}
+
+/* Space Grotesk is wide, so it is a little smaller and closer. It has no italic: light against bold does the work. */
+html[data-font=space] {
+  & h1 { font-size: 2.45rem; letter-spacing: -.05em; }
+  & h1 em { font-weight: 300; }
+  & b { font-size: 1.25rem; letter-spacing: -.03em; }
+  & .sheet li b { font-size: 1.1rem; }
 }
 
 /* Small phones: closer together. */
@@ -116,12 +112,6 @@ html[data-theme=simple] {
   h1 { font-size: 2rem; }
   section { margin-top: .6rem; }
   h2 { padding-top: .8rem; }
-  html[data-theme=simple] {
-    & main { padding-top: calc(1.5rem + env(safe-area-inset-top)); }
-    & .top { margin-bottom: .6rem; }
-    & h1 { font-size: 1.6rem; }
-    & h2 { padding-top: .66rem; }
-    & header h2 { padding: 0; }
-  }
+  html[data-font=space] h1 { font-size: 1.85rem; }
   a { padding: .45rem 0; }
 }

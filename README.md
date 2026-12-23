@@ -35,18 +35,18 @@ A new app fits in if it keeps everything in `localStorage`, under names that sta
 
 ## Themes
 
-`theme.js` puts `data-theme` (autumn, ocean or simple) and `data-mode` (light or dark) on the page, and `themes.css` has the fonts and the colors for each. The choice is kept in `launchpad.look.v1`. For another theme, add its light and dark colors to `themes.css`, its name to `THEMES`, and a button in `#settings` in `index.html`. Simple also has its own sizes and weights, at the end of `style.css`.
+`theme.js` puts `data-theme` (autumn, ocean or simple), `data-font` (lora or space) and `data-mode` (light or dark) on the page, and `themes.css` has the colors and the typefaces. The theme sets only colors and the typeface only letters, so any two go together. The choice is kept in `launchpad.look.v1` as `{ theme, font, mode }`; until there is one, it is ocean, space and light. For another theme, add its light and dark colors to `themes.css`, its name to `THEMES`, and a button in `#settings` in `index.html`. For another typeface, add its files and its `--title` to `themes.css`, its name to `FONTS`, a button in `#settings`, and its name in itself to `settings.css`. The apps list both in their own `js/theme.js` and settings.
 
 ## The settings page
 
 `settings.css` is the look of the settings page here and in every app, which loads it as `/settings.css` after `/themes.css`. A change to it reaches all of them at once. Each app writes its own markup, in this order:
 
-1. `theme`: "same as launchpad" (in the apps only), autumn, ocean, simple.
+1. `theme`: "same as launchpad" (in the apps only), autumn, ocean, simple. Then `typeface`: "same as launchpad" (in the apps only), lora, space.
 2. `github sync` (connected or not connected) and `launchpad` (your other apps).
 3. What only this app has, each group under a small label.
 4. The name and version (release notes), and `sources`, which opens a page of its own.
 
-The page is `<div class="settings">` with a `<header>` (title, close), `.s-label` over a group or `.s-group` for one without a label, and `.s-row` for each row: a `<span>`, with a `<small>` for a note, then `.s-note` at the right. An arrow means that the row opens a page. For a choice, the row is a `role="radio"` with its name in `<b>` and an `<em>in use</em>`; a theme also has `.s-autumn`, `.s-ocean` or `.s-simple`, and an empty `<i>` for its strip. `.s-hint` and `.s-print` are for whole sentences.
+The page is `<div class="settings">` with a `<header>` (title, close), `.s-label` over a group or `.s-group` for one without a label, and `.s-row` for each row: a `<span>`, with a `<small>` for a note, then `.s-note` at the right. An arrow means that the row opens a page. For a choice, the row is a `role="radio"` with its name in `<b>` and an `<em>in use</em>`; a theme also has `.s-autumn`, `.s-ocean` or `.s-simple`, and an empty `<i>` for its strip, and a typeface has `.s-lora` or `.s-space`. `.s-hint` and `.s-print` are for whole sentences.
 
 ## Release notes
 
@@ -62,4 +62,4 @@ After it, "newer here", "newer in gist" or "new in both": `Connect.newer` in `co
 
 A new app gets this by using those names. An app with neither shows nothing.
 
-MIT, see [LICENSE](LICENSE). The fonts have their own licences: [Inter](fonts/Inter-OFL.txt), [Fraunces](fonts/Fraunces-OFL.txt).
+MIT, see [LICENSE](LICENSE). The fonts have their own licences: [Inter](fonts/Inter-OFL.txt), [Lora](fonts/Lora-OFL.txt), [Space Grotesk](fonts/SpaceGrotesk-OFL.txt).
