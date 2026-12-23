@@ -2,6 +2,20 @@
 
 Newest first. Each entry carries the stakeholder summary that also goes in the GitHub Release.
 
+## 0.10.1 · Telling the themes apart (2026-12-23)
+
+**What's new for you**
+
+- In settings, each theme's strip shows the colors that set it apart: gold and rust, sea greens, or grays. Before, all three had the same reds in the middle.
+
+**What we're testing**
+
+- Can you tell the themes apart at a glance?
+
+**Known gaps**
+
+- Checked in a simulated phone and iPad only.
+
 ## 0.10.0 · Simple, a sun and a gear (2026-12-23)
 
 **What's new for you**
