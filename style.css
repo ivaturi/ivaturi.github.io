@@ -63,6 +63,7 @@ article li + li { margin-top: .4rem; }
 button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; -webkit-appearance: none; }
 button:disabled { opacity: .5; }
 .go { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 48px; margin-top: 1.2rem; font-weight: 600; text-align: left; }
+.go + .about { margin-top: -.5rem; }
 .go em { font-style: normal; }
 .go:active { color: var(--accent); }
 @media (hover: hover) { .go:hover { color: var(--accent); } }

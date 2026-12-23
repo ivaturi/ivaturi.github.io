@@ -2,7 +2,7 @@
 // Nothing here is needed to use an app: each one still connects and disconnects by itself, and this page shows the result.
 //
 // Connecting puts a token where an app looks for it, "<repo>.gist.token". The app does the rest when it next opens:
-// it finds its gist by file name and merges what is on this device into it.
+// it merges what is on this device into its gist. If there is something here that the gist doesn't have, this page asks first.
 // "disconnect all" also sets aside everything the apps keep in this browser, tokens included, so they start empty and
 // nothing done in them afterwards can reach your gists. Connecting again clears that and puts yours back as it was.
 // It all stays on this device, under AWAY: { since, code, keys: { every key that isn't the launchpad's own } }.
@@ -13,7 +13,9 @@
   const LINK = [".gist.token", ".gist.id", ".synced", ".lastSync", ".share.id", ".share.prefs"];
   const line = document.getElementById("status");
   const pages = { "#sync": document.getElementById("sync"), "#disconnect": document.getElementById("disconnect") };
+  const STAY = {}, OFFLINE = "couldn't reach github. check you're online and try again.";
   let problem = "", typed = "", busy = false;   // typed: what was in the box, kept when the page is drawn again
+  let asking = null;   // what look() found, while the page asks what to do with progress that is only here
 
   const apps = () => [...document.querySelectorAll("#groups a")].map(a => ({
     repo: decodeURIComponent(a.getAttribute("href")).replace(/\//g, ""), name: a.querySelector("b").firstChild.textContent }));
@@ -25,33 +27,84 @@
   }
 
   // ---- What the buttons do ----
-  // GitHub is asked first, so a mistyped token is never saved. Resolves to the gists the token can see (first page).
-  async function askGitHub(token, page = 1) {
+  // GitHub is asked first, so a mistyped token is never saved. Resolves to a page of the gists the token can see, or to one gist.
+  async function askGitHub(token, page = 1, one = "") {
     let res;
     try {
-      res = await fetch(`https://api.github.com/gists?per_page=100&page=${page}`, { cache: "no-store",
+      res = await fetch("https://api.github.com/gists" + (one || `?per_page=100&page=${page}`), { cache: "no-store",
         headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github+json" } });
-    } catch (e) { throw new Error("couldn't reach github. check you're online and try again."); }
+    } catch (e) { throw new Error(OFFLINE); }
     if (res.status === 401) throw new Error("github didn't accept that token. check you copied all of it, and that it hasn't expired.");
     if (res.status === 403 || res.status === 404) throw new Error("that token can't read gists. it needs gists: read and write.");
     if (!res.ok) throw new Error("github had a problem. try again in a while.");
     return res.json();
   }
 
-  async function connect(list) {
+  // An app's own record here, and the file it keeps in its gist: "<repo>-progress.json" or "<repo>.json".
+  const recordKey = repo => Object.keys(localStorage).find(k => k.startsWith(repo + ".") && /^(progress|data)\.v\d+$/.test(k.slice(repo.length + 1)));
+  const fileOf = (gist, repo) => gist.files[repo + "-progress.json"] || gist.files[repo + ".json"];
+  const parse = text => { try { return JSON.parse(text) || {}; } catch (e) { return {}; } };
+
+  // Whether everything in `a` is in `b` already. Empty values say nothing, and neither does when Fika was last started over (see settle).
+  function within(a, b) {
+    if (!a) return true;
+    if (Array.isArray(a)) return a.every(x => Array.isArray(b) && b.some(y => within(x, y)));
+    if (typeof a === "object") return Object.keys(a).every(k => k === "resetAt" || within(a[k], b && b[k]));
+    return a === b;
+  }
+
+  // Finds the token that works and what each app has saved with it. Changes nothing.
+  async function look(list) {
     const known = [...new Set(apps().map(a => tokenOf(a.repo)).filter(Boolean))];
-    const tokens = known.length && !typed ? known : [typed];
-    let failed;
-    for (const token of tokens) {
-      try { await askGitHub(token); } catch (e) { failed = failed || e; continue; }
-      for (const app of list) {
-        if (on(app)) continue;   // connected meanwhile, in the app itself
-        localStorage.removeItem(app.repo + ".gist.id");
-        localStorage.setItem(app.repo + ".gist.token", token);
-      }
-      return;
+    let token, gists, failed;
+    for (const t of known.length && !typed ? known : [typed]) {
+      try { gists = await askGitHub(t); token = t; break; } catch (e) { failed = failed || e; }
     }
-    throw failed;
+    if (!token) throw failed;
+    for (let page = 2, got = gists.length; got === 100 && page <= 5; page++) {
+      const more = await askGitHub(token, page);
+      got = more.length;
+      gists.push(...more);
+    }
+    const found = await Promise.all(list.map(async app => {
+      const gist = gists.find(g => fileOf(g, app.repo));
+      if (!gist) return { app };   // nothing saved yet: what is here becomes the first copy
+      const full = await askGitHub(token, 1, "/" + gist.id), file = fileOf(full, app.repo);
+      const text = file.truncated ? await fetch(file.raw_url).then(r => r.text()).catch(() => { throw new Error(OFFLINE); }) : file.content;
+      return { app, id: gist.id, saved: parse(text) };
+    }));
+    for (const f of found) {
+      const key = recordKey(f.app.repo);
+      f.differs = !!f.saved && !!key && !within(parse(localStorage.getItem(key)), f.saved);
+    }
+    return { token, found };
+  }
+
+  // Connects what was found. `leave`: where the two differ, what is saved takes the place of what is here. Otherwise the app adds them up.
+  function settle({ token, found }, leave) {
+    for (const { app, id, saved, differs } of found) {
+      if (on(app)) continue;   // connected meanwhile, in the app itself
+      const key = recordKey(app.repo);
+      if (key && saved) {
+        const here = parse(localStorage.getItem(key));
+        if (leave && differs) {
+          localStorage.setItem(key, JSON.stringify(saved));
+          for (const place of [".place.v1", ".quiz.v1"]) localStorage.removeItem(app.repo + place);   // where you left off, in Bora and Agora
+        } else if ((here.resetAt || "") !== (saved.resetAt || "")) {
+          // Fika started over here while disconnected: synced as it is, that would empty the gist too.
+          localStorage.setItem(key, JSON.stringify({ ...here, resetAt: saved.resetAt || "" }));
+        }
+      }
+      if (id) localStorage.setItem(app.repo + ".gist.id", id); else localStorage.removeItem(app.repo + ".gist.id");
+      localStorage.setItem(app.repo + ".gist.token", token);
+    }
+  }
+
+  // Asks first if an app has something here that its gist doesn't.
+  async function connect(list) {
+    const plan = await look(list);
+    if (plan.found.some(f => f.differs)) { asking = plan; return STAY; }
+    settle(plan);
   }
 
   const disconnect = app => LINK.forEach(end => localStorage.removeItem(app.repo + end));
@@ -122,13 +175,14 @@
     if (busy) return;
     busy = true; problem = ""; draw();
     try {
-      await act();
+      const stay = await act() === STAY;
       typed = "";
-      if (then != null) location.hash = then;
+      if (!stay && then != null) location.hash = then;
     } catch (e) { problem = e.message; }
     busy = false;
     refresh();
   }
+  const inWords = list => list.map(a => a.name).join(", ").replace(/, ([^,]*)$/, " and $1");
   function form(act, then, ...parts) {
     const f = el("form", "", { onsubmit: e => { e.preventDefault(); run(act, then); } });
     f.append(...parts);
@@ -146,7 +200,22 @@
     return `${d.getDate()} ${["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"][d.getMonth()]}, ${time}`;
   }
 
+  function choice(text, about, leave) {
+    const b = go(text);
+    b.onclick = () => run(() => { const plan = asking; asking = null; settle(plan, leave); }, "");
+    return [b, el("p", about, { className: "about" })];
+  }
+  const askPage = () => {
+    const list = asking.found.filter(f => f.differs).map(f => f.app);
+    return [
+      lead("there's progress on this device."),
+      note(`${inWords(list)} ${list.length === 1 ? "has" : "have"} something here that isn't in your gist. what should happen to it?`),
+      ...choice("add it to mine", "keeps both.", false),
+      ...choice("leave it out", "clears it here, and uses what's saved.", true)];
+  };
+
   function syncPage() {
+    if (asking) return askPage();
     const kept = away();
     if (kept) return [
       lead(`disconnected since ${when(kept.since)}.`),
@@ -155,7 +224,6 @@
       ...(kept.code ? [note("forgot it? paste your github token instead.")] : [])];
 
     const list = apps(), off = list.filter(a => !on(a)), some = off.length < list.length;
-    const names = off.map(a => a.name).join(", ").replace(/, ([^,]*)$/, " and $1");
     const rows = el("ul");
     rows.append(...list.map(app => {
       const li = el("li"), name = el("b", app.name), dot = el("u"), b = el("button", on(app) ? "disconnect" : "connect", { type: "button", disabled: busy });
@@ -177,7 +245,7 @@
         box("github token", { type: "password", placeholder: "github_pat_…" }), trouble(), go("connect all", true))]
       : off.length ? [
         lead(count(list) + "."),
-        note(`${names} can use the token your other apps already have. nothing to paste.`),
+        note(`${inWords(off)} can use the token your other apps already have. nothing to paste.`),
         form(() => connect(off), "", trouble(), go(off.length === 1 ? "connect " + off[0].name : "connect the rest", true))]
       : [lead(`all ${list.length} apps connected.`), trouble()];
     return [...top, rows, ...(some ? [link("disconnect all", "#disconnect")] : [])];
@@ -209,6 +277,7 @@
     // Nothing to disconnect: no apps connected, or all set aside already.
     if (location.hash === "#disconnect" && (away() || !apps().some(on))) { location.replace("#sync"); return; }
     problem = typed = "";
+    asking = null;
     draw();
   }
   document.addEventListener("marked", () => { if (!busy && !document.activeElement?.closest("form")) draw(); });
