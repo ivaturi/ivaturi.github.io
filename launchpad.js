@@ -96,21 +96,23 @@
     }
   }
 
-  // ---- Last updated ----
-  // The later of two days: when the app's gist last changed (if it is connected), and the newest day in what the app
-  // has saved in this browser. The second covers an app without a gist, and a change that hasn't reached the gist yet.
+  // ---- Last updated, and which is newer ----
+  // The later of two days: the newest one in what the app has saved in its gist, and the newest one in what it has here.
   // An app with neither shows no day. Days are "YYYY-MM-DD", local, so they compare as text.
-  const GISTS = "launchpad.gists.v1";   // { repo: when its gist last changed }, kept so the days show at once and offline
+  // After the day: whether this device or the gist has something the other doesn't. It compares what is in them (Connect.newer),
+  // because the side with the later day can still be missing something. When they match, it says nothing.
+  const GISTS = "launchpad.gists.v2";   // { repo: the newest day in its gist }, kept so the days show at once and offline
   const dayOf = time => new Date(time).toLocaleDateString("sv-SE");
+  const saved = new Map();   // repo -> { at, saved }: what its gist held when last asked, and when that was last changed
+  const checked = new Set();   // the apps compared since the page was last opened or come back to
 
-  function gistTimes() {
+  function gistDays() {
     try { return JSON.parse(stored(GISTS)) || {}; } catch (e) { return {}; }
   }
 
-  // An app keeps its record under "<repo>.progress.v<n>" or "<repo>.data.v<n>". If its entries carry updatedAt, only that
-  // counts, because their other dates can be ones you typed (Fairbairn's due dates). Otherwise every date in it is a day
-  // you did something. A date still to come is never a change.
-  function savedDay(repo) {
+  // If the entries carry updatedAt, only that counts, because their other dates can be ones you typed (Fairbairn's due dates).
+  // Otherwise every date in it is a day you did something. A date still to come is never a change.
+  function dayIn(record) {
     const today = dayOf(Date.now()), stamps = [], dates = [];
     const note = (v, key) => {
       let day = "";
@@ -123,11 +125,7 @@
       if (v && typeof v === "object") for (const k in v) { if (!Array.isArray(v)) note(k); walk(v[k], k); }
       else if (v) note(v, key);
     };
-    try {
-      for (const key of Object.keys(localStorage)) {
-        if (key.startsWith(repo + ".") && /^(progress|data)\.v\d+$/.test(key.slice(repo.length + 1))) walk(JSON.parse(stored(key)));
-      }
-    } catch (e) {}
+    walk(record);
     return (stamps.length ? stamps : dates).sort().pop() || "";
   }
 
@@ -141,51 +139,60 @@
     return `${d} ${month}${y === new Date().getFullYear() ? "" : " " + y}`;
   }
 
+  // What the sync page says about an app too: { newer: "here" | "gist" | "both" | "", here: day, gist: day }, or null before it is known.
+  function compare(repo) {
+    return checked.has(repo) ? { newer: Connect.newer(repo, saved.get(repo).saved), here: dayIn(Connect.record(repo)), gist: dayIn(saved.get(repo).saved) } : null;
+  }
+  const NEWER = { here: "newer here", gist: "newer in gist", both: "new in both" };
+
   function markUpdated() {
-    const times = gistTimes();
+    const days = gistDays();
     for (const a of place.querySelectorAll("a")) {
-      const repo = repoOf(a), gist = tokenOf(repo) && times[repo];
-      const day = [savedDay(repo), gist ? dayOf(gist) : ""].sort().pop();
+      const repo = repoOf(a), known = compare(repo);
+      const day = [dayIn(Connect.record(repo)), known ? known.gist : tokenOf(repo) && days[repo] || ""].sort().pop();
       let tag = a.querySelector("time");
       if (!day) { if (tag) tag.remove(); continue; }
       if (!tag) { tag = el("time"); a.querySelector("b").append(tag); }
       tag.dateTime = day;
-      tag.textContent = inWords(day);
+      tag.textContent = inWords(day) + (known && known.newer ? " · " + NEWER[known.newer] : "");
       tag.setAttribute("aria-label", "last updated " + tag.textContent);
     }
   }
 
-  // One question to GitHub covers every app whose gist its token can see. An app connected with another account's
-  // token is asked about with that one. Only the times are kept; if GitHub can't be reached, the last ones stay.
-  let asking = false;
+  // Asks GitHub with the tokens the apps have here. An app that isn't connected is looked up with the others' tokens.
+  // A gist is read again only when it has changed. If GitHub can't be reached, the last days stay.
+  let asking = false, again = false;
   async function askGists() {
-    if (asking) return;
+    if (asking) { again = true; return; }
     asking = true;
     try {
-      const left = new Map();   // gist id -> repo
-      const tokens = new Set();
-      for (const a of place.querySelectorAll("a")) {
-        const repo = repoOf(a), token = tokenOf(repo), id = stored(repo + ".gist.id");
-        if (token && id) { left.set(id, repo); tokens.add(token); }
-      }
-      const found = {};
-      for (const token of tokens) {
+      const kept = Connect.away(), repos = [...place.querySelectorAll("a")].map(repoOf).filter(r => !kept || (kept.back || []).includes(r));
+      const left = new Set(repos);
+      const own = new Map(repos.filter(tokenOf).map(r => [r, tokenOf(r)]));
+      for (const token of new Set(own.values())) {
         try {
           for (let page = 1; page <= 5 && left.size; page++) {
-            const res = await fetch(`https://api.github.com/gists?per_page=100&page=${page}`, { cache: "no-store",
-              headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github+json" } });
-            if (!res.ok) break;
-            const list = await res.json();
-            for (const g of list) if (left.has(g.id)) { found[left.get(g.id)] = g.updated_at; left.delete(g.id); }
+            const list = await Connect.askGitHub(token, page);
+            await Promise.all([...left].filter(r => !own.has(r) || own.get(r) === token).map(async repo => {
+              const id = own.has(repo) && stored(repo + ".gist.id"), gist = list.find(g => id ? g.id === id : Connect.fileName(g, repo));
+              if (!gist) return;
+              left.delete(repo);
+              const last = saved.get(repo);
+              if (!last || last.id !== gist.id || last.at !== gist.updated_at) saved.set(repo, { ...await Connect.read(token, repo, gist.id), at: gist.updated_at });
+              checked.add(repo);
+            }));
             if (list.length < 100) break;
           }
         } catch (e) {}   // offline, or a token GitHub won't take: go on with the next
       }
-      if (Object.keys(found).length) {
-        try { localStorage.setItem(GISTS, JSON.stringify({ ...gistTimes(), ...found })); } catch (e) {}
+      if (checked.size) {
+        const days = gistDays();
+        for (const repo of checked) days[repo] = dayIn(saved.get(repo).saved);
+        try { localStorage.setItem(GISTS, JSON.stringify(days)); localStorage.removeItem("launchpad.gists.v1"); } catch (e) {}
         mark();
       }
     } finally { asking = false; }
+    if (again) { again = false; askGists(); }
   }
 
   // While everything is disconnected (sync.js), the page says nothing about the apps but their names: what is in them isn't yours.
@@ -198,13 +205,15 @@
     }
     document.dispatchEvent(new Event("marked"));
   }
-  document.addEventListener("changed", () => { mark(); askGists(); });
+  // On opening, on coming back from an app, and after connecting, both sides may have changed: say nothing about them until GitHub has answered.
+  function look() { checked.clear(); mark(); askGists(); }
+  document.addEventListener("changed", look);
+  window.Launchpad = { compare, dayIn, inWords };
 
   mark();
-  // On opening, and on coming back from an app, where something may have changed.
-  addEventListener("pageshow", () => { mark(); askGists(); });
+  addEventListener("pageshow", look);
   addEventListener("storage", mark);
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) { mark(); askGists(); } });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) look(); });
 
   let kept = null;
   try { kept = localStorage.getItem(KEY); if (kept) show(merge(JSON.parse(kept))); } catch (e) { kept = null; }
@@ -216,6 +225,7 @@
       const tagged = toApps(d.items), now = JSON.stringify(tagged);
       if (now === (kept || "[]")) return;
       show(merge(tagged));
+      askGists();
       try { localStorage.setItem(KEY, now); } catch (e) {}
     })
     .catch(() => {});

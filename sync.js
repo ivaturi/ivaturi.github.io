@@ -126,6 +126,16 @@
     return `${d.getDate()} ${["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"][d.getMonth()]}, ${time}`;
   }
 
+  // Both days, unless they would seem to contradict it: a side can have something new and still the earlier day.
+  function sideBySide({ newer, here, gist }) {
+    const { inWords } = Launchpad, both = here && gist;
+    if (!newer) return here ? "same here and in your gist" : "";
+    if (newer === "both") return "new in both." + (both ? ` here: ${inWords(here)}. gist: ${inWords(gist)}` : "");
+    if (newer === "here") return !gist ? "only here" + (here ? ": " + inWords(here) : "") : "newer here" + (both && here >= gist ? `: ${inWords(here)}. gist: ${inWords(gist)}` : "");
+    return !here ? "only in gist" + (gist ? ": " + inWords(gist) : "") : "newer in gist" + (both && gist >= here ? `: ${inWords(gist)}. here: ${inWords(here)}` : "");
+  }
+  const compared = repo => { const c = Launchpad.compare(repo); return c ? sideBySide(c) : ""; };
+
   function choice(text, about, keep) {
     const b = go(text);
     b.onclick = () => run(() => { const plan = asking; asking = null; return settle(plan, keep); }, "");
@@ -133,11 +143,18 @@
   }
   const askPage = () => {
     const list = apps().filter(a => asking.found.some(f => f.differs && f.repo === a.repo));
+    const sides = list.map(app => {
+      const { saved } = asking.found.find(f => f.repo === app.repo);
+      return { app, newer: Connect.newer(app.repo, saved), here: Launchpad.dayIn(Connect.record(app.repo)), gist: Launchpad.dayIn(saved) };
+    });
+    // One app: its days go with the choices. More: a line for each.
+    const [one] = sides, from = day => list.length === 1 && day ? `from ${Launchpad.inWords(day)}. ` : "";
     return [
       lead("there's progress on this device."),
       note(`${inWords(list)} ${list.length === 1 ? "has" : "have"} something here that isn't in your gist. which do you want to keep?`),
-      ...choice("keep what's here", "replaces what's saved in your gist.", "here"),
-      ...choice("keep what's saved", "replaces what's on this device.", "saved")];
+      ...(list.length > 1 ? sides.map(s => el("p", `${s.app.name}: ${sideBySide(s)}`, { className: "side" })) : one.newer === "both" ? [note("your gist has something this device doesn't, too.")] : []),
+      ...choice("keep what's here", from(one.here) + "replaces what's saved.", "here"),
+      ...choice("keep what's saved", from(one.gist) + "replaces what's on this device.", "saved")];
   };
 
   function syncPage() {
@@ -161,7 +178,10 @@
         run(() => connect([app]));
       };
       name.append(dot);
-      li.append(name, b);
+      const about = el("div"), sides = compared(app.repo);
+      about.append(name);
+      if (sides) about.append(el("small", sides));
+      li.append(about, b);
       return li;
     }));
     const top = !some ? [

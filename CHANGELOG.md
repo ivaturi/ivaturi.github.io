@@ -2,6 +2,25 @@
 
 Newest first. Each entry carries the stakeholder summary that also goes in the GitHub Release.
 
+## 0.7.0 · Which is newer (2026-12-23)
+
+**What's new for you**
+
+- After an app's day: "newer here" when this device has something your gist doesn't, "newer in gist" the other way round, and "new in both" when each has something. When they match, it says nothing.
+- The github sync page says the same under each app, with both days.
+- The question about which to keep shows the days too.
+- An app that isn't connected is compared as well, if another app has your token.
+
+**What we're testing**
+
+- When the launchpad asks which to keep, do you know the answer without opening the app?
+
+**Known gaps**
+
+- It appears a moment after the page opens, once GitHub has answered. Offline you see only the days.
+- An app opened from its own Home Screen icon keeps its data apart, so "here" means the apps as opened from the launchpad.
+- Checked in a simulated phone and iPad only, with a made-up GitHub.
+
 ## 0.6.0 · GitHub sync, all at once (2026-12-23)
 
 **What's new for you**

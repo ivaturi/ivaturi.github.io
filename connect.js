@@ -29,14 +29,35 @@ const Connect = (() => {
   const recordKey = repo => Object.keys(localStorage).find(k => k.startsWith(repo + ".") && /^(progress|data)\.v\d+$/.test(k.slice(repo.length + 1)));
   const fileName = (gist, repo) => [repo + "-progress.json", repo + ".json"].find(name => gist.files[name]);
 
-  // Whether everything in `a` is in `b` already. Empty values say nothing, and neither do Fika's level and when it was last started over:
-  // Fika asks for a level before anything else, so a new device always has one.
+  // Whether `a` has something that `b` doesn't, by the rules the apps add two copies together with: where only one can stand,
+  // the latest version counts, and the earliest day something was finished. Empty values say nothing, and neither do Fika's level
+  // and when it was last started over: Fika asks for a level before anything else, so a new device always has one.
   const SETTINGS = ["level", "levelAt", "resetAt"];
-  function within(a, b) {
-    if (!a) return true;
-    if (Array.isArray(a)) return a.every(x => Array.isArray(b) && b.some(y => within(x, y)));
-    if (typeof a === "object") return Object.keys(a).every(k => SETTINGS.includes(k) || within(a[k], b && b[k]));
-    return a === b;
+  function extra(a, b) {
+    if (!a) return false;
+    if (Array.isArray(a)) return a.some(x => !Array.isArray(b) || !b.some(y => !extra(x, y)));
+    if (typeof a === "object") {
+      const other = b && typeof b === "object" ? b : {}, mine = a.updatedAt || a.at, theirs = other.updatedAt || other.at;
+      if (mine && theirs && mine !== theirs && !(a.done && !other.done)) return mine > theirs;
+      return Object.keys(a).some(k => !SETTINGS.includes(k) && extra(a[k], other[k]));
+    }
+    if (a === b) return false;
+    const day = /^\d{4}-\d\d-\d\d$/;
+    return day.test(a) && day.test(b) ? a < b : true;
+  }
+
+  const record = repo => { const key = recordKey(repo); return key ? parse(get(key)) : {}; };
+  // Which side has something the other doesn't: "here", "gist", "both", or "" when they match.
+  function newer(repo, saved) {
+    const here = extra(record(repo), saved), there = extra(saved, record(repo));
+    return here && there ? "both" : here ? "here" : there ? "gist" : "";
+  }
+
+  // What an app has saved in its gist.
+  async function read(token, repo, id) {
+    const full = await askGitHub(token, 1, "/" + id), name = fileName(full, repo), file = full.files[name];
+    const text = file.truncated ? await fetch(file.raw_url).then(r => r.text()).catch(() => { throw Object.assign(new Error("couldn't reach github. check you're online and try again."), { status: 0 }); }) : file.content;
+    return { repo, id, name, saved: parse(text) };
   }
 
   // Finds the first token that works, and what each app has saved with it. Changes nothing.
@@ -54,16 +75,10 @@ const Connect = (() => {
     const found = await Promise.all(repos.map(async repo => {
       const gist = gists.find(g => fileName(g, repo));
       if (!gist) return { repo };   // nothing saved yet: what is here becomes the first copy
-      const full = await askGitHub(token, 1, "/" + gist.id), name = fileName(full, repo), file = full.files[name];
-      const text = file.truncated ? await fetch(file.raw_url).then(r => r.text()).catch(() => { throw Object.assign(new Error("couldn't reach github. check you're online and try again."), { status: 0 }); }) : file.content;
-      return { repo, id: gist.id, name, saved: parse(text) };
+      return read(token, repo, gist.id);
     }));
-    for (const f of found) f.differs = differs(f);
+    for (const f of found) f.differs = !!f.saved && extra(record(f.repo), f.saved);
     return { token, found };
-  }
-  function differs({ repo, saved }) {
-    const key = recordKey(repo);
-    return !!saved && !!key && !within(parse(get(key)), saved);
   }
 
   // Connects what was found. Where the two differ, `keep` says which one stays: "here" or "saved". It takes the other's place.
@@ -117,5 +132,5 @@ const Connect = (() => {
     return { keep: which => settle(plan, which) };
   }
 
-  return { away, askGitHub, look, settle, check };
+  return { away, askGitHub, fileName, record, newer, read, look, settle, check };
 })();
