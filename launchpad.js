@@ -114,9 +114,9 @@
 
   // If the entries carry updatedAt, only that counts, because their other dates can be ones you typed (Fairbairn's due dates).
   // Otherwise every date in it is a day you did something. A date still to come is never a change.
-  // Only some apps note the time of everything you do: with updatedAt (Fairbairn), or with where you left off, place.at (Flux, Circuits).
-  // The others note the day. For those, the time is when the gist was last changed (`changed`), if that was on the same day:
-  // they save to it as soon as you finish something.
+  // The apps note the time of what you do: with updatedAt (Fairbairn), where you left off, place.at (Flux, Circuits), or changedAt
+  // (Fika, Bora, Agora). These last three noted only the day before 2026-12-23. For a day without a time, it is when the gist was
+  // last changed (`changed`), if that was on the same day: the apps save to it as soon as you finish something.
   function momentIn(record, changed) {
     const now = Date.now(), today = dayOf(now), stamps = [], dates = [];
     const note = (v, key) => {
@@ -135,7 +135,7 @@
     const all = stamps.length ? stamps : dates, day = all.map(m => m.day).sort().pop();
     if (!day) return NONE;
     let time = 0;
-    if (stamps.length || record.place?.at) time = Math.max(...all.filter(m => m.day === day).map(m => m.time));
+    if (stamps.length || record.place?.at || record.changedAt) time = Math.max(...all.filter(m => m.day === day).map(m => m.time));
     if (!time && changed && dayOf(changed) === day) time = Math.min(Date.parse(changed), now);
     return { day, time };
   }

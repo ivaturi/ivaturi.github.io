@@ -15,8 +15,7 @@ Newest first. Each entry carries the stakeholder summary that also goes in the G
 
 **Known gaps**
 
-- Fairbairn, Flux and Circuits note the time of what you do. Fika, Bora and Agora note only the day, so their time is when your gist last changed, if that was the same day. Without a connected gist they show only days.
-- If something reached the gist later the same day, say after being offline, the time is when it arrived.
+- Fika, Bora and Agora note the time from today's versions on. For anything older from the same day, the time is when your gist last changed; without a connected gist, only the day shows.
 - Checked in a simulated phone and iPad only, with a made-up GitHub.
 
 ## 0.7.0 · Which is newer (2026-12-23)

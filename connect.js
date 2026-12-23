@@ -32,7 +32,8 @@ const Connect = (() => {
   // Whether `a` has something that `b` doesn't, by the rules the apps add two copies together with: where only one can stand,
   // the latest version counts, and the earliest day something was finished. Empty values say nothing, and neither do Fika's level
   // and when it was last started over: Fika asks for a level before anything else, so a new device always has one.
-  const SETTINGS = ["level", "levelAt", "resetAt"];
+  // changedAt (Fika, Bora, Agora) says only when, not what.
+  const SETTINGS = ["level", "levelAt", "resetAt", "changedAt"];
   function extra(a, b) {
     if (!a) return false;
     if (Array.isArray(a)) return a.some(x => !Array.isArray(b) || !b.some(y => !extra(x, y)));
