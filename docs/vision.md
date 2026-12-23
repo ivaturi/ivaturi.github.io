@@ -23,6 +23,7 @@ One place to open any of Abhi's apps from.
 9. Every app works, connects and disconnects without the launchpad. *(Abhi, 2026-12-23)*
 10. No horizontal lines, except the one you type on. *(Abhi, 2026-12-23)*
 11. Three themes, autumn (the default), ocean and simple (the first look), each with a light and a dark side. The switch is on the home page, the theme in settings. *(Abhi, 2026-12-23)*
+12. Settings is the same page here and in every app: theme, github sync and launchpad first, then what only that app has, then version and sources. *(Abhi, 2026-12-23)*
 
 ## Persona
 

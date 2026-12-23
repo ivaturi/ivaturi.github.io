@@ -1,0 +1,45 @@
+/* The settings page, the same in the launchpad and in every app (they load this file as /settings.css).
+   The order is the same everywhere too: theme, github sync, launchpad; then what only that app has; then version and sources.
+   The markup is in the README, under "The settings page". Colors and fonts come from themes.css. Everything is lowercase, and there are no lines. */
+:is(#app, main):has(> .settings, > * > .settings) {
+  max-width: 34rem; padding: calc(1.25rem + env(safe-area-inset-top)) 1.5rem calc(1.25rem + env(safe-area-inset-bottom));
+}
+.settings { width: 100%; margin: 0 auto; font: 300 1rem/1.4 var(--text); letter-spacing: 0; color: var(--ink); }
+.settings :is(header, p, b, small, span, i, a, button) { margin: 0; letter-spacing: 0; }
+.settings header { display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 0; font-size: .85rem; text-transform: lowercase; color: var(--soft); }
+.settings header :is(a, button) { padding: .7rem 0 .7rem 1rem; font-size: inherit; color: inherit; }
+/* A small label, over a group that needs one. A group without one only has the space. */
+.settings .s-label { margin: 1.6rem 0 .2rem; font-size: .85rem; text-transform: lowercase; color: var(--soft); }
+.settings header + .s-label { margin-top: .6rem; }
+.settings .s-group { margin-top: 1.6rem; }
+/* A row is all one button. An arrow at the end means that it opens a page. */
+.settings .s-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; min-height: 44px; padding: .45rem 0; border: 0; background: none; font: inherit; text-align: left; text-decoration: none; text-transform: lowercase; color: inherit; cursor: pointer; }
+.settings .s-row > span:first-child { display: block; flex: 1; min-width: 0; font-size: inherit; color: inherit; }
+.settings .s-row > span:first-child > span { display: inline; font-size: inherit; color: inherit; }
+.settings .s-row .s-note { display: block; flex: none; font-size: .85rem; color: var(--soft); }
+.settings .s-row .s-note span { display: inline; font-size: inherit; color: inherit; }
+.settings .s-row small { display: block; width: auto; margin-top: .05rem; font: 300 .8rem/1.4 var(--text); color: var(--soft); text-wrap: pretty; }
+/* A choice: the one in use is bold, and says so. */
+.settings .s-row b { display: inline; font: 400 1.05rem/1.4 var(--text); }
+.settings [aria-checked=true] b { font-weight: 700; }
+.settings .s-row em { margin-left: .4rem; font: 300 .8rem var(--text); color: var(--soft); }
+.settings [aria-checked=false] em { display: none; }
+.settings .s-row b .s-code { display: inline-block; width: 1.9rem; text-transform: none; }
+.settings .s-tight .s-row { min-height: 40px; padding: .3rem 0; }
+.settings .s-side { display: flex; gap: 1.6rem; }
+.settings .s-side .s-row { width: auto; }
+/* A theme: its name in its own typeface, and a flat strip of its light and dark paper with two colors between them that the others don't have.
+   Nothing round or with a ring, which would look like a button of its own. */
+.settings :is(.s-autumn, .s-ocean) b { font-family: "Fraunces", Georgia, serif; }
+.settings :is(.s-autumn, .s-ocean)[aria-checked=true] b { font-weight: 800; }
+.settings .s-row i { flex: none; width: 104px; height: 18px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 25%, transparent); background: linear-gradient(90deg, var(--s1) 25%, var(--s2) 25% 50%, var(--s3) 50% 75%, var(--s4) 75%); }
+.s-autumn { --s1: #f3e3cf; --s2: #e39a3b; --s3: #b8391f; --s4: #4a1f18; }
+.s-ocean { --s1: #d9eae8; --s2: #6fb3b8; --s3: #1c7560; --s4: #0f2e3d; }
+.s-simple { --s1: #f6f5f1; --s2: #a5a39d; --s3: #6f6d68; --s4: #1a1a19; }
+/* Whole sentences: a hint under a group, and the sources page. */
+.settings .s-hint { margin-top: .4rem; font-size: .8rem; line-height: 1.6; color: var(--soft); }
+.settings .s-print { margin-top: .9rem; font-size: .9rem; line-height: 1.6; color: var(--soft); }
+.settings .s-print a { display: inline; padding: 0; color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em; }
+.settings :is(.s-row, header a, header button, .s-print a):active { color: var(--accent); }
+@media (hover: hover) { .settings :is(.s-row, header a, header button, .s-print a):hover { color: var(--accent); } }
+.settings :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

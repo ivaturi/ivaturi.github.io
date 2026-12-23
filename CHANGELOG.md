@@ -2,6 +2,21 @@
 
 Newest first. Each entry carries the stakeholder summary that also goes in the GitHub Release.
 
+## 0.11.0 · One settings page for every app (2026-12-23)
+
+**What's new for you**
+
+- Settings is laid out the same here and in the apps, starting with Fika, Bora and Agora: the same things in the same place, looking the same.
+
+**What we're testing**
+
+- Do you find a setting without looking for it, whichever app you are in?
+
+**Known gaps**
+
+- Flux, Circuits and Fairbairn get it once they have the themes.
+- Checked in a simulated phone only.
+
 ## 0.10.1 · Telling the themes apart (2026-12-23)
 
 **What's new for you**

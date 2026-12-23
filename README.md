@@ -37,6 +37,17 @@ A new app fits in if it keeps everything in `localStorage`, under names that sta
 
 `theme.js` puts `data-theme` (autumn, ocean or simple) and `data-mode` (light or dark) on the page, and `themes.css` has the fonts and the colors for each. The choice is kept in `launchpad.look.v1`. For another theme, add its light and dark colors to `themes.css`, its name to `THEMES`, and a button in `#settings` in `index.html`. Simple also has its own sizes and weights, at the end of `style.css`.
 
+## The settings page
+
+`settings.css` is the look of the settings page here and in every app, which loads it as `/settings.css` after `/themes.css`. A change to it reaches all of them at once. Each app writes its own markup, in this order:
+
+1. `theme`: "same as launchpad" (in the apps only), autumn, ocean, simple.
+2. `github sync` (connected or not connected) and `launchpad` (your other apps).
+3. What only this app has, each group under a small label.
+4. The name and version (release notes), and `sources`, which opens a page of its own.
+
+The page is `<div class="settings">` with a `<header>` (title, close), `.s-label` over a group or `.s-group` for one without a label, and `.s-row` for each row: a `<span>`, with a `<small>` for a note, then `.s-note` at the right. An arrow means that the row opens a page. For a choice, the row is a `role="radio"` with its name in `<b>` and an `<em>in use</em>`; a theme also has `.s-autumn`, `.s-ocean` or `.s-simple`, and an empty `<i>` for its strip. `.s-hint` and `.s-print` are for whole sentences.
+
 ## Release notes
 
 The version in settings opens `#versions`: the "What's new for you" part of every entry in `CHANGELOG.md` (`versions.js`). For a release, add an entry and change the version everywhere it appears in `index.html`.

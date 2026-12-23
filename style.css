@@ -49,14 +49,7 @@ a:active b { color: var(--accent); }
 @media (hover: hover) { a:hover b { color: var(--accent); } }
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
-/* The rest of settings: github sync, and the version, which opens the release notes. */
 [hidden] { display: none; }
-footer { margin-top: 2.4rem; }
-footer a { display: flex; justify-content: space-between; }
-footer a { padding: .7rem 0; }
-footer span { margin: 0; font-size: .9rem; }
-footer a > span:first-child, footer #version { color: var(--ink); }
-footer span span { display: inline; }
 /* Release notes: only what's new, newest first; plain and small, as in the other apps. */
 header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1.4rem; font-size: .85rem; color: var(--soft); }
 header h2 { padding: 0; }
@@ -98,24 +91,6 @@ input::placeholder { color: var(--soft); opacity: 1; }
 .sheet li { padding: .3rem 0; }
 .sheet li button { min-height: 44px; padding-left: 2rem; font-size: .8rem; color: var(--soft); }
 
-/* Settings: tap anywhere on a theme. Its name is in its own typeface, and a flat strip has its colors, from light to dark:
-   nothing round or with a ring, which would look like a button of its own. */
-.theme { display: flex; align-items: center; gap: .5rem; width: 100%; min-height: 48px; margin-top: 1.2rem; text-align: left; }
-.theme > span { flex: 1; margin: 0; }
-.theme b { font-size: 1.15rem; font-weight: 400; color: var(--ink); }
-.theme[aria-checked=true] b { font-weight: 800; }
-.theme[aria-checked=true] b::after { content: "in use"; margin-left: .6rem; font: 400 .8rem var(--text); letter-spacing: 0; color: var(--soft); }
-.theme .strip {
-  flex: none; width: 104px; height: 18px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 25%, transparent);
-  background: linear-gradient(90deg, var(--a) 25%, var(--b) 25% 50%, var(--c) 50% 75%, var(--d) 75%);
-}
-/* The four that tell a theme from the others: its light and dark paper, and two between them that the others don't have. */
-[data-pick=autumn] { --a: #f3e3cf; --b: #e39a3b; --c: #b8391f; --d: #4a1f18; }
-[data-pick=ocean] { --a: #d9eae8; --b: #6fb3b8; --c: #1c7560; --d: #0f2e3d; }
-[data-pick=simple] { --a: #f6f5f1; --b: #a5a39d; --c: #6f6d68; --d: #1a1a19; }
-[data-pick=autumn] b, [data-pick=ocean] b { font-family: "Fraunces", Georgia, serif; }
-[data-pick=simple] b { font-family: var(--text); }
-
 /* Simple: the sizes and weights that go with its typeface. The title is plain, and which side is newer follows a dot. */
 html[data-theme=simple] {
   & main { padding-top: calc(3rem + env(safe-area-inset-top)); }
@@ -127,8 +102,6 @@ html[data-theme=simple] {
   & header h2 { padding: 0; }
   & b { font-size: 1.15rem; font-weight: 600; line-height: 1.3; letter-spacing: 0; }
   & .sheet li b { font-size: 1rem; }
-  & .theme b { font-size: 1rem; font-weight: 400; }
-  & .theme[aria-checked=true] b { font-weight: 600; }
   & u { width: 6px; height: 6px; margin: 0 .6rem 0 .5rem; border-width: 1px; transform: translateY(1px); }
   & time { font-weight: 300; line-height: inherit; }
   & mark { margin: 0; padding: 0; color: inherit; }
