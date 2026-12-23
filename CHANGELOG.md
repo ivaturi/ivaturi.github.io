@@ -17,7 +17,6 @@ Newest first. Each entry carries the stakeholder summary that also goes in the G
 
 **Known gaps**
 
-- Inside the apps, each needs its own small release to follow.
 - Checked in a simulated phone only.
 
 ## 0.11.0 · One settings page for every app (2026-12-23)

@@ -37,15 +37,6 @@
   font-family: "Space Grotesk"; font-weight: 300 700; font-style: italic; font-display: swap;
   src: url("fonts/space-grotesk-latin-ext-wght-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
-/* Fraunces: only until every app has moved to the two above. */
-@font-face {
-  font-family: "Fraunces"; font-weight: 100 900; font-display: swap;
-  src: url("fonts/fraunces-latin-opsz-normal.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Fraunces"; font-weight: 100 900; font-style: italic; font-display: swap;
-  src: url("fonts/fraunces-latin-opsz-italic.woff2") format("woff2");
-}
 :root { --text: "Inter", -apple-system, "Helvetica Neue", sans-serif; }
 /* The typeface for titles and names, the same choice in every theme. theme.js puts data-font on the page. */
 :root, [data-font=space] { --title: "Space Grotesk", "Helvetica Neue", sans-serif; }
