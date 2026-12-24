@@ -121,28 +121,41 @@ html[data-font=space] {
 
 /* Bento: the home page as a box for each app, filling the screen. Chosen in settings; launchpad.js gives each box its width, shade and icon.
    The shades are mixed from the theme's own colors, so every theme has them, light and dark. The ground is what shows between the boxes. */
-html[data-layout=bento] {
+html:not([data-layout=list]) {
   --ground: color-mix(in srgb, var(--paper), white 80%);
   --shade-1: color-mix(in srgb, var(--paper), white 42%); --shade-2: color-mix(in srgb, var(--paper), var(--soft) 5%);
   --shade-3: color-mix(in srgb, var(--paper), white 18%); --shade-4: color-mix(in srgb, var(--paper), var(--soft) 13%);
   --shade-5: var(--paper); --shade-6: color-mix(in srgb, var(--paper), var(--soft) 18%);
 }
-html[data-layout=bento][data-mode=dark] {
+html:not([data-layout=list])[data-mode=dark] {
   --ground: color-mix(in srgb, var(--paper), black 36%);
   --shade-1: color-mix(in srgb, var(--paper), black 12%); --shade-2: color-mix(in srgb, var(--paper), var(--soft) 11%);
   --shade-3: color-mix(in srgb, var(--paper), var(--soft) 4%); --shade-4: color-mix(in srgb, var(--paper), var(--soft) 19%);
   --shade-5: color-mix(in srgb, var(--paper), var(--soft) 14%); --shade-6: color-mix(in srgb, var(--paper), var(--soft) 27%);
 }
 /* Slate's own, a little bluer than its mixes. */
-html[data-layout=bento][data-theme=slate] { --ground: #f5f7f7; --shade-1: #e6e9e9; --shade-2: #cdd5d7; --shade-3: #dbe0e1; --shade-4: #c1cbce; --shade-5: #d2d9da; --shade-6: #b5c0c4; }
-html[data-layout=bento][data-theme=slate][data-mode=dark] { --ground: #1e2527; --shade-1: #2a3235; --shade-2: #3c484d; --shade-3: #333d41; --shade-4: #48565c; --shade-5: #404d52; --shade-6: #54636a; }
-html[data-layout=bento]:has(#home:not([hidden])) { background: var(--ground); }
-html[data-layout=bento] #home:not([hidden]) {
-  --pad: 1.1rem;
+html:not([data-layout=list])[data-theme=slate] { --ground: #f5f7f7; --shade-1: #e6e9e9; --shade-2: #cdd5d7; --shade-3: #dbe0e1; --shade-4: #c1cbce; --shade-5: #d2d9da; --shade-6: #b5c0c4; }
+html:not([data-layout=list])[data-theme=slate][data-mode=dark] { --ground: #1e2527; --shade-1: #2a3235; --shade-2: #3c484d; --shade-3: #333d41; --shade-4: #48565c; --shade-5: #404d52; --shade-6: #54636a; }
+html:not([data-layout=list]):has(#home:not([hidden])) { background: var(--ground); }
+/* What bento and tiles share: the page fills the screen, and every app has a shade. */
+html:not([data-layout=list]) #home:not([hidden]) {
   display: flex; flex-direction: column; max-width: none; min-height: 100vh; min-height: 100dvh;
   padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   & .top { margin: 0; padding: .6rem 1.1rem; }
   & h1 { font-size: 1.7rem; }
+  & section, & ul, & b { display: contents; }
+  /* The groups keep their order, and their names for a screen reader. */
+  & h2 { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+  & li { --box: var(--shade-1); }
+  & li[data-shade="2"] { --box: var(--shade-2); } & li[data-shade="3"] { --box: var(--shade-3); } & li[data-shade="4"] { --box: var(--shade-4); }
+  & li[data-shade="5"] { --box: var(--shade-5); } & li[data-shade="6"] { --box: var(--shade-6); }
+  & a:hover b, & a:active b { color: inherit; }
+  & .making b { font-weight: 400; }
+  @media (min-width: 700px) { & .top { padding: .9rem 1.8rem; } }
+  @media (max-height: 640px) { & .top { padding: .2rem .9rem; } }
+}
+html[data-layout=bento] #home:not([hidden]) {
+  --pad: 1.1rem;
   /* Upright, wide boxes and rows of two take turns. Two are taller, because the lines wrap in them. */
   & #groups { position: relative; flex: 1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: minmax(8.2rem, 1fr) minmax(10.2rem, 1.2fr); gap: 8px; padding: 0 8px 8px; }
   /* The paper's grain, over the boxes too. */
@@ -150,12 +163,7 @@ html[data-layout=bento] #home:not([hidden]) {
     content: ""; position: absolute; inset: 0; opacity: var(--grain); pointer-events: none;
     background: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.18'/%3E%3C/svg%3E");
   }
-  & section, & ul, & b { display: contents; }
-  /* The groups keep their order, and their names for a screen reader. */
-  & h2 { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
-  & li { grid-column: span var(--upright); --box: var(--shade-1); }
-  & li[data-shade="2"] { --box: var(--shade-2); } & li[data-shade="3"] { --box: var(--shade-3); } & li[data-shade="4"] { --box: var(--shade-4); }
-  & li[data-shade="5"] { --box: var(--shade-5); } & li[data-shade="6"] { --box: var(--shade-6); }
+  & li { grid-column: span var(--upright); }
   & li a {
     container-type: size; position: relative; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-end;
     height: 100%; padding: var(--pad); overflow: hidden; border-radius: 18px; background: var(--box); text-align: right;
@@ -164,10 +172,8 @@ html[data-layout=bento] #home:not([hidden]) {
   }
   & li a:focus-visible { outline-offset: -5px; }
   & li a:active { filter: brightness(.92); }
-  & a:hover b, & a:active b { color: inherit; }
   /* A name is as big as its box allows: by its letters across, and by the height. */
   & b { font-size: clamp(1.25rem, min(95cqw / (var(--letters) * .6), 27cqh), 5rem); font-weight: 500; line-height: 1.12; letter-spacing: -.045em; }
-  & .making b { font-weight: 400; }
   & b i { margin: 0; }
   & span:not(h1 span) { order: 1; max-width: 17em; margin-top: .4rem; font-size: clamp(.9rem, 2vmin, 1.1rem); font-weight: 400; line-height: 1.4; color: inherit; }
   & small { order: 2; display: block; width: auto; font: 400 .8rem/1.5 var(--text); margin-top: .5rem; letter-spacing: 0; color: inherit; }
@@ -176,6 +182,7 @@ html[data-layout=bento] #home:not([hidden]) {
   & mark { margin: 0; padding: 0; background: none; font-weight: 600; white-space: nowrap; }
   & mark::before { content: none; }
   /* The app's icon, large and faint behind the words, cut off by the edge of the box. */
+  & .letter { display: none !important; }
   & li svg {
     display: block; position: absolute; top: 0; left: 0; width: min(112cqh, 76cqw); transform: translate(-16%, -8%); pointer-events: none;
     fill: none; stroke: currentColor; stroke-width: 1.6px; stroke-linecap: round; stroke-linejoin: round; opacity: .26;
@@ -184,7 +191,7 @@ html[data-layout=bento] #home:not([hidden]) {
   & li svg .dots { stroke-dasharray: 1 8; }
   & li svg ~ * { position: relative; }
   @media (hover: hover) { & li a:hover { filter: brightness(1.07); } }
-  @media (min-width: 700px) { --pad: 1.8rem; & .top { padding: .9rem 1.8rem; } }
+  @media (min-width: 700px) { --pad: 1.8rem; }
   @media (orientation: landscape) and (min-width: 560px) {
     & #groups { grid-template-columns: repeat(24, minmax(0, 1fr)); grid-auto-rows: minmax(8.6rem, 1fr); }
     & li { grid-column: span var(--wide); }
@@ -193,8 +200,40 @@ html[data-layout=bento] #home:not([hidden]) {
   @media (max-width: 359px) { & #groups { grid-auto-rows: minmax(8.2rem, 1fr) minmax(10.9rem, 1.2fr); } }
   @media (max-height: 640px) {
     --pad: .9rem;
-    & .top { padding: .2rem .9rem; }
     & span:not(h1 span) { margin-top: .15rem; font-size: .84rem; line-height: 1.32; }
     & small { margin-top: .3rem; }
   }
+}
+/* Tiles: the icon of each app with its name under it, low on a phone, where the thumb is. The lines are only read out. */
+html[data-layout=tiles] #home:not([hidden]) {
+  & #groups { flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 7.6rem)); place-content: end center; gap: 1.5rem 1rem; padding: 1rem 1rem 2rem; }
+  & li.alone { grid-column: 2; }
+  & li a { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  & b { font-size: 1.15rem; font-weight: 500; line-height: 1.3; letter-spacing: -.02em; }
+  & b i { margin: 0; }
+  & li svg {
+    display: block; width: 100%; aspect-ratio: 1; margin-bottom: .5rem; padding: 17%; border-radius: 26%; background: var(--box);
+    fill: none; stroke: currentColor; stroke-width: 2px; stroke-linecap: round; stroke-linejoin: round;
+  }
+  & li svg > * { vector-effect: non-scaling-stroke; }
+  & li svg .dots { stroke-dasharray: 1 8; }
+  & .making svg { opacity: .6; }
+  /* An app without a drawing has its first letter. */
+  & .letter text { fill: currentColor; stroke: none; font: 500 260px var(--title); text-anchor: middle; }
+  /* The horse and the circuit are drawn a little right of the middle, which shows when an icon stands alone. */
+  & a:is([href="/fika/"], [href="/circuits/"]) svg > * { transform: translate(-22px, 0); }
+  & span:not(h1 span) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  & small { display: block; width: auto; font: 400 .75rem/1.5 var(--text); letter-spacing: 0; color: inherit; }
+  & u { margin: 0 .35rem 0 0; transform: translateY(-1px); }
+  & time { white-space: normal; color: inherit; }
+  & mark { display: block; margin: 0; padding: 0; background: none; font-weight: 600; white-space: nowrap; }
+  & mark::before { content: none; }
+  & li a:active svg { filter: brightness(.92); }
+  @media (hover: hover) { & li a:hover svg { filter: brightness(1.07); } }
+  @media (max-width: 359px) { & #groups { gap: 1.1rem .8rem; padding-inline: .8rem; } }
+  @media (min-width: 560px) {
+    & #groups { grid-template-columns: repeat(4, minmax(0, 10rem)); place-content: center; gap: 2.4rem 2rem; }
+    & li.alone { grid-column: auto; }
+  }
+  @media (min-width: 560px) and (max-height: 500px) { & #groups { grid-template-columns: repeat(7, minmax(0, 6.4rem)); gap: 1rem 1.2rem; } }
 }

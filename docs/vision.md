@@ -14,7 +14,7 @@ One place to open any of Abhi's apps from.
 
 1. One tap to any app. *(Device: phone)*
 2. Everything fits one phone screen. *(Device: phone)*
-3. Quiet: paper, ink and type. No cards, icons or badges, except the sun (light or dark) and the settings gear, the small sync dot, when you last changed something, and a highlight on which side is newer. *(Dot: Abhi, 2026-12-22; day, sun and gear: Abhi, 2026-12-23)* The bento layout has boxes and large, faint icons, in colors as quiet as the list's. *(Abhi, 2026-12-24)*
+3. Quiet: paper, ink and type. No cards, icons or badges, except the sun (light or dark) and the settings gear, the small sync dot, when you last changed something, and a highlight on which side is newer. *(Dot: Abhi, 2026-12-22; day, sun and gear: Abhi, 2026-12-23)* The bento layout has boxes and large, faint icons, in colors as quiet as the list's, and tiles has an icon and a name for each app and leaves out the taglines. *(Abhi, 2026-12-24)*
 4. Small type, all lowercase; the app name in bold. *(Abhi, 2026-12-22)*
 5. Each app keeps its own look; the launchpad doesn't imitate them.
 6. The repositories say what shows: a tag adds or promotes an app, with no edit here. *(Abhi, 2026-12-22)*

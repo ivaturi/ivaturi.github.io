@@ -2,6 +2,22 @@
 
 Newest first. Each entry carries the stakeholder summary that also goes in the GitHub Release.
 
+## 0.15.0 · Tiles (2026-12-24)
+
+**What's new for you**
+
+- A third layout in settings, tiles: a big icon and a name for each app, like the home screen of a phone. They sit low on the screen, near your thumb.
+- The sync dot, the time and "newer here" are under each name.
+
+**What we're testing**
+
+- Are the icon and the name enough to find an app?
+
+**Known gaps**
+
+- Tiles doesn't show the taglines or the names of the groups.
+- Checked in a simulated phone and iPad only.
+
 ## 0.14.1 · A horse for fika (2026-12-24)
 
 **What's new for you**

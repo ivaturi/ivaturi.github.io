@@ -1,4 +1,4 @@
-// The theme (autumn, ocean, slate or simple), the typeface (Lora or Space Grotesk) and the home page's layout (list or bento), all chosen in
+// The theme (autumn, ocean, slate or simple), the typeface (Lora or Space Grotesk) and the home page's layout (list, bento or tiles), all chosen in
 // #settings, and light or dark (the sun).
 // The fonts and colors are in themes.css.
 // Loaded in the head, before anything shows, so the page never opens in the wrong colors.
@@ -6,7 +6,7 @@
 // kept, so a choice from then without a theme or a mode still means those. The apps' js/theme.js reads it the same way.
 // Kept on this device under "launchpad.look.v1": { theme, font, mode, layout }. The layout is only for this page: the apps don't read it. "disconnect all" leaves it alone, like everything of the launchpad's own.
 (function () {
-  const KEY = "launchpad.look.v1", THEMES = ["autumn", "ocean", "slate", "simple"], FONTS = ["lora", "space"], LAYOUTS = ["list", "bento"], root = document.documentElement;
+  const KEY = "launchpad.look.v1", THEMES = ["autumn", "ocean", "slate", "simple"], FONTS = ["lora", "space"], LAYOUTS = ["list", "bento", "tiles"], root = document.documentElement;
   let look;
 
   function read() {
@@ -37,11 +37,11 @@
     for (const b of document.querySelectorAll("[data-font-pick]")) b.setAttribute("aria-checked", b.dataset.fontPick === font);
     for (const b of document.querySelectorAll("[data-layout-pick]")) b.setAttribute("aria-checked", b.dataset.layoutPick === layout);
   }
-  // The bar around the page on a phone: the paper's color, or the darker or lighter one between the boxes of bento.
+  // The bar around the page on a phone: the paper's color, or the darker or lighter one behind the boxes of bento and tiles.
   function bar() {
     const style = getComputedStyle(root), home = document.getElementById("home");
     let color = style.getPropertyValue("--paper").trim();
-    if (root.dataset.layout === "bento" && home && !home.hidden) {
+    if (root.dataset.layout !== "list" && home && !home.hidden) {
       const mixed = style.backgroundColor.match(/^color\(srgb ([\d.]+) ([\d.]+) ([\d.]+)\)$/);   // how a browser gives a color-mix
       color = mixed ? `rgb(${mixed.slice(1).map(v => Math.round(v * 255)).join(", ")})` : style.backgroundColor;
     }
