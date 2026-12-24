@@ -6,7 +6,7 @@ Newest first. Each entry carries the stakeholder summary that also goes in the G
 
 **What's new for you**
 
-- The time beside each app counts minutes and hours only for the first 6 hours. After that it just says today or yesterday, and then the days and the date as before.
+- The time beside each app counts minutes and hours only for the first 6 hours. After that it just says today. Once midnight has passed it says yesterday, and then the days and the date as before.
 
 **What we're testing**
 
