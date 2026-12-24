@@ -8,8 +8,8 @@
 // already there, takes the place its tags say (and its description, when it has one).
 // The dot after a name: green and filled when the app holds a token here, red and hollow when not (see markSynced).
 // After the dot: when you last changed something in the app (see markUpdated).
-// Both sit together in a <small> in the name, which bento and tiles move below.
-// Bento and tiles also need an icon for each app (ICONS), and bento a size for each box (arrange); as a list, neither shows.
+// Both sit together in a <small> in the name, which tiles puts under it.
+// Tiles also needs an icon and a shade for each app (ICONS, arrange); as a list, neither shows.
 // The last answer from GitHub is kept in this browser, so the page opens at once and works offline.
 (function () {
   const ASK = "https://api.github.com/search/repositories?per_page=100&q=user:ivaturi+topic:launchpad";
@@ -18,7 +18,7 @@
   const place = document.getElementById("groups");
 
   // Each app's drawing, on a 512 square: the lines of its own icon.svg. Fika and Fairbairn have no icon file, so theirs were drawn for this page.
-  // An app that isn't here shows without one in bento, and with its first letter in tiles.
+  // An app that isn't here shows with its first letter.
   const ICONS = {
     fika: '<path d="M212 112 222 142C262 156 282 188 290 224C322 236 352 226 384 232C410 238 416 262 412 292L406 396H354L350 336C326 324 300 324 276 336L270 396H220L216 322C206 296 208 270 208 246C194 254 172 258 158 250L146 224C160 194 176 162 194 142ZM300 228C300 288 362 288 364 229M210 270C240 270 272 254 288 222M172 188 192 252M202 172V174M232 146C228 160 234 168 246 170M256 164C250 178 256 188 268 190"/>',
     bora: '<path d="M176 118V278H336V118M176 196H336M256 278V376M112 376H400"/>',
@@ -60,17 +60,13 @@
     making: li.classList.contains("making"),
     group: ul.previousElementSibling.textContent })));
 
-  // For bento: how wide each box is, upright (of 12) and on a wide screen (of 24), so that any number of apps fills whole rows.
-  // Upright, one wide box and then two side by side; on a wide screen three to a row, with the widest first and then last.
+  // For tiles: a shade and an icon for each app.
   function arrange() {
-    const all = [...place.querySelectorAll("a")], n = all.length, rest = n % 3;
+    const all = [...place.querySelectorAll("a")], n = all.length;
     all.forEach((a, i) => {
       const li = a.parentNode, repo = repoOf(a), name = a.querySelector("b").firstChild.textContent;
       li.dataset.shade = i % 6 + 1;
-      li.style.setProperty("--upright", i % 3 === 0 || (i % 3 === 1 && i === n - 1) ? 12 : 6);
-      li.style.setProperty("--wide", i >= n - rest ? 24 / rest : [10, 7, 7, 7, 7, 10][i % 6]);
-      li.style.setProperty("--letters", name.length);
-      li.classList.toggle("alone", i === n - 1 && n % 3 === 1);   // tiles, three to a row on a phone: one left over goes in the middle
+      li.classList.toggle("alone", i === n - 1 && n % 3 === 1);   // three to a row on a phone: one left over goes in the middle
       if (a.querySelector("svg")) return;
       const drawn = Object.hasOwn(ICONS, repo);
       a.insertAdjacentHTML("afterbegin", `<svg viewBox="72 72 368 368" aria-hidden="true"${drawn ? "" : ' class="letter"'}>${drawn ? ICONS[repo] : '<text x="256" y="340"></text>'}</svg>`);

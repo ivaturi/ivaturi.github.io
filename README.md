@@ -41,17 +41,17 @@ A new app fits in if it keeps everything in `localStorage`, under names that sta
 
 ## Layouts
 
-The home page is a list or, chosen in settings, bento (a box for each app, filling the screen) or tiles (an icon and a name). It is only for this page, so the apps don't read it. `theme.js` puts `data-layout` on the page, and the end of `style.css` has bento and tiles. All use the same markup, so everything else on the page works in each.
+The home page is a list or, chosen in settings, tiles (an icon and a name). It is only for this page, so the apps don't read it. `theme.js` puts `data-layout` on the page, and the end of `style.css` has tiles. Both use the same markup, so everything else on the page works in either.
 
 - **Boxes:** `arrange` in `launchpad.js` gives each its width, so any number of apps fills whole rows.
 - **Colors:** six shades mixed from the theme's own colors, so a new theme has them too. Slate has its own.
-- **Icons:** `ICONS` in `launchpad.js`, by repository, drawn with lines on a 512 square like the apps' `icon.svg`. Add one for a new app; until then bento shows none, and tiles its first letter.
+- **Icons:** `ICONS` in `launchpad.js`, by repository, drawn with lines on a 512 square like the apps' `icon.svg`. Add one for a new app; until then tiles shows its first letter.
 
 ## The settings page
 
 `settings.css` is the look of the settings page here and in every app, which loads it as `/settings.css` after `/themes.css`. A change to it reaches all of them at once. Each app writes its own markup, in this order:
 
-1. `theme`: "same as launchpad" (in the apps only), autumn, ocean, slate, simple. Then `typeface`: "same as launchpad" (in the apps only), lora, space. In the launchpad only, `layout`: list, bento, tiles.
+1. `theme`: "same as launchpad" (in the apps only), autumn, ocean, slate, simple. Then `typeface`: "same as launchpad" (in the apps only), lora, space. In the launchpad only, `layout`: list, tiles.
 2. `github sync` (connected or not connected) and `launchpad` (your other apps).
 3. What only this app has, each group under a small label.
 4. The name and version (release notes), and `sources`, which opens a page of its own.

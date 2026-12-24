@@ -2,6 +2,20 @@
 
 Newest first. Each entry carries the stakeholder summary that also goes in the GitHub Release.
 
+## 0.16.0 · Without bento (2026-12-24)
+
+**What's new for you**
+
+- The bento layout is gone, because it was too cluttered. The layouts are now list and tiles. If you had bento, the page shows the list.
+
+**What we're testing**
+
+- Nothing new: this release only takes something away.
+
+**Known gaps**
+
+- Checked in a simulated phone and iPad only.
+
 ## 0.15.0 · Tiles (2026-12-24)
 
 **What's new for you**
