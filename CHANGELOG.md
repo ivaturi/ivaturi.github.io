@@ -2,6 +2,20 @@
 
 Newest first. Each entry carries the stakeholder summary that also goes in the GitHub Release.
 
+## 0.14.1 · A bun for fika (2026-12-24)
+
+**What's new for you**
+
+- In bento, fika's icon is a cinnamon bun instead of a coffee cup, which looked too much like rasoi's pot.
+
+**What we're testing**
+
+- Can you tell every app apart by its icon at a glance?
+
+**Known gaps**
+
+- Checked in a simulated phone and iPad only.
+
 ## 0.14.0 · Bento (2026-12-24)
 
 **What's new for you**
