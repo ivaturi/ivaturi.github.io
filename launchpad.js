@@ -182,7 +182,7 @@
     const ago = (n, unit) => `${n} ${unit}${n === 1 ? "" : "s"} ago`, minutes = Math.floor((Date.now() - time) / 6e4);
     if (time && minutes < 1) return "just now";
     if (time && minutes < 60) return ago(minutes, "minute");
-    if (time && minutes < 24 * 60) return ago(Math.floor(minutes / 60), "hour");
+    if (time && minutes < 6 * 60) return ago(Math.floor(minutes / 60), "hour");
     const days = Math.round((Date.parse(dayOf(Date.now())) - Date.parse(day)) / 864e5);
     if (days <= 0) return "today";
     if (days === 1) return "yesterday";

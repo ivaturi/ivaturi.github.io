@@ -72,7 +72,7 @@ The version in settings opens `#versions`: the "What's new for you" part of ever
 
 After the dot is the newest moment in the app's own record, `<repository>.progress.v<n>` or `<repository>.data.v<n>`, here or in its gist, whichever is later. If the entries carry `updatedAt`, only that counts; otherwise every date does, except ones still to come. The gist's moment is kept in this browser, so it also shows offline.
 
-It reads "just now", minutes, hours, "yesterday", up to "3 days ago", then the date. The time comes from the record if the app notes one for everything you do: `updatedAt` on its entries (Fairbairn), `place.at` with other times beside it (Flux, Circuits), or one `changedAt` (Fika, Bora, Agora; a new app can do the same). For a record with only days, it is when the gist last changed, if that was on the same day. Otherwise the page says only the day.
+It reads "just now", then minutes or hours for the first 6 hours, then "today" or "yesterday", up to "3 days ago", then the date. The time comes from the record if the app notes one for everything you do: `updatedAt` on its entries (Fairbairn), `place.at` with other times beside it (Flux, Circuits), or one `changedAt` (Fika, Bora, Agora; a new app can do the same). For a record with only days, it is when the gist last changed, if that was on the same day. Otherwise the page says only the day.
 
 After it, "newer here", "newer in gist" or "new in both": `Connect.newer` in `connect.js` compares what is in the two. Nothing is said when they match.
 

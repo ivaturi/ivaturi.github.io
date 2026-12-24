@@ -2,6 +2,20 @@
 
 Newest first. Each entry carries the stakeholder summary that also goes in the GitHub Release.
 
+## 0.17.2 · Simpler times (2026-12-24)
+
+**What's new for you**
+
+- The time beside each app counts minutes and hours only for the first 6 hours. After that it just says today or yesterday, and then the days and the date as before.
+
+**What we're testing**
+
+- Is "today" enough once a few hours have passed?
+
+**Known gaps**
+
+- An app that only noted the day, not the time, says "today" from the start.
+
 ## 0.17.1 · The last stripe runs on (2026-12-24)
 
 **What's new for you**
