@@ -38,11 +38,11 @@
 
   // The bar around the page on a phone: the paper's color, or the darker or lighter one behind the stripes or tiles.
   function bar() {
-    const style = getComputedStyle(root), home = document.getElementById("home");
-    let color = style.getPropertyValue("--paper").trim();
+    const home = document.getElementById("home");
+    let color = getComputedStyle(root).getPropertyValue("--paper").trim();
     if (root.dataset.layout !== "list" && home && !home.hidden) {
-      const mixed = style.backgroundColor.match(/^color\(srgb ([\d.]+) ([\d.]+) ([\d.]+)\)$/);   // how a browser gives a color-mix
-      color = mixed ? `rgb(${mixed.slice(1).map(v => Math.round(v * 255)).join(", ")})` : style.backgroundColor;
+      const ground = getComputedStyle(home, "::before").backgroundColor, mixed = ground.match(/^color\(srgb ([\d.]+) ([\d.]+) ([\d.]+)\)$/);   // how a browser gives a color-mix
+      color = mixed ? `rgb(${mixed.slice(1).map(v => Math.round(v * 255)).join(", ")})` : ground;
     }
     document.querySelector("meta[name=theme-color]").content = color;
   }

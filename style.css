@@ -141,6 +141,8 @@ html:not([data-layout=list]):has(#home:not([hidden])) { background: var(--ground
 html:not([data-layout=list]) #home:not([hidden]) {
   display: flex; flex-direction: column; max-width: none; min-height: 100vh; min-height: 100dvh;
   padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  /* The ground goes on above the page too, where Safari shows it behind the clock and when the page is pulled down. Under the grain. */
+  &::before { content: ""; position: fixed; z-index: -2; inset: -100vh 0 auto; height: calc(100vh + max(4px, env(safe-area-inset-top))); background: var(--ground); }
   & .top { margin: 0; padding: .6rem 1.1rem; }
   & h1 { font-size: 1.7rem; }
   & section, & ul, & b { display: contents; }
@@ -212,9 +214,15 @@ html[data-layout=stripes][data-theme=moss][data-mode=dark] { --ground: #1b1d11; 
 html[data-layout=stripes][data-theme=mushroom] { --ground: #faf8f6; --from: #f6f1ec; --to: #d0c3bc; }
 html[data-layout=stripes][data-theme=mushroom][data-mode=dark] { --ground: #211a16; --from: #2d241f; --to: #5f544c; }
 /* Stripes: one for each app from edge to edge, from dark down to light in dark mode, from light down to dark in light mode, filling the screen. The icon is at the left, the text against the right edge. */
+html[data-layout=stripes]:has(#home:not([hidden])) { background: linear-gradient(var(--ground), var(--ground)) var(--to); }   /* the color alone shows below the page: the last stripe goes on */
+/* The grain is only on the page and shifts its colors a little, toward gray, so the color below shifts as much. */
+@supports (color: color-mix(in srgb, red, blue calc(.5 * 7%))) {
+  html[data-layout=stripes]:has(#home:not([hidden])) { background-color: color-mix(in srgb, var(--to), #8d8d8d calc(var(--grain) * 7%)); }
+}
 html[data-layout=stripes] #home:not([hidden]) {
+  padding-bottom: 0;
   --icon: 2.9rem; --side: 1.1rem;
-  & #groups { position: relative; flex: 1; display: grid; grid-auto-rows: minmax(4.9rem, 1fr); }
+  & #groups { position: relative; flex: 1; display: grid; grid-auto-rows: minmax(4.9rem, 1fr); padding-bottom: env(safe-area-inset-bottom); background: var(--to); }
   /* The blackboard's grain, over the stripes. */
   & #groups::after {
     content: ""; position: absolute; inset: 0; opacity: var(--grain); pointer-events: none;

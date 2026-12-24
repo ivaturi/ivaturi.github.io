@@ -2,6 +2,20 @@
 
 Newest first. Each entry carries the stakeholder summary that also goes in the GitHub Release.
 
+## 0.17.1 · The last stripe runs on (2026-12-24)
+
+**What's new for you**
+
+- In stripes, the color of the last stripe goes on to the very edge of the screen, and past it when you pull the page up. No more sharp break below it.
+
+**What we're testing**
+
+- Does the page now feel finished at the bottom on a real phone?
+
+**Known gaps**
+
+- The bars around the page in Safari are Apple's own, and can only be tried on a real phone.
+
 ## 0.17.0 · Customize, with the seasons (2026-12-24)
 
 **What's new for you**
