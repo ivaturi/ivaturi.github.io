@@ -6,7 +6,7 @@ Newest first. Each entry carries the stakeholder summary that also goes in the G
 
 **What's new for you**
 
-- In bento, fika's icon is a dala horse instead of a coffee cup, which looked too much like rasoi's pot.
+- In bento, fika's icon is a Dala horse instead of a coffee cup, which looked too much like rasoi's pot.
 
 **What we're testing**
 
