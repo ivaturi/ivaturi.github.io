@@ -188,30 +188,30 @@ html[data-layout=tiles] #home:not([hidden]) {
   }
   @media (min-width: 560px) and (max-height: 500px) { & #groups { grid-template-columns: repeat(7, minmax(0, 6.4rem)); gap: 1rem 1.2rem; } }
 }
-/* Stripes' own colors: the ground behind the title, and the first and last stripe. The ones between are mixed, so any number of apps goes from dark to light. */
-html[data-layout=stripes][data-theme=slate] { --ground: #a7b4b9; --from: #b3bfc3; --to: #ebeeee; }
+/* Stripes' own colors: the ground behind the title, and the first and last stripe. The ones between are mixed, so any number of apps goes from the one to the other: from dark to light in dark, from light to dark in light. */
+html[data-layout=stripes][data-theme=slate] { --ground: #f5f6f6; --from: #ebeeee; --to: #b3bfc3; }
 html[data-layout=stripes][data-theme=slate][data-mode=dark] { --ground: #1e2527; --from: #283033; --to: #4d5b62; }
-html[data-layout=stripes][data-theme=ocean] { --ground: #a7c3d0; --from: #b2cedb; --to: #e7f7f8; }
+html[data-layout=stripes][data-theme=ocean] { --ground: #f3fbfc; --from: #e7f7f8; --to: #b2cedb; }
 html[data-layout=stripes][data-theme=ocean][data-mode=dark] { --ground: #04202c; --from: #0c2d3a; --to: #2e5b5d; }
-html[data-layout=stripes][data-theme=simple] { --ground: #d3d2ce; --from: #dbdad6; --to: #f6f5f3; }
+html[data-layout=stripes][data-theme=simple] { --ground: #fafaf9; --from: #f6f5f3; --to: #dbdad6; }
 html[data-layout=stripes][data-theme=simple][data-mode=dark] { --ground: #1d1d1c; --from: #272725; --to: #474645; }
-html[data-layout=stripes][data-theme=aurora] { --ground: #b3b9d5; --from: #bec4e0; --to: #e7f6ed; }
+html[data-layout=stripes][data-theme=aurora] { --ground: #f3faf6; --from: #e7f6ed; --to: #bec4e0; }
 html[data-layout=stripes][data-theme=aurora][data-mode=dark] { --ground: #171a2c; --from: #21253a; --to: #3e5f4d; }
-html[data-layout=stripes][data-theme=dusk] { --ground: #bab7d0; --from: #c6c2dc; --to: #edf1fe; }
+html[data-layout=stripes][data-theme=dusk] { --ground: #f6f8fe; --from: #edf1fe; --to: #c6c2dc; }
 html[data-layout=stripes][data-theme=dusk][data-mode=dark] { --ground: #1c192b; --from: #272339; --to: #4d5573; }
-html[data-layout=stripes][data-theme=blossom] { --ground: #cdb2bf; --from: #d8bdcb; --to: #fdedf1; }
+html[data-layout=stripes][data-theme=blossom] { --ground: #fef6f8; --from: #fdedf1; --to: #d8bdcb; }
 html[data-layout=stripes][data-theme=blossom][data-mode=dark] { --ground: #25171e; --from: #32202a; --to: #694e55; }
-html[data-layout=stripes][data-theme=leaf] { --ground: #acc2a7; --from: #b7cdb2; --to: #f0f4e3; }
+html[data-layout=stripes][data-theme=leaf] { --ground: #f8faf1; --from: #f0f4e3; --to: #b7cdb2; }
 html[data-layout=stripes][data-theme=leaf][data-mode=dark] { --ground: #141f12; --from: #1d2b1a; --to: #545a3e; }
-html[data-layout=stripes][data-theme=lupin] { --ground: #a8b6f8; --from: #b3c1ff; --to: #ffe0ff; }
+html[data-layout=stripes][data-theme=lupin] { --ground: #fff0ff; --from: #ffe0ff; --to: #b3c1ff; }
 html[data-layout=stripes][data-theme=lupin][data-mode=dark] { --ground: #121346; --from: #222668; --to: #8d3d7f; }
-html[data-layout=stripes][data-theme=sea] { --ground: #97bbfb; --from: #a2c6ff; --to: #bcfdfc; }
+html[data-layout=stripes][data-theme=sea] { --ground: #defefe; --from: #bcfdfc; --to: #a2c6ff; }
 html[data-layout=stripes][data-theme=sea][data-mode=dark] { --ground: #041843; --from: #102c64; --to: #006d6f; }
-html[data-layout=stripes][data-theme=moss] { --ground: #b8bea4; --from: #c3c9af; --to: #f6f2e5; }
+html[data-layout=stripes][data-theme=moss] { --ground: #faf8f2; --from: #f6f2e5; --to: #c3c9af; }
 html[data-layout=stripes][data-theme=moss][data-mode=dark] { --ground: #1b1d11; --from: #252819; --to: #5d5642; }
-html[data-layout=stripes][data-theme=mushroom] { --ground: #c5b8b1; --from: #d0c3bc; --to: #f6f1ec; }
+html[data-layout=stripes][data-theme=mushroom] { --ground: #faf8f6; --from: #f6f1ec; --to: #d0c3bc; }
 html[data-layout=stripes][data-theme=mushroom][data-mode=dark] { --ground: #211a16; --from: #2d241f; --to: #5f544c; }
-/* Stripes: one for each app from edge to edge, from dark at the top to light at the bottom, filling the screen. The icon is at the left, the text against the right edge. */
+/* Stripes: one for each app from edge to edge, from dark down to light in dark mode, from light down to dark in light mode, filling the screen. The icon is at the left, the text against the right edge. */
 html[data-layout=stripes] #home:not([hidden]) {
   --icon: 2.9rem; --side: 1.1rem;
   & #groups { position: relative; flex: 1; display: grid; grid-auto-rows: minmax(4.9rem, 1fr); }
