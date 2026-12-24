@@ -2,6 +2,20 @@
 
 Newest first. Each entry carries the stakeholder summary that also goes in the GitHub Release.
 
+## 0.17.3 · What's cooking at home? (2026-12-24)
+
+**What's new for you**
+
+- Rasoi's line is now its new tagline: what's cooking at home?
+
+**What we're testing**
+
+- Does the line say what the app is for?
+
+**Known gaps**
+
+- None.
+
 ## 0.17.2 · Simpler times (2026-12-24)
 
 **What's new for you**
