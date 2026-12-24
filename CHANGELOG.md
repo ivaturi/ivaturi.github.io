@@ -2,6 +2,22 @@
 
 Newest first. Each entry carries the stakeholder summary that also goes in the GitHub Release.
 
+## 0.13.0 · Slate (2026-12-24)
+
+**What's new for you**
+
+- A new theme, slate, in settings: a blackboard in dark, with soft chalk colors, and pebble gray in light. It has less contrast than the others, to be easy on the eyes.
+- A device where you haven't chosen anything starts in slate, dark, with space. What you have chosen here stays.
+- The apps have slate too, and follow the launchpad.
+
+**What we're testing**
+
+- Is slate comfortable to read for longer, by day and in the evening?
+
+**Known gaps**
+
+- Checked in a simulated phone only.
+
 ## 0.12.0 · Choose the typeface (2026-12-23)
 
 **What's new for you**

@@ -43,7 +43,10 @@
 [data-font=lora] { --title: "Lora", Georgia, serif; }
 /* The themes, each light and dark. accent: the title's full stop, not connected, and what you touch. synced: connected. mark: the highlighter.
    theme.js puts data-theme and data-mode on the page; the samples in settings carry their own. */
-:root, [data-theme=ocean] { --paper: #d9eae8; --ink: #0f3440; --soft: #3f626d; --accent: #b93a25; --synced: #1c7560; --mark: #f3d08ab0; --grain: .5; color-scheme: light; }
+/* Slate, the starting look. Easy on the eyes: the grays of slate, and soft chalk colors. Its dark side is a blackboard: not as dark as the others, with a little more grain, like chalk dust. */
+:root, [data-theme=slate][data-mode=dark] { --paper: #30383b; --ink: #eceae1; --soft: #b7bfbf; --accent: #f2a48f; --synced: #a2d3a5; --mark: #e6cf7a4d; --grain: .9; color-scheme: dark; }
+[data-theme=slate] { --paper: #d3d7d8; --ink: #283135; --soft: #4d595e; --accent: #9c3f33; --synced: #2f6a4b; --mark: #f0da8ccc; --grain: .5; color-scheme: light; }
+[data-theme=ocean] { --paper: #d9eae8; --ink: #0f3440; --soft: #3f626d; --accent: #b93a25; --synced: #1c7560; --mark: #f3d08ab0; --grain: .5; color-scheme: light; }
 [data-theme=ocean][data-mode=dark] { --paper: #0f2e3d; --ink: #e6f2ee; --soft: #a6c3c7; --accent: #ff8069; --synced: #6fd0a5; --mark: #3f8fa080; --grain: .3; color-scheme: dark; }
 [data-theme=autumn] { --paper: #f3e3cf; --ink: #3b1a12; --soft: #7a4e3e; --accent: #b8391f; --synced: #5c6b2f; --mark: #e39a3b80; --grain: .5; color-scheme: light; }
 [data-theme=autumn][data-mode=dark] { --paper: #4a1f18; --ink: #f8e6cf; --soft: #dcb79d; --accent: #f58f42; --synced: #b9c96c; --mark: #e39a3b55; --grain: .3; color-scheme: dark; }

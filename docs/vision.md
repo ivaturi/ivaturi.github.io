@@ -22,7 +22,7 @@ One place to open any of Abhi's apps from.
 8. Apps are grouped by subject; readiness shows on the app, not as a group. *(Abhi, 2026-12-22)*
 9. Every app works, connects and disconnects without the launchpad. *(Abhi, 2026-12-23)*
 10. No horizontal lines, except the one you type on. *(Abhi, 2026-12-23)*
-11. Three themes, autumn, ocean and simple, each with a light and a dark side, and two typefaces, Lora and Space Grotesk, that go with any of them. It starts in ocean, light, with Space Grotesk. The sun is on the home page, the rest in settings. *(Abhi, 2026-12-23)*
+11. Four themes, autumn, ocean, slate and simple, each with a light and a dark side, and two typefaces, Lora and Space Grotesk, that go with any of them. It starts in slate, dark, with Space Grotesk. The sun is on the home page, the rest in settings. *(Abhi, 2026-12-23; slate: 2026-12-24)*
 12. Settings is the same page here and in every app: theme, typeface, github sync and launchpad first, then what only that app has, then version and sources. *(Abhi, 2026-12-23)*
 
 ## Persona
