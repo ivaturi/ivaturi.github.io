@@ -65,7 +65,8 @@
     const all = [...place.querySelectorAll("a")], n = all.length;
     all.forEach((a, i) => {
       const li = a.parentNode, repo = repoOf(a), name = a.querySelector("b").firstChild.textContent;
-      li.dataset.shade = i % 6 + 1;
+      li.dataset.shade = i % 6 + 1;   // tiles
+      li.style.setProperty("--down", `${n > 1 ? i / (n - 1) * 100 : 0}%`);   // stripes: how far down the page
       li.classList.toggle("alone", i === n - 1 && n % 3 === 1);   // tiles, three to a row on a phone: one left over goes in the middle
       if (a.querySelector("svg")) return;
       const drawn = Object.hasOwn(ICONS, repo);

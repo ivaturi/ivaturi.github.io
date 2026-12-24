@@ -2,6 +2,24 @@
 
 Newest first. Each entry carries the stakeholder summary that also goes in the GitHub Release.
 
+## 0.17.0 · Customize, with the seasons (2026-12-24)
+
+**What's new for you**
+
+- How everything looks is on its own page now, customize, the first row in settings: theme, texture, typeface and layout.
+- Eight new themes, two for each season: aurora and dusk for winter, blossom and leaf for spring, lupin and sea for summer, moss and mushroom for autumn. The old autumn is gone; if you had it, you now have mushroom.
+- Texture: a blackboard's chalk dust, or plain. It goes with every theme.
+- Stripes goes from dark at the top to light at the bottom, in every theme.
+- All seven apps have the same themes and textures, and their own customize page.
+
+**What we're testing**
+
+- Is a short list easier to choose from, and does one of them stick?
+
+**Known gaps**
+
+- Checked in a simulated phone and iPad only.
+
 ## 0.16.0 · Stripes instead of bento (2026-12-24)
 
 **What's new for you**

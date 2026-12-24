@@ -37,26 +37,32 @@ A new app fits in if it keeps everything in `localStorage`, under names that sta
 
 ## Themes
 
-`theme.js` puts `data-theme` (autumn, ocean, slate or simple), `data-font` (lora or space) and `data-mode` (light or dark) on the page, and `themes.css` has the colors and the typefaces. The theme sets only colors and the typeface only letters, so any two go together. The choice is kept in `launchpad.look.v1` as `{ theme, font, mode, layout }`; until there is one, it is slate, space and dark. An entry without a theme or a mode is from before 0.13.0 and means ocean or light. For another theme, add its light and dark colors to `themes.css`, its name to `THEMES`, a button in `#settings` in `index.html`, and its strip to `settings.css`. For another typeface, add its files and its `--title` to `themes.css`, its name to `FONTS`, a button in `#settings`, and its name in itself to `settings.css`. The apps list both in their own `js/theme.js` and settings.
+`theme.js` puts `data-theme`, `data-texture` (blackboard or plain), `data-font` (lora or space) and `data-mode` (light or dark) on the page, and `themes.css` has the colors and the typefaces. The theme sets only colors and the typeface only letters, so any two go together. The choice is kept in `launchpad.look.v1` as `{ theme, texture, font, mode, layout }`; until there is one, it is slate, space and dark. An entry without a theme or a mode is from before 0.13.0 and means ocean or light.
+
+`looks.js` has the list of what there is to choose, with names and notes in English and Swedish, and draws the page where you choose. The apps load it too, as `/looks.js`, so a change to it reaches all of them at once.
+
+- **Another theme:** its light and dark colors in `themes.css`, its strip in `settings.css`, its first and last stripe in `style.css`, and its name in `looks.js`. The apps need no change.
+- **Removing one:** take it out of the same places, and say in `GONE` in `looks.js` what takes its place.
+- **Another typeface:** its files and its `--title` in `themes.css`, its name in itself in `settings.css`, and its name in `looks.js`.
 
 ## Layouts
 
-The home page is a list or, chosen in settings, stripes (a band across the page for each app) or tiles (an icon and a name). It is only for this page, so the apps don't read it. `theme.js` puts `data-layout` on the page, and the end of `style.css` has stripes and tiles. All use the same markup, so everything else on the page works in each.
+The home page is a list or, chosen in customize, stripes (a band across the page for each app) or tiles (an icon and a name). It is only for this page, so the apps don't read it. `theme.js` puts `data-layout` on the page, and the end of `style.css` has stripes and tiles. All use the same markup, so everything else on the page works in each.
 
 - **Boxes:** `arrange` in `launchpad.js` gives each its width, so any number of apps fills whole rows.
-- **Colors:** six shades mixed from the theme's own colors, so a new theme has them too. Slate has its own.
+- **Colors:** tiles has six shades mixed from the theme's own colors, so a new theme has them too; slate has its own. Stripes goes from `--from` to `--to`, which `style.css` has for each theme.
 - **Icons:** `ICONS` in `launchpad.js`, by repository, drawn with lines on a 512 square like the apps' `icon.svg`. Add one for a new app; until then stripes and tiles show its first letter.
 
 ## The settings page
 
 `settings.css` is the look of the settings page here and in every app, which loads it as `/settings.css` after `/themes.css`. A change to it reaches all of them at once. Each app writes its own markup, in this order:
 
-1. `theme`: "same as launchpad" (in the apps only), autumn, ocean, slate, simple. Then `typeface`: "same as launchpad" (in the apps only), lora, space. In the launchpad only, `layout`: list, stripes, tiles.
+1. `customize`, with the theme in use at the right. It opens a page of its own, which `Looks.show` fills: theme, texture, typeface and, in the launchpad only, layout. In the apps each starts with "same as launchpad".
 2. `github sync` (connected or not connected) and `launchpad` (your other apps).
 3. What only this app has, each group under a small label.
 4. The name and version (release notes), and `sources`, which opens a page of its own.
 
-The page is `<div class="settings">` with a `<header>` (title, close), `.s-label` over a group or `.s-group` for one without a label, and `.s-row` for each row: a `<span>`, with a `<small>` for a note, then `.s-note` at the right. An arrow means that the row opens a page. For a choice, the row is a `role="radio"` with its name in `<b>` and an `<em>in use</em>`; a theme also has `.s-autumn`, `.s-ocean`, `.s-slate` or `.s-simple`, and an empty `<i>` for its strip, and a typeface has `.s-lora` or `.s-space`. `.s-hint` and `.s-print` are for whole sentences.
+The page is `<div class="settings">` with a `<header>` (title, close), `.s-label` over a group or `.s-group` for one without a label, and `.s-row` for each row: a `<span>`, with a `<small>` for a note, then `.s-note` at the right. An arrow means that the row opens a page. For a choice, the row is a `role="radio"` with its name in `<b>` and an `<em>in use</em>`; a theme also has `.s-<name>` and an empty `<i>` for its strip, and a typeface has `.s-lora` or `.s-space`. `.s-hint` and `.s-print` are for whole sentences.
 
 ## Release notes
 

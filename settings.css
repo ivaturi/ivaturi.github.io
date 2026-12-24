@@ -1,6 +1,6 @@
 /* The settings page, the same in the launchpad and in every app (they load this file as /settings.css).
-   The order is the same everywhere too: theme, typeface, github sync, launchpad; then what only that app has; then version and sources.
-   The markup is in the README, under "The settings page". Colors and fonts come from themes.css. Everything is lowercase, and there are no lines. */
+   The order is the same everywhere too: customize, github sync, launchpad; then what only that app has; then version and sources.
+   The markup is in the README, under "The settings page". The page behind customize comes from looks.js. Colors and fonts come from themes.css. Everything is lowercase, and there are no lines. */
 :is(#app, main):has(> .settings, > * > .settings) {
   max-width: 34rem; padding: calc(1.25rem + env(safe-area-inset-top)) 1.5rem calc(1.25rem + env(safe-area-inset-bottom));
 }
@@ -30,15 +30,23 @@
 .settings .s-side .s-row { width: auto; }
 /* A theme: its name in the typeface in use, and a flat strip of its light and dark paper with two colors between them that the others don't have.
    Nothing round or with a ring, which would look like a button of its own. */
-.settings :is(.s-autumn, .s-ocean, .s-slate, .s-simple) b { font-family: var(--title); }
+.settings .s-row:has(> i) b { font-family: var(--title); }
 /* A typeface: its name in itself. */
 .settings .s-lora b { font-family: "Lora", Georgia, serif; }
 .settings .s-space b { font-family: "Space Grotesk", "Helvetica Neue", sans-serif; }
 .settings .s-row i { flex: none; width: 104px; height: 18px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 25%, transparent); background: linear-gradient(90deg, var(--s1) 25%, var(--s2) 25% 50%, var(--s3) 50% 75%, var(--s4) 75%); }
-.s-autumn { --s1: #f3e3cf; --s2: #e39a3b; --s3: #b8391f; --s4: #4a1f18; }
 .s-ocean { --s1: #d9eae8; --s2: #6fb3b8; --s3: #1c7560; --s4: #0f2e3d; }
 .s-slate { --s1: #d3d7d8; --s2: #e6cf7a; --s3: #e79a86; --s4: #30383b; }
 .s-simple { --s1: #f6f5f1; --s2: #a5a39d; --s3: #6f6d68; --s4: #1a1a19; }
+/* The seasons: the ends of what stripes shows, in light and then in dark. */
+.s-aurora { --s1: #e7f6ed; --s2: #bec4e0; --s3: #3e5f4d; --s4: #21253a; }
+.s-dusk { --s1: #edf1fe; --s2: #c6c2dc; --s3: #4d5573; --s4: #272339; }
+.s-blossom { --s1: #fdedf1; --s2: #d8bdcb; --s3: #694e55; --s4: #32202a; }
+.s-leaf { --s1: #f0f4e3; --s2: #b7cdb2; --s3: #545a3e; --s4: #1d2b1a; }
+.s-lupin { --s1: #ffe0ff; --s2: #b3c1ff; --s3: #8d3d7f; --s4: #222668; }
+.s-sea { --s1: #bcfdfc; --s2: #a2c6ff; --s3: #006d6f; --s4: #102c64; }
+.s-moss { --s1: #f6f2e5; --s2: #c3c9af; --s3: #5d5642; --s4: #252819; }
+.s-mushroom { --s1: #f6f1ec; --s2: #d0c3bc; --s3: #5f544c; --s4: #2d241f; }
 /* Whole sentences: a hint under a group, and the sources page. */
 .settings .s-hint { margin-top: .4rem; font-size: .8rem; line-height: 1.6; color: var(--soft); }
 .settings .s-print { margin-top: .9rem; font-size: .9rem; line-height: 1.6; color: var(--soft); }

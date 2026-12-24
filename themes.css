@@ -47,9 +47,26 @@
 :root, [data-theme=slate][data-mode=dark] { --paper: #30383b; --ink: #eceae1; --soft: #b7bfbf; --accent: #f2a48f; --synced: #a2d3a5; --mark: #e6cf7a4d; --grain: .9; color-scheme: dark; }
 [data-theme=slate] { --paper: #d3d7d8; --ink: #283135; --soft: #4d595e; --accent: #9c3f33; --synced: #2f6a4b; --mark: #f0da8ccc; --grain: .5; color-scheme: light; }
 [data-theme=ocean] { --paper: #d9eae8; --ink: #0f3440; --soft: #3f626d; --accent: #b93a25; --synced: #1c7560; --mark: #f3d08ab0; --grain: .5; color-scheme: light; }
-[data-theme=ocean][data-mode=dark] { --paper: #0f2e3d; --ink: #e6f2ee; --soft: #a6c3c7; --accent: #ff8069; --synced: #6fd0a5; --mark: #3f8fa080; --grain: .3; color-scheme: dark; }
-[data-theme=autumn] { --paper: #f3e3cf; --ink: #3b1a12; --soft: #7a4e3e; --accent: #b8391f; --synced: #5c6b2f; --mark: #e39a3b80; --grain: .5; color-scheme: light; }
-[data-theme=autumn][data-mode=dark] { --paper: #4a1f18; --ink: #f8e6cf; --soft: #dcb79d; --accent: #f58f42; --synced: #b9c96c; --mark: #e39a3b55; --grain: .3; color-scheme: dark; }
-/* Plain: no grain and no highlighter. */
-[data-theme=simple] { --paper: #f6f5f1; --ink: #1b1b1b; --soft: #6f6d68; --accent: #c0392b; --synced: #3d8b57; --mark: transparent; --grain: 0; color-scheme: light; }
-[data-theme=simple][data-mode=dark] { --paper: #1a1a19; --ink: #efeeea; --soft: #a5a39d; --accent: #ec7565; --synced: #6cbf8a; --mark: transparent; --grain: 0; color-scheme: dark; }
+[data-theme=ocean][data-mode=dark] { --paper: #0f2e3d; --ink: #e6f2ee; --soft: #a6c3c7; --accent: #ff8069; --synced: #6fd0a5; --mark: #3f8fa080; --grain: .9; color-scheme: dark; }
+/* The seasons, two for each: winter, spring, summer, autumn. Summer is the bright one; here its colors are calm enough to read on, and stripes shows them in full. */
+[data-theme=aurora] { --paper: #dbede2; --ink: #222535; --soft: #484c5e; --accent: #874400; --synced: #1f613c; --mark: #f0da8ccc; --grain: .5; color-scheme: light; }
+[data-theme=aurora][data-mode=dark] { --paper: #2a2e47; --ink: #e6efea; --soft: #b6c5bc; --accent: #eeae7b; --synced: #98daa5; --mark: #e6cf7a4d; --grain: .9; color-scheme: dark; }
+[data-theme=dusk] { --paper: #e3e7f7; --ink: #272434; --soft: #4d4a5c; --accent: #874400; --synced: #1f613c; --mark: #f0da8ccc; --grain: .5; color-scheme: light; }
+[data-theme=dusk][data-mode=dark] { --paper: #312c46; --ink: #eaecf5; --soft: #bcc0ce; --accent: #eeae7b; --synced: #98daa5; --mark: #e6cf7a4d; --grain: .9; color-scheme: dark; }
+[data-theme=blossom] { --paper: #f5e2e7; --ink: #31202a; --soft: #5a4750; --accent: #844600; --synced: #1f613c; --mark: #f0da8ccc; --grain: .5; color-scheme: light; }
+[data-theme=blossom][data-mode=dark] { --paper: #3d2934; --ink: #f4eaec; --soft: #cdbcc0; --accent: #ebb077; --synced: #98daa5; --mark: #e6cf7a4d; --grain: .9; color-scheme: dark; }
+[data-theme=leaf] { --paper: #e6ebd7; --ink: #1f2a1c; --soft: #455142; --accent: #8e3b1c; --synced: #1f613c; --mark: #f0da8ccc; --grain: .5; color-scheme: light; }
+[data-theme=leaf][data-mode=dark] { --paper: #253522; --ink: #eceee5; --soft: #bfc3b5; --accent: #f6a88d; --synced: #98daa5; --mark: #e6cf7a4d; --grain: .9; color-scheme: dark; }
+[data-theme=lupin] { --paper: #f7e0f1; --ink: #222535; --soft: #484c5e; --accent: #814900; --synced: #1f613c; --mark: #f0da8ccc; --grain: .5; color-scheme: light; }
+[data-theme=lupin][data-mode=dark] { --paper: #272c53; --ink: #fef6fc; --soft: #cabcc6; --accent: #ffc98b; --synced: #aef1bb; --mark: #e6cf7a4d; --grain: .9; color-scheme: dark; }
+[data-theme=sea] { --paper: #cef0ef; --ink: #1e2735; --soft: #444d5e; --accent: #874400; --synced: #1f613c; --mark: #f0da8ccc; --grain: .5; color-scheme: light; }
+[data-theme=sea][data-mode=dark] { --paper: #1e3050; --ink: #f0fbfb; --soft: #b3c5c5; --accent: #ffc591; --synced: #aef1bb; --mark: #e6cf7a4d; --grain: .9; color-scheme: dark; }
+[data-theme=moss] { --paper: #ede8d8; --ink: #252918; --soft: #4b503d; --accent: #8c3d12; --synced: #1f613c; --mark: #f0da8ccc; --grain: .5; color-scheme: light; }
+[data-theme=moss][data-mode=dark] { --paper: #2f3321; --ink: #f0ede4; --soft: #c5c1b3; --accent: #f4a988; --synced: #98daa5; --mark: #e6cf7a4d; --grain: .9; color-scheme: dark; }
+[data-theme=mushroom] { --paper: #ede6e1; --ink: #332219; --soft: #5b493f; --accent: #8c3d12; --synced: #1f613c; --mark: #f0da8ccc; --grain: .5; color-scheme: light; }
+[data-theme=mushroom][data-mode=dark] { --paper: #382e28; --ink: #f3ebe5; --soft: #cbbeb4; --accent: #f4a988; --synced: #98daa5; --mark: #e6cf7a4d; --grain: .9; color-scheme: dark; }
+/* Plain: no highlighter. */
+[data-theme=simple] { --paper: #f6f5f1; --ink: #1b1b1b; --soft: #6f6d68; --accent: #c0392b; --synced: #3d8b57; --mark: transparent; --grain: .5; color-scheme: light; }
+[data-theme=simple][data-mode=dark] { --paper: #1a1a19; --ink: #efeeea; --soft: #a5a39d; --accent: #ec7565; --synced: #6cbf8a; --mark: transparent; --grain: .9; color-scheme: dark; }
+/* Texture: the grain of a blackboard, as strong as the theme says, or none. theme.js puts data-texture on the page. */
+:root[data-texture=plain][data-texture] { --grain: 0; }

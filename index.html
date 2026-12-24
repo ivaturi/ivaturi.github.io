@@ -9,10 +9,11 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="themes.css?v=0.16.0">
-<link rel="stylesheet" href="style.css?v=0.16.0">
-<link rel="stylesheet" href="settings.css?v=0.16.0">
-<script src="theme.js?v=0.16.0"></script>
+<link rel="stylesheet" href="themes.css?v=0.17.0">
+<link rel="stylesheet" href="style.css?v=0.17.0">
+<link rel="stylesheet" href="settings.css?v=0.17.0">
+<script src="looks.js?v=0.17.0"></script>
+<script src="theme.js?v=0.17.0"></script>
 </head>
 <body>
 <main id="home">
@@ -58,35 +59,24 @@
 <main id="settings" hidden>
 <div class="settings">
 <header><span>settings</span><a href="#">close</a></header>
-<p class="s-label">theme</p>
-<div role="radiogroup" aria-label="theme">
-<button class="s-row s-autumn" type="button" role="radio" data-pick="autumn"><span><b>autumn</b> <em>in use</em><small>maple in light, bonfire in dark</small></span><i aria-hidden="true"></i></button>
-<button class="s-row s-ocean" type="button" role="radio" data-pick="ocean"><span><b>ocean</b> <em>in use</em><small>shore in light, deep in dark</small></span><i aria-hidden="true"></i></button>
-<button class="s-row s-slate" type="button" role="radio" data-pick="slate"><span><b>slate</b> <em>in use</em><small>pebble in light, blackboard in dark</small></span><i aria-hidden="true"></i></button>
-<button class="s-row s-simple" type="button" role="radio" data-pick="simple"><span><b>simple</b> <em>in use</em><small>plain paper, in light or dark</small></span><i aria-hidden="true"></i></button>
-</div>
-<p class="s-label">typeface</p>
-<div role="radiogroup" aria-label="typeface">
-<button class="s-row s-lora" type="button" role="radio" data-font-pick="lora"><span><b>lora</b> <em>in use</em><small>a soft serif</small></span></button>
-<button class="s-row s-space" type="button" role="radio" data-font-pick="space"><span><b>space</b> <em>in use</em><small>a crisp sans</small></span></button>
-</div>
-<p class="s-label">layout</p>
-<div role="radiogroup" aria-label="layout">
-<button class="s-row" type="button" role="radio" data-layout-pick="list"><span><b>list</b> <em>in use</em><small>names, grouped by subject</small></span></button>
-<button class="s-row" type="button" role="radio" data-layout-pick="stripes"><span><b>stripes</b> <em>in use</em><small>a band across the page for each app</small></span></button>
-<button class="s-row" type="button" role="radio" data-layout-pick="tiles"><span><b>tiles</b> <em>in use</em><small>an icon and a name for each app</small></span></button>
-</div>
+<div class="s-group"><a class="s-row" href="#customize"><span>customize</span><span class="s-note"><span id="look"></span> &nbsp;→</span></a></div>
 <div class="s-group"><a class="s-row" href="#sync"><span>github sync</span><span class="s-note"><span id="status"></span> &nbsp;→</span></a></div>
-<div class="s-group"><a class="s-row" href="#versions"><span>version <span id="version">0.16.0</span></span><span class="s-note">release notes &nbsp;→</span></a></div>
+<div class="s-group"><a class="s-row" href="#versions"><span>version <span id="version">0.17.0</span></span><span class="s-note">release notes &nbsp;→</span></a></div>
+</div>
+</main>
+<main id="customize" hidden>
+<div class="settings">
+<header><span>customize</span><a href="#settings">close</a></header>
+<div id="looks"></div>
 </div>
 </main>
 <main id="disconnect" class="sheet" hidden>
 <header><h2>disconnect all</h2><a href="#sync">close</a></header>
 <div></div>
 </main>
-<script src="connect.js?v=0.16.0"></script>
-<script src="launchpad.js?v=0.16.0"></script>
-<script src="sync.js?v=0.16.0"></script>
-<script src="versions.js?v=0.16.0"></script>
+<script src="connect.js?v=0.17.0"></script>
+<script src="launchpad.js?v=0.17.0"></script>
+<script src="sync.js?v=0.17.0"></script>
+<script src="versions.js?v=0.17.0"></script>
 </body>
 </html>
