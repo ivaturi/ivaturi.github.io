@@ -6,14 +6,28 @@
 // Name = the repository's name, line = its description, link = /<repository>/ on this site.
 // The groups in index.html are the starting point. A tagged repository is added to them, or, if it is
 // already there, takes the place its tags say (and its description, when it has one).
-// The dot after a name: green and filled when the app holds a gist token here, red and hollow when not (see markSynced).
+// The dot after a name: green and filled when the app holds a token here, red and hollow when not (see markSynced).
 // After the dot: when you last changed something in the app (see markUpdated).
+// Both sit together in a <small> in the name, which the bento layout moves below the app's line.
+// Bento also needs an icon for each app (ICONS) and a size for each box (arrange); as a list, neither shows.
 // The last answer from GitHub is kept in this browser, so the page opens at once and works offline.
 (function () {
   const ASK = "https://api.github.com/search/repositories?per_page=100&q=user:ivaturi+topic:launchpad";
   const KEY = "launchpad.apps.v1";
   const NO_GROUP = "more";
   const place = document.getElementById("groups");
+
+  // Each app's drawing, on a 512 square: the lines of its own icon.svg. Fika and Fairbairn have no icon file, so theirs were drawn for this page.
+  // An app that isn't here shows without one.
+  const ICONS = {
+    fika: '<path d="M132 192H332V280A76 76 0 0 1 256 356H208A76 76 0 0 1 132 280ZM332 216H352A40 40 0 0 1 352 296H331M112 396H376M200 152V112M264 152V112"/>',
+    bora: '<path d="M176 118V278H336V118M176 196H336M256 278V376M112 376H400"/>',
+    agora: '<path d="M112 200 256 120 400 200ZM160 200V360M256 200V360M352 200V360M112 372H400"/>',
+    flux: '<path class="dots" d="M112 384H400"/><path d="M112 120C140 270 220 344 400 356"/>',
+    circuits: '<path d="M236 136H128V376H384V320M384 192V136H276M236 100V172M276 80V192M340 206H428L384 290ZM340 300H428"/>',
+    fairbairn: '<path d="M256 172C216 144 164 136 112 144V356C164 348 216 356 256 384C296 356 348 348 400 356V144C348 136 296 144 256 172ZV384"/>',
+    rasoi: '<path d="M116 232H396V312A72 72 0 0 1 324 384H188A72 72 0 0 1 116 312ZM116 268H76M396 268H436M206 176C206 150 230 150 230 124M282 176C282 150 306 150 306 124"/>',
+  };
 
   const groupOf = topics => {
     const t = topics.find(t => t.startsWith("launchpad-"));
@@ -46,6 +60,20 @@
     making: li.classList.contains("making"),
     group: ul.previousElementSibling.textContent })));
 
+  // For bento: how wide each box is, upright (of 12) and on a wide screen (of 24), so that any number of apps fills whole rows.
+  // Upright, one wide box and then two side by side; on a wide screen three to a row, with the widest first and then last.
+  function arrange() {
+    const all = [...place.querySelectorAll("a")], n = all.length, rest = n % 3;
+    all.forEach((a, i) => {
+      const li = a.parentNode, repo = repoOf(a), name = a.querySelector("b").firstChild.textContent;
+      li.dataset.shade = i % 6 + 1;
+      li.style.setProperty("--upright", i % 3 === 0 || (i % 3 === 1 && i === n - 1) ? 12 : 6);
+      li.style.setProperty("--wide", i >= n - rest ? 24 / rest : [10, 7, 7, 7, 7, 10][i % 6]);
+      li.style.setProperty("--letters", name.length);
+      if (Object.hasOwn(ICONS, repo) && !a.querySelector("svg")) a.insertAdjacentHTML("afterbegin", `<svg viewBox="72 72 368 368" aria-hidden="true">${ICONS[repo]}</svg>`);
+    });
+  }
+
   function merge(tagged) {
     const known = new Set(written.map(w => w.repo));
     return [
@@ -72,6 +100,7 @@
       section.append(el("h2", name), ul);
       return section;
     }));
+    arrange();
     mark();
   }
 
@@ -80,19 +109,26 @@
   // An app with its own icon on an iPhone's Home Screen has storage of its own there, which this page can't see.
   const stored = key => { try { return localStorage.getItem(key); } catch (e) { return null; } };
   const tokenOf = repo => stored(repo + ".gist.token");
+  // Rasoi saves to a repository of its own instead, with a token that opens only that, so there is no gist of it to ask about.
+  const ownToken = repo => stored(repo + ".repo.token");
   const repoOf = a => decodeURIComponent(a.getAttribute("href")).replace(/\//g, "");
+  // Where the dot and the time go.
+  function stateOf(a) {
+    let state = a.querySelector("small");
+    if (!state) { state = el("small"); a.querySelector("b").append(state); }
+    return state;
+  }
   function markSynced() {
     for (const a of place.querySelectorAll("a")) {
-      const name = a.querySelector("b");
-      const on = !!tokenOf(repoOf(a));
-      let dot = name.querySelector("u");
+      const repo = repoOf(a), own = Connect.OWN_REPOSITORY.includes(repo), on = !!(own ? ownToken(repo) : tokenOf(repo));
+      let dot = a.querySelector("u");
       if (!dot) {
         dot = el("u");
         dot.setAttribute("role", "img");
-        name.append(dot);
+        stateOf(a).prepend(dot);
       }
       dot.className = on ? "on" : "";
-      dot.setAttribute("aria-label", on ? "connected to your gist" : "not connected to your gist");
+      dot.setAttribute("aria-label", `${on ? "connected" : "not connected"} to your ${own ? "repository" : "gist"}`);
     }
   }
 
@@ -180,7 +216,7 @@
       const repo = repoOf(a), known = compare(repo), last = newest(repo, known);
       let tag = a.querySelector("time");
       if (!last.day) { if (tag) tag.remove(); continue; }
-      if (!tag) { tag = el("time"); a.querySelector("b").append(tag); }
+      if (!tag) { tag = el("time"); stateOf(a).append(tag); }
       tag.dateTime = last.time ? new Date(last.time).toISOString() : last.day;
       tag.textContent = inWords(last);
       if (known && known.newer) tag.append(" ", el("mark", NEWER[known.newer]));
@@ -195,7 +231,7 @@
     if (asking) { again = true; return; }
     asking = true;
     try {
-      const kept = Connect.away(), repos = [...place.querySelectorAll("a")].map(repoOf).filter(r => !kept || (kept.back || []).includes(r));
+      const kept = Connect.away(), repos = [...place.querySelectorAll("a")].map(repoOf).filter(r => !Connect.OWN_REPOSITORY.includes(r)).filter(r => !kept || (kept.back || []).includes(r));
       const left = new Set(repos);
       const own = new Map(repos.filter(tokenOf).map(r => [r, tokenOf(r)]));
       for (const token of new Set(own.values())) {
@@ -245,6 +281,7 @@
   document.addEventListener("changed", look);
   window.Launchpad = { compare, momentIn, inWords };
 
+  arrange();
   mark();
   addEventListener("pageshow", look);
   addEventListener("storage", mark);

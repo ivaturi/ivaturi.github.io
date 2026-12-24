@@ -11,7 +11,7 @@
 (function () {
   const AWAY = "launchpad.away.v1", OWN = "launchpad.";
   // What an app forgets when it is disconnected, the same as in its own settings. Its progress stays.
-  const LINK = [".gist.token", ".gist.id", ".synced", ".lastSync", ".share.id", ".share.prefs"];
+  const LINK = [".repo.token", ".trouble", ".gist.token", ".gist.id", ".synced", ".lastSync", ".share.id", ".share.prefs"];
   const line = document.getElementById("status");
   const pages = { "#sync": document.getElementById("sync"), "#disconnect": document.getElementById("disconnect") };
   const STAY = {}, { away, askGitHub, look, settle } = Connect;
@@ -21,7 +21,8 @@
   const apps = () => [...document.querySelectorAll("#groups a")].map(a => ({
     repo: decodeURIComponent(a.getAttribute("href")).replace(/\//g, ""), name: a.querySelector("b").firstChild.textContent }));
   const tokenOf = repo => localStorage.getItem(repo + ".gist.token");
-  const on = app => !!tokenOf(app.repo);
+  const own = app => Connect.OWN_REPOSITORY.includes(app.repo);   // connects only in the app itself, with a token no other app can use
+  const on = app => !!(own(app) ? localStorage.getItem(app.repo + ".repo.token") : tokenOf(app.repo));
   const appKeys = () => Object.keys(localStorage).filter(k => !k.startsWith(OWN));
 
   // ---- What the buttons do ----
@@ -63,7 +64,7 @@
     if (!code || typed === code) return bringBack();
     if (typed.length < 20) throw new Error(typed ? "that isn't the code." : "type your code first.");
     const values = end => [...Object.keys(keys).filter(k => k.endsWith(end)).map(k => keys[k]), ...back.map(repo => localStorage.getItem(repo + end))].filter(Boolean);
-    if (values(".gist.token").includes(typed)) return bringBack();
+    if ([...values(".gist.token"), ...values(".repo.token")].includes(typed)) return bringBack();
     const mine = values(".gist.id");
     for (let page = 1; page <= 5; page++) {
       const gists = await askGitHub(typed, page);
@@ -170,7 +171,8 @@
       form(connectAgain, "", ...(kept.code ? [box("your code", { type: "text" })] : []), trouble(), go("connect all", true)),
       ...(kept.code ? [note("forgot it? paste your github token instead.")] : [])];
 
-    const list = apps(), off = list.filter(a => !on(a)), some = off.length < list.length;
+    const list = apps(), shared = list.filter(a => !own(a)), off = shared.filter(a => !on(a)), some = off.length < shared.length;
+    const apart = list.filter(a => own(a) && !on(a)), alone = apart.length ? [note(`${inWords(apart)} ${apart.length === 1 ? "saves" : "save"} to a repository of its own, so connect it in the app.`)] : [];
     const rows = el("ul");
     rows.append(...list.map(app => {
       const li = el("li"), name = el("b", app.name), dot = el("u"), b = el("button", on(app) ? "disconnect" : "connect", { type: "button", disabled: busy });
@@ -178,6 +180,7 @@
       b.setAttribute("aria-label", b.textContent + " " + app.name);
       b.onclick = () => {
         if (on(app)) return run(() => disconnect(app));
+        if (own(app)) { location.href = `/${encodeURIComponent(app.repo)}/#sync`; return; }
         if (!some && !typed) { problem = "paste your token first."; draw(); pages["#sync"].querySelector("input").focus(); return; }
         run(() => connect([app]));
       };
@@ -189,16 +192,16 @@
       return li;
     }));
     const top = !some ? [
-      lead("no apps connected."),
-      note(`paste your token once. it connects all ${list.length}.`),
+      lead(count(list) + "."),
+      note(`paste your token once. it connects ${apart.length || shared.length < list.length ? inWords(shared) : `all ${list.length}`}.`),
       form(() => typed ? connect(off) : Promise.reject(new Error("paste your token first.")), "",
         box("github token", { type: "password", placeholder: "github_pat_…" }), trouble(), go("connect all", true))]
       : off.length ? [
         lead(count(list) + "."),
         note(`${inWords(off)} can use the token your other apps already have. nothing to paste.`),
         form(() => connect(off), "", trouble(), go(off.length === 1 ? "connect " + off[0].name : "connect the rest", true))]
-      : [lead(`all ${list.length} apps connected.`), trouble()];
-    return [...top, rows, ...(some ? [link("disconnect all", "#disconnect")] : [])];
+      : [lead(apart.length ? count(list) + "." : `all ${list.length} apps connected.`), trouble()];
+    return [...top, ...alone, rows, ...(list.some(on) ? [link("disconnect all", "#disconnect")] : [])];
   }
 
   function disconnectPage() {

@@ -7,6 +7,8 @@
 const Connect = (() => {
   const AWAY = "launchpad.away.v1";   // what "disconnect all" has set aside (sync.js)
   const LINK = [".gist.token", ".gist.id"];
+  // The apps that save to a repository of their own, with their own token under "<repo>.repo.token". They connect only in the app itself.
+  const OWN_REPOSITORY = ["rasoi"];
   const get = key => localStorage.getItem(key), parse = text => { try { return JSON.parse(text) || {}; } catch (e) { return {}; } };
   const away = () => { const kept = parse(get(AWAY)); return kept.keys ? kept : null; };
 
@@ -133,5 +135,5 @@ const Connect = (() => {
     return { keep: which => settle(plan, which) };
   }
 
-  return { away, askGitHub, fileName, record, newer, read, look, settle, check };
+  return { OWN_REPOSITORY, away, askGitHub, fileName, record, newer, read, look, settle, check };
 })();

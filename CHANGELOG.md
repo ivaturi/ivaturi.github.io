@@ -2,6 +2,28 @@
 
 Newest first. Each entry carries the stakeholder summary that also goes in the GitHub Release.
 
+## 0.14.0 · Bento (2026-12-24)
+
+**What's new for you**
+
+- A layout setting, under the typeface: list, as before, or bento, a box for each app that together fill the screen. Bento is made for slate, and goes with every theme, light and dark.
+- In bento, each app has its icon, large and faint behind the words. Fika and fairbairn had none, so they have new ones: a coffee cup and an open book.
+- The dot, the time and "newer here" are at the foot of each box.
+- The page still starts as a list, until you choose bento.
+- Rasoi, for your recipes, is on the page, in a new group called kitchen. Its dot shows whether it's connected to its own repository.
+
+**What we're testing**
+
+- Do you find the right app faster by its box and icon than by its name in a list?
+
+**Known gaps**
+
+- Bento doesn't show the names of the groups. The apps keep the same order.
+- On the smallest phones bento doesn't fit one screen, so it scrolls.
+- "connect all" doesn't connect rasoi, because it needs a token of its own: "connect" beside its name opens its own sync page.
+- "disconnect all" sets rasoi's recipes aside, but its photos stay in the browser.
+- Checked in a simulated phone and iPad only.
+
 ## 0.13.0 · Slate (2026-12-24)
 
 **What's new for you**

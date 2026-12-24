@@ -31,17 +31,27 @@ The github sync line in settings opens `#sync` (`sync.js`). It connects apps by 
 
 `connect.js` checks an app's progress here against its gist before connecting, and asks which to keep if they differ. The apps load it too, as `/connect.js`, and call `Connect.check(repository, token)`. A change to it reaches all of them at once.
 
+Rasoi saves to a private repository instead of a gist, with a token under `rasoi.repo.token` that opens only that. Such apps are listed in `OWN_REPOSITORY` in `connect.js`: the dot follows that token, "connect all" leaves them out, and "connect" beside the name opens the app's own `#sync`. "disconnect all" sets their storage aside like the others', but not what they keep in IndexedDB (rasoi's photos).
+
 A new app fits in if it keeps everything in `localStorage`, under names that start with `<repository>.`, and finds its gist from the token alone.
 
 ## Themes
 
-`theme.js` puts `data-theme` (autumn, ocean, slate or simple), `data-font` (lora or space) and `data-mode` (light or dark) on the page, and `themes.css` has the colors and the typefaces. The theme sets only colors and the typeface only letters, so any two go together. The choice is kept in `launchpad.look.v1` as `{ theme, font, mode }`; until there is one, it is slate, space and dark. An entry without a theme or a mode is from before 0.13.0 and means ocean or light. For another theme, add its light and dark colors to `themes.css`, its name to `THEMES`, a button in `#settings` in `index.html`, and its strip to `settings.css`. For another typeface, add its files and its `--title` to `themes.css`, its name to `FONTS`, a button in `#settings`, and its name in itself to `settings.css`. The apps list both in their own `js/theme.js` and settings.
+`theme.js` puts `data-theme` (autumn, ocean, slate or simple), `data-font` (lora or space) and `data-mode` (light or dark) on the page, and `themes.css` has the colors and the typefaces. The theme sets only colors and the typeface only letters, so any two go together. The choice is kept in `launchpad.look.v1` as `{ theme, font, mode, layout }`; until there is one, it is slate, space and dark. An entry without a theme or a mode is from before 0.13.0 and means ocean or light. For another theme, add its light and dark colors to `themes.css`, its name to `THEMES`, a button in `#settings` in `index.html`, and its strip to `settings.css`. For another typeface, add its files and its `--title` to `themes.css`, its name to `FONTS`, a button in `#settings`, and its name in itself to `settings.css`. The apps list both in their own `js/theme.js` and settings.
+
+## Layouts
+
+The home page is a list or, chosen in settings, bento: a box for each app, filling the screen. It is only for this page, so the apps don't read it. `theme.js` puts `data-layout` on the page, and the end of `style.css` has all of bento. Both use the same markup, so everything else on the page works in either.
+
+- **Boxes:** `arrange` in `launchpad.js` gives each its width, so any number of apps fills whole rows.
+- **Colors:** six shades mixed from the theme's own colors, so a new theme has them too. Slate has its own.
+- **Icons:** `ICONS` in `launchpad.js`, by repository, drawn with lines on a 512 square like the apps' `icon.svg`. Add one for a new app; until then its box has none.
 
 ## The settings page
 
 `settings.css` is the look of the settings page here and in every app, which loads it as `/settings.css` after `/themes.css`. A change to it reaches all of them at once. Each app writes its own markup, in this order:
 
-1. `theme`: "same as launchpad" (in the apps only), autumn, ocean, slate, simple. Then `typeface`: "same as launchpad" (in the apps only), lora, space.
+1. `theme`: "same as launchpad" (in the apps only), autumn, ocean, slate, simple. Then `typeface`: "same as launchpad" (in the apps only), lora, space. In the launchpad only, `layout`: list, bento.
 2. `github sync` (connected or not connected) and `launchpad` (your other apps).
 3. What only this app has, each group under a small label.
 4. The name and version (release notes), and `sources`, which opens a page of its own.
