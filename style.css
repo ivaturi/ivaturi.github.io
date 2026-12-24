@@ -147,6 +147,13 @@ html:not([data-layout=list]) #home:not([hidden]) {
   /* The groups keep their order, and their names for a screen reader. */
   & h2 { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
   & li { --box: var(--shade-1); }
+  & li svg { display: block; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+  & li svg > * { vector-effect: non-scaling-stroke; }
+  & li svg .dots { stroke-dasharray: 1 8; }
+  /* An app without a drawing has its first letter. */
+  & .letter text { fill: currentColor; stroke: none; font: 500 260px var(--title); text-anchor: middle; }
+  /* The horse and the circuit are drawn a little right of the middle, which shows when an icon stands alone. */
+  & a:is([href="/fika/"], [href="/circuits/"]) svg > * { transform: translate(-22px, 0); }
   & li[data-shade="2"] { --box: var(--shade-2); } & li[data-shade="3"] { --box: var(--shade-3); } & li[data-shade="4"] { --box: var(--shade-4); }
   & li[data-shade="5"] { --box: var(--shade-5); } & li[data-shade="6"] { --box: var(--shade-6); }
   & a:hover b, & a:active b { color: inherit; }
@@ -163,15 +170,9 @@ html[data-layout=tiles] #home:not([hidden]) {
   & b i { margin: 0; }
   & li svg {
     display: block; width: 100%; aspect-ratio: 1; margin-bottom: .5rem; padding: 17%; border-radius: 26%; background: var(--box);
-    fill: none; stroke: currentColor; stroke-width: 2px; stroke-linecap: round; stroke-linejoin: round;
+    stroke-width: 2px;
   }
-  & li svg > * { vector-effect: non-scaling-stroke; }
-  & li svg .dots { stroke-dasharray: 1 8; }
   & .making svg { opacity: .6; }
-  /* An app without a drawing has its first letter. */
-  & .letter text { fill: currentColor; stroke: none; font: 500 260px var(--title); text-anchor: middle; }
-  /* The horse and the circuit are drawn a little right of the middle, which shows when an icon stands alone. */
-  & a:is([href="/fika/"], [href="/circuits/"]) svg > * { transform: translate(-22px, 0); }
   & span:not(h1 span) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   & small { display: block; width: auto; font: 400 .75rem/1.5 var(--text); letter-spacing: 0; color: inherit; }
   & u { margin: 0 .35rem 0 0; transform: translateY(-1px); }
@@ -186,4 +187,34 @@ html[data-layout=tiles] #home:not([hidden]) {
     & li.alone { grid-column: auto; }
   }
   @media (min-width: 560px) and (max-height: 500px) { & #groups { grid-template-columns: repeat(7, minmax(0, 6.4rem)); gap: 1rem 1.2rem; } }
+}
+/* Stripes: one for each app from edge to edge, in two shades that take turns, filling the screen. The icon is at the left, the text against the right edge. */
+html[data-layout=stripes] #home:not([hidden]) {
+  --icon: 2.9rem; --side: 1.1rem;
+  & #groups { position: relative; flex: 1; display: grid; grid-auto-rows: minmax(4.9rem, 1fr); }
+  & li:nth-child(n) { --box: var(--shade-1); }
+  & li:is([data-shade="2"], [data-shade="4"], [data-shade="6"]) { --box: var(--shade-3); }
+  & li a {
+    position: relative; display: flex; flex-direction: column; justify-content: center; align-items: flex-end; height: 100%;
+    padding: .5rem var(--side) .5rem calc(var(--side) + var(--icon) + 1rem); background: var(--box); text-align: right;
+  }
+  & li a:focus-visible { outline-offset: -5px; }
+  & li svg { position: absolute; left: var(--side); top: calc(50% - var(--icon) / 2); width: var(--icon); stroke-width: 1.6px; opacity: .7; }
+  & .making svg { opacity: .4; }
+  & b { font-size: 1.3rem; font-weight: 500; line-height: 1.12; letter-spacing: -.045em; }
+  & b i { margin: 0; letter-spacing: 0; }
+  & span:not(h1 span) { order: 1; max-width: none; margin-top: .15rem; font-size: .78rem; font-weight: 400; line-height: 1.32; text-wrap: balance; color: var(--dim); }
+  & small { order: 2; display: block; width: auto; margin-top: .1rem; font: 400 .7rem/1.5 var(--text); letter-spacing: 0; color: var(--dim); }
+  & li a { --dim: color-mix(in srgb, var(--ink), var(--box) 22%); }
+  & u { margin: 0 .5rem 0 0; transform: translateY(-1px); }
+  & time { white-space: normal; color: inherit; }
+  & mark { margin: 0; padding: 0; background: none; font-weight: 600; white-space: nowrap; color: inherit; }
+  & mark::before { content: none; }
+  & li a:active { filter: brightness(.92); }
+  @media (hover: hover) { & li a:hover { filter: brightness(1.07); } }
+  @media (max-width: 359px) { --icon: 2.5rem; --side: .8rem; }
+  @media (min-width: 700px) {
+    --icon: 4rem; --side: 1.8rem;
+    & b { font-size: 1.56rem; } & span:not(h1 span) { font-size: .9rem; } & small { font-size: .8rem; }
+  }
 }

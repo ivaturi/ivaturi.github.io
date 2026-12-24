@@ -2,18 +2,21 @@
 
 Newest first. Each entry carries the stakeholder summary that also goes in the GitHub Release.
 
-## 0.16.0 · Without bento (2026-12-24)
+## 0.16.0 · Stripes instead of bento (2026-12-24)
 
 **What's new for you**
 
-- The bento layout is gone, because it was too cluttered. The layouts are now list and tiles. If you had bento, the page shows the list.
+- A new layout in settings, stripes: a band across the page for each app, with the icon at the left and the name, line and time at the right. Two shades take turns, in every theme, light and dark.
+- Bento is gone, because it was too cluttered. If you had it, you now have stripes.
 
 **What we're testing**
 
-- Nothing new: this release only takes something away.
+- Is stripes calm enough to be the layout you keep?
 
 **Known gaps**
 
+- Stripes doesn't show the names of the groups. The apps keep the same order.
+- On small phones and on a phone held sideways, stripes scrolls.
 - Checked in a simulated phone and iPad only.
 
 ## 0.15.0 · Tiles (2026-12-24)

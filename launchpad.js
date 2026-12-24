@@ -8,8 +8,8 @@
 // already there, takes the place its tags say (and its description, when it has one).
 // The dot after a name: green and filled when the app holds a token here, red and hollow when not (see markSynced).
 // After the dot: when you last changed something in the app (see markUpdated).
-// Both sit together in a <small> in the name, which tiles puts under it.
-// Tiles also needs an icon and a shade for each app (ICONS, arrange); as a list, neither shows.
+// Both sit together in a <small> in the name, which stripes and tiles put under the rest.
+// Stripes and tiles also need an icon and a shade for each app (ICONS, arrange); as a list, neither shows.
 // The last answer from GitHub is kept in this browser, so the page opens at once and works offline.
 (function () {
   const ASK = "https://api.github.com/search/repositories?per_page=100&q=user:ivaturi+topic:launchpad";
@@ -60,13 +60,13 @@
     making: li.classList.contains("making"),
     group: ul.previousElementSibling.textContent })));
 
-  // For tiles: a shade and an icon for each app.
+  // For stripes and tiles: a shade and an icon for each app.
   function arrange() {
     const all = [...place.querySelectorAll("a")], n = all.length;
     all.forEach((a, i) => {
       const li = a.parentNode, repo = repoOf(a), name = a.querySelector("b").firstChild.textContent;
       li.dataset.shade = i % 6 + 1;
-      li.classList.toggle("alone", i === n - 1 && n % 3 === 1);   // three to a row on a phone: one left over goes in the middle
+      li.classList.toggle("alone", i === n - 1 && n % 3 === 1);   // tiles, three to a row on a phone: one left over goes in the middle
       if (a.querySelector("svg")) return;
       const drawn = Object.hasOwn(ICONS, repo);
       a.insertAdjacentHTML("afterbegin", `<svg viewBox="72 72 368 368" aria-hidden="true"${drawn ? "" : ' class="letter"'}>${drawn ? ICONS[repo] : '<text x="256" y="340"></text>'}</svg>`);
