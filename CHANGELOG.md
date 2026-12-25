@@ -2,6 +2,23 @@
 
 Newest first. Each entry carries the stakeholder summary that also goes in the GitHub Release.
 
+## 0.19.0 · A softer blackboard, and dots (2026-12-25)
+
+**What's new for you**
+
+- The blackboard texture is about half as strong, here and in all seven apps.
+- A new texture in customize: dots, like a faint dotted notebook. Blackboard, dots and plain go with every theme.
+- The stripes layout is now one smooth gradient down the page, with one texture over all of it. Before, the edge of every stripe cut through the texture.
+
+**What we're testing**
+
+- Is the texture quiet enough to forget about, and are the apps still easy to tell apart without the edges?
+
+**Known gaps**
+
+- Checked in a simulated phone and iPad only.
+- An app that is already open shows the change after you close it and open it again.
+
 ## 0.18.0 · The sun on every screen (2026-12-25)
 
 **What's new for you**

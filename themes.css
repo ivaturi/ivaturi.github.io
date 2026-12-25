@@ -68,14 +68,10 @@
 /* Plain: no highlighter. */
 [data-theme=simple] { --paper: #f6f5f1; --ink: #1b1b1b; --soft: #6f6d68; --accent: #c0392b; --synced: #3d8b57; --mark: transparent; --grain: .7; color-scheme: light; }
 [data-theme=simple][data-mode=dark] { --paper: #1a1a19; --ink: #efeeea; --soft: #a5a39d; --accent: #ec7565; --synced: #6cbf8a; --mark: transparent; --grain: .9; color-scheme: dark; }
-/* Texture: a picture laid over the page's color, as strong as the theme's --grain, or none. theme.js puts data-texture on the page.
-   tools/textures.py draws them. The addresses are whole, because the apps use this file too. Another version of a picture needs another number after it. */
+/* Texture: chalk dust or dots laid over the page's color, as strong as the theme's --grain, or none. theme.js puts data-texture on the page.
+   tools/blackboard.py draws the blackboard. Its address is whole, because the apps use this file too; another version of the picture needs another number after it. */
 :root[data-texture] { --paper-grain: var(--texture); --noise: var(--texture); }   /* what Flux and Circuits call it */
 :root[data-texture=blackboard] { --texture: url("/textures/blackboard.webp?1") 0 0 / 280px; }
-:root[data-texture=paper] { --texture: url("/textures/paper.webp?1") 0 0 / 280px; }
-:root[data-texture=linen] { --texture: url("/textures/linen.webp?1") 0 0 / 280px; }
-:root[data-texture=stone] { --texture: url("/textures/stone.webp?1") 0 0 / 400px; }
-:root[data-texture=wood] { --texture: url("/textures/wood.webp?1") 0 0 / 400px; }
 :root[data-texture=dots] { --texture: radial-gradient(circle, color-mix(in srgb, var(--ink) 9%, transparent) .8px, transparent 1.3px) 0 0 / 22px 22px; }
 :root[data-texture=plain][data-texture] { --texture: none; --grain: 0; }
 /* The page in every app, then Fairbairn's bars and Rasoi's, which float over it. Each app's own style.css has a grain for when this file can't be loaded. */

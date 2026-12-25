@@ -27,11 +27,7 @@ window.Looks = (function () {
     },
     texture: {
       blackboard: { en: ["blackboard", "fine chalk dust"], sv: ["griffeltavla", "fint kritdamm"] },
-      paper: { en: ["paper", "handmade, with loose fibers"], sv: ["papper", "handgjort, med lösa fibrer"] },
-      linen: { en: ["linen", "a soft weave"], sv: ["linne", "en mjuk väv"] },
-      stone: { en: ["stone", "split slate"], sv: ["sten", "kluven skiffer"] },
-      wood: { en: ["wood", "long, quiet grain"], sv: ["trä", "långa, lugna ådror"] },
-      dots: { en: ["dots", "like a dotted notebook"], sv: ["prickar", "som en prickad anteckningsbok"] },
+      dots: { en: ["dots", "a faint dotted notebook"], sv: ["prickar", "som en svagt prickad anteckningsbok"] },
       plain: { en: ["plain", "smooth"], sv: ["slät", "ingen struktur"] },
     },
     font: {
@@ -40,7 +36,7 @@ window.Looks = (function () {
     },
     layout: {
       list: { en: ["list", "names, grouped by subject"] },
-      stripes: { en: ["stripes", "a band across the page for each app"] },
+      stripes: { en: ["stripes", "a row for each app, down one gradient"] },
       tiles: { en: ["tiles", "an icon and a name for each app"] },
     },
   };
