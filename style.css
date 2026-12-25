@@ -5,10 +5,10 @@ body {
   font: 300 1rem/1.4 var(--text);
   -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
 }
-/* The paper's grain. */
+/* The texture. */
 body::before {
   content: ""; position: absolute; inset: 0; z-index: -1; opacity: var(--grain); pointer-events: none;
-  background: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.18'/%3E%3C/svg%3E");
+  background: var(--texture);
 }
 main {
   max-width: 38rem; margin: 0 auto;
@@ -217,18 +217,14 @@ html[data-layout=stripes][data-theme=mushroom] { --ground: #faf8f6; --from: #f6f
 html[data-layout=stripes][data-theme=mushroom][data-mode=dark] { --ground: #211a16; --from: #2d241f; --to: #5f544c; }
 /* Stripes: one for each app from edge to edge, from dark down to light in dark mode, from light down to dark in light mode, filling the screen. The icon is at the left, the text against the right edge. */
 html[data-layout=stripes]:has(#home:not([hidden])) { background: linear-gradient(var(--ground), var(--ground)) var(--to); }   /* the color alone shows below the page: the last stripe goes on */
-/* The grain is only on the page and shifts its colors a little, toward gray, so the color below shifts as much. */
-@supports (color: color-mix(in srgb, red, blue calc(.5 * 7%))) {
-  html[data-layout=stripes]:has(#home:not([hidden])) { background-color: color-mix(in srgb, var(--to), #8d8d8d calc(var(--grain) * 7%)); }
-}
 html[data-layout=stripes] #home:not([hidden]) {
   padding-bottom: 0;
   --icon: 2.9rem; --side: 1.1rem;
   & #groups { position: relative; flex: 1; display: grid; grid-auto-rows: minmax(4.9rem, 1fr); padding-bottom: env(safe-area-inset-bottom); background: var(--to); }
-  /* The blackboard's grain, over the stripes. */
+  /* The texture, over the stripes. */
   & #groups::after {
     content: ""; position: absolute; inset: 0; opacity: var(--grain); pointer-events: none;
-    background: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.27'/%3E%3C/svg%3E");
+    background: var(--texture);
   }
   & li:nth-child(n) { --box: color-mix(in srgb, var(--from), var(--to) var(--down, 0%)); }
   & li a {
