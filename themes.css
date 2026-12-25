@@ -72,7 +72,8 @@
    tools/blackboard.py draws the blackboard. Its address is whole, because the apps use this file too; another version of the picture needs another number after it. */
 :root[data-texture] { --paper-grain: var(--texture); --noise: var(--texture); }   /* what Flux and Circuits call it */
 :root[data-texture=blackboard] { --texture: url("/textures/blackboard.webp?1") 0 0 / 280px; }
-:root[data-texture=dots] { --texture: radial-gradient(circle, color-mix(in srgb, var(--ink) 9%, transparent) .8px, transparent 1.3px) 0 0 / 22px 22px; }
+:root[data-texture=dots] { --texture: radial-gradient(circle, color-mix(in srgb, var(--ink) var(--dots, 5%), transparent) .5px, transparent .9px) 0 0 / 22px 22px; }
+:root[data-texture=dots][data-mode=dark] { --dots: 3.5%; }   /* light dots on dark stand out more */
 :root[data-texture=plain][data-texture] { --texture: none; --grain: 0; }
 /* The page in every app, then Fairbairn's bars and Rasoi's, which float over it. Each app's own style.css has a grain for when this file can't be loaded. */
 :root[data-texture] :is(body, .floatbar, .actionbar, .shelfhead, .sheet, .editing .top)::before { background: var(--texture); }
@@ -82,7 +83,7 @@
 :root:has(#app[data-view=home], #app .home, #app .home-col) #home-icon {
   --size: min(102vw, 560px);
   display: block; z-index: -1; width: var(--size); height: var(--size); right: calc(var(--size) * -.24); bottom: calc(var(--size) * -.13);
-  fill: none; stroke: var(--name, var(--accent)); stroke-width: 4.6; stroke-linecap: round; stroke-linejoin: round; opacity: var(--faintness, .1); pointer-events: none;
+  fill: none; stroke: var(--name, var(--accent)); stroke-width: 4.6; stroke-linecap: round; stroke-linejoin: round; opacity: .045; pointer-events: none;
 }
-:root[data-mode=dark] #home-icon { --faintness: .12; }
+:root[data-mode=dark] #home-icon#home-icon { opacity: .04; }
 #home-icon .dots { stroke-dasharray: 0 14; }

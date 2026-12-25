@@ -2,6 +2,22 @@
 
 Newest first. Each entry carries the stakeholder summary that also goes in the GitHub Release.
 
+## 0.20.1 · Quieter icons and dots (2026-12-25)
+
+**What's new for you**
+
+- The icons behind the apps' home screens are barely there now: a third as strong in dark mode, and less than half as strong in light mode.
+- The dots texture is smaller and much fainter, most of all in dark mode, here and in all seven apps.
+
+**What we're testing**
+
+- Is dark mode calm now, and do you still notice the icons and the dots when you look for them?
+
+**Known gaps**
+
+- Checked in a simulated phone and iPad only.
+- An app that is already open shows the change after you close it and open it again.
+
 ## 0.20.0 · Icons on the apps' home screens (2026-12-25)
 
 **What's new for you**
