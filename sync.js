@@ -11,7 +11,7 @@
 (function () {
   const AWAY = "launchpad.away.v1", OWN = "launchpad.";
   // What an app forgets when it is disconnected, the same as in its own settings. Its progress stays.
-  const LINK = [".repo.token", ".trouble", ".gist.token", ".gist.id", ".synced", ".lastSync", ".share.id", ".share.prefs"];
+  const LINK = [".repo.token", ".repo.name", ".repo.moved", ".trouble", ".gist.token", ".gist.id", ".synced", ".lastSync", ".share.id", ".share.prefs"];
   const line = document.getElementById("status");
   const pages = { "#sync": document.getElementById("sync"), "#disconnect": document.getElementById("disconnect") };
   const STAY = {}, { away, askGitHub, look, settle } = Connect;

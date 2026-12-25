@@ -8,7 +8,8 @@ Newest first. Each entry carries the stakeholder summary that also goes in the G
 
 - Bora, Agora, Flux and Circuits can save in your learning repo, as Fika does. Their dots are green when they do, and still when they save in a gist.
 - "Connect" beside one of them opens its own sync page. Once one learning app is connected on a device, the others have nothing to paste.
-- The learning apps share one piece of code for saving, kept here. A fix, or a new learning app, needs it only once.
+- Fika, Bora, Agora, Flux and Circuits share one piece of code for saving, kept here. A fix, or a new learning app, needs it only once.
+- They save in the learning repo of whoever connects, so friends can use the apps with their own GitHub account.
 - Only Fairbairn is left for a gist token here, so the button says "connect Fairbairn".
 
 **What we're testing**
