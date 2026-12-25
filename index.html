@@ -9,11 +9,11 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="themes.css?v=0.20.1">
-<link rel="stylesheet" href="style.css?v=0.20.1">
-<link rel="stylesheet" href="settings.css?v=0.20.1">
-<script src="looks.js?v=0.20.1"></script>
-<script src="theme.js?v=0.20.1"></script>
+<link rel="stylesheet" href="themes.css?v=0.21.0">
+<link rel="stylesheet" href="style.css?v=0.21.0">
+<link rel="stylesheet" href="settings.css?v=0.21.0">
+<script src="looks.js?v=0.21.0"></script>
+<script src="theme.js?v=0.21.0"></script>
 </head>
 <body>
 <main id="home">
@@ -49,34 +49,39 @@
 </div>
 </main>
 <main id="versions" hidden>
-<header><h2>versions</h2><a href="#settings">close</a></header>
+<header><a href="#settings">‹ settings</a></header>
+<h2 class="heading">versions</h2>
 <div id="log"></div>
 </main>
 <main id="sync" class="sheet" hidden>
-<header><h2>github sync</h2><a href="#settings">close</a></header>
+<header><a href="#settings">‹ settings</a></header>
+<h2 class="heading">github sync</h2>
 <div></div>
 </main>
 <main id="settings" hidden>
 <div class="settings">
-<header><span>settings</span><a href="#">close</a></header>
+<header></header>
+<h2 class="heading">settings</h2>
 <div class="s-group"><a class="s-row" href="#customize"><span>customize</span><span class="s-note"><span id="look"></span> &nbsp;→</span></a></div>
 <div class="s-group"><a class="s-row" href="#sync"><span>github sync</span><span class="s-note"><span id="status"></span> &nbsp;→</span></a></div>
-<div class="s-group"><a class="s-row" href="#versions"><span>version <span id="version">0.20.1</span></span><span class="s-note">release notes &nbsp;→</span></a></div>
+<div class="s-group"><a class="s-row" href="#versions"><span>version <span id="version">0.21.0</span></span><span class="s-note">release notes &nbsp;→</span></a></div>
 </div>
 </main>
 <main id="customize" hidden>
 <div class="settings">
-<header><span>customize</span><a href="#settings">close</a></header>
+<header><a href="#settings">‹ settings</a></header>
+<h2 class="heading">customize</h2>
 <div id="looks"></div>
 </div>
 </main>
 <main id="disconnect" class="sheet" hidden>
-<header><h2>disconnect all</h2><a href="#sync">close</a></header>
+<header><a href="#sync">‹ github sync</a></header>
+<h2 class="heading">disconnect all</h2>
 <div></div>
 </main>
-<script src="connect.js?v=0.20.1"></script>
-<script src="launchpad.js?v=0.20.1"></script>
-<script src="sync.js?v=0.20.1"></script>
-<script src="versions.js?v=0.20.1"></script>
+<script src="connect.js?v=0.21.0"></script>
+<script src="launchpad.js?v=0.21.0"></script>
+<script src="sync.js?v=0.21.0"></script>
+<script src="versions.js?v=0.21.0"></script>
 </body>
 </html>

@@ -32,7 +32,7 @@ main .mode[role], #gear { display: grid; place-items: center; width: 44px; heigh
 #gear { margin-left: .2rem; }
 main .mode[role] { flex: none; margin: 0 -12px 0 .5rem; }
 .top .mode[role] { margin-left: auto; }
-main header > :first-child:not(.mode) { margin-right: auto; }
+main header > :first-child:not(.mode, .app-mark) { margin-right: auto; }
 :is(.top, .mode) svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
 [data-mode=dark] .mode circle { fill: currentColor; }
 .mode[role]:active, #gear:active { color: var(--accent); }
@@ -57,7 +57,13 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 [hidden] { display: none; }
 /* Release notes: only what's new, newest first; plain and small, as in the other apps. */
 header { display: flex; justify-content: space-between; align-items: center; min-height: 44px; margin-bottom: 1.4rem; font-size: .85rem; color: var(--soft); }
-header h2 { padding: 0; }
+/* The top of every page but home, as in the apps: the way back at the left; at the right the name, which goes home, and the sun. Then the page's title. */
+header { margin-bottom: 0; }
+header a { padding: .7rem 0; }
+main header .app-mark.app-mark { margin-left: auto; padding: .7rem 0 .7rem 1rem; font: 700 1rem/1.4 var(--title); letter-spacing: -.02em; color: var(--ink); }
+.app-mark em { font-weight: 400; }
+.app-mark span { display: inline; margin: 0; font-size: inherit; color: var(--accent); }
+.heading { margin: .9rem 0 .5rem; padding: 0; font: 600 1.65rem/1.2 var(--title); letter-spacing: -.025em; color: var(--ink); }
 #versions article { margin-top: 2.2rem; }
 h3 { display: flex; align-items: baseline; font-size: .9rem; font-weight: 400; line-height: 1.4; }
 small { flex: none; width: 2.8rem; font-size: inherit; color: var(--soft); }

@@ -43,6 +43,15 @@ A new app fits in if it keeps everything in `localStorage`, under names that sta
 
 The sun switches between light and dark. It is at the top right of every screen, here and in the apps: `theme.js` puts it in each page's header, and each app's own `js/theme.js` adds it to whatever `<header class="top">` a screen draws (in Fairbairn, `render` in `js/ui.js`). A tap in an app changes only that app.
 
+## The top of every screen
+
+The same in the launchpad and in every app, after Fairbairn:
+
+- **Home:** the name stays where that app has it, with the gear right beside it, which opens settings. The word "settings" is nowhere else on the page.
+- **Every other screen:** at the top right the app's small icon and name, which go home, and then the sun. At the left, the way back (`‹ settings`), only when it leads somewhere other than home, or where you are in a lesson or a quiz. There is no "close". Under it, the page's title in large, unless the page has a heading of its own.
+
+A screen draws only `<header class="top">` with what stands at the left; `js/theme.js` adds the gear, the name and the sun. The icon is the app's drawing in `looks.js`, so without that file only the name shows. In Fairbairn, `back` and `render` in `js/ui.js` do it.
+
 - **Another texture:** its picture or gradient in `themes.css`, faint enough to read on, and its name in `looks.js`. It lies in one piece over the page. `tools/blackboard.py` draws the blackboard's picture. The apps need no change.
 - **Another theme:** its light and dark colors in `themes.css`, its strip in `settings.css`, its first and last stripe in `style.css`, and its name in `looks.js`. The apps need no change.
 - **Removing one:** take it out of the same places, and say in `GONE` in `looks.js` what takes its place.
@@ -65,7 +74,7 @@ The home page is a list or, chosen in customize, stripes (a row across the page 
 3. What only this app has, each group under a small label.
 4. The name and version (release notes), and `sources`, which opens a page of its own.
 
-The page is `<div class="settings">` with a `<header>` (title, close), `.s-label` over a group or `.s-group` for one without a label, and `.s-row` for each row: a `<span>`, with a `<small>` for a note, then `.s-note` at the right. An arrow means that the row opens a page. For a choice, the row is a `role="radio"` with its name in `<b>` and an `<em>in use</em>`; a theme also has `.s-<name>` and an empty `<i>` for its strip, and a typeface has `.s-lora` or `.s-space`. `.s-hint` and `.s-print` are for whole sentences.
+The page is `<div class="settings">` with a `<header>` (see "The top of every screen"), its title in an `h1.heading`, `.s-label` over a group or `.s-group` for one without a label, and `.s-row` for each row: a `<span>`, with a `<small>` for a note, then `.s-note` at the right. An arrow means that the row opens a page. For a choice, the row is a `role="radio"` with its name in `<b>` and an `<em>in use</em>`; a theme also has `.s-<name>` and an empty `<i>` for its strip, and a typeface has `.s-lora` or `.s-space`. `.s-hint` and `.s-print` are for whole sentences.
 
 ## Release notes
 

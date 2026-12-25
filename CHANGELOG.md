@@ -2,6 +2,22 @@
 
 Newest first. Each entry carries the stakeholder summary that also goes in the GitHub Release.
 
+## 0.21.0 · The name on every screen (2026-12-25)
+
+**What's new for you**
+
+- Every page but the home page has the launchpad's name at the top right, next to the sun. Tap it to go home; it takes the place of "close".
+- At the top left is the way back, when it leads somewhere other than home, and each page has its title in large.
+- All seven apps have their names and gears the same way.
+
+**What we're testing**
+
+- Do you find the way home and the way back without "close"?
+
+**Known gaps**
+
+- Checked in a simulated phone and iPad only.
+
 ## 0.20.1 · Quieter icons and dots (2026-12-25)
 
 **What's new for you**

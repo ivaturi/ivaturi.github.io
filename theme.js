@@ -50,9 +50,12 @@
   read();
   addEventListener("storage", read);
   document.addEventListener("DOMContentLoaded", () => {
-    // The home page's sun, at the top right of every other page too.
+    // At the top right of every other page: the name, which goes home, and the home page's sun.
     const sun = document.querySelector(".mode");
-    for (const header of document.querySelectorAll("main header")) header.append(sun.cloneNode(true));
+    for (const header of document.querySelectorAll("main header")) {
+      header.insertAdjacentHTML("beforeend", `<a class="app-mark" href="#" aria-label="launchpad, home"><em>launch</em>pad<span>.</span></a>`);
+      header.append(sun.cloneNode(true));
+    }
     for (const each of document.querySelectorAll(".mode")) each.onclick = () => change({ mode: root.dataset.mode === "dark" ? "light" : "dark" });
     new MutationObserver(bar).observe(document.getElementById("home"), { attributes: true, attributeFilter: ["hidden"] });
     const route = () => {
