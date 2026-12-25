@@ -2,6 +2,20 @@
 
 Newest first. Each entry carries the stakeholder summary that also goes in the GitHub Release.
 
+## 0.22.1 · Small on big screens (2026-12-25)
+
+**What's new for you**
+
+- On an iPad or a computer everything on the home page is much smaller: names, lines, icons and tiles are about the size they have on a phone. The arrangement is the same as in 0.22.0.
+
+**What we're testing**
+
+- Does it feel calm on the iPad now, and is it still easy to read?
+
+**Known gaps**
+
+- Checked in simulated iPads and computer screens only.
+
 ## 0.22.0 · Side by side on big screens (2026-12-25)
 
 **What's new for you**
