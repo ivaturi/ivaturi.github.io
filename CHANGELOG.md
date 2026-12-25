@@ -2,6 +2,22 @@
 
 Newest first. Each entry carries the stakeholder summary that also goes in the GitHub Release.
 
+## 0.23.1 · Fairbairn saves in a repo (2026-12-25)
+
+**What's new for you**
+
+- Fairbairn can save in your private fairbairn-books repo. Its dot is green when it does, and still when it saves in a gist.
+- "Connect" beside Fairbairn opens its own sync page. It was the last app with a token to paste here, so "connect Fairbairn" is gone.
+- After "disconnect all" with a code you've forgotten, any new token from your GitHub account brings everything back.
+
+**What we're testing**
+
+- Is it clear that each app connects in the app itself?
+
+**Known gaps**
+
+- "Newer here" and "newer in gist" no longer show for Fairbairn.
+
 ## 0.23.0 · Fala (2026-12-25)
 
 **What's new for you**

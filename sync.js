@@ -58,20 +58,33 @@
     localStorage.removeItem(AWAY);
   }
 
-  // With a code set, it takes the code or a GitHub token that is yours: one of those set aside, or a new one that sees the same gists.
+  async function accountOf(token) {
+    let res;
+    try { res = await fetch("https://api.github.com/user", { cache: "no-store", headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github+json" } }); }
+    catch (e) { throw new Error("couldn't reach github. check you're online and try again."); }
+    return res.ok ? (await res.json()).login : "";
+  }
+
+  // With a code set, it takes the code or a GitHub token that is yours: one of those set aside, or a new one of the same GitHub account.
   async function connectAgain() {
     const { code, keys, back = [] } = away();
     if (!code || typed === code) return bringBack();
     if (typed.length < 20) throw new Error(typed ? "that isn't the code." : "type your code first.");
     const values = end => [...Object.keys(keys).filter(k => k.endsWith(end)).map(k => keys[k]), ...back.map(repo => localStorage.getItem(repo + end))].filter(Boolean);
     if ([...values(".gist.token"), ...values(".repo.token")].includes(typed)) return bringBack();
+    // The account the repositories are in, "<account>/<name>": a token of the same account is yours, whatever it opens.
+    const names = [...values(".repo.name"), ...values(".repo.saved.v1").map(text => { try { return JSON.parse(text).repo; } catch (e) { return ""; } })];
+    if (names.some(Boolean)) {
+      const account = await accountOf(typed);
+      if (names.some(name => name && name.split("/")[0] === account)) return bringBack();
+    }
     const mine = values(".gist.id");
     for (let page = 1; page <= 5; page++) {
       const gists = await askGitHub(typed, page);
       if (gists.some(g => mine.includes(g.id))) return bringBack(typed);
       if (gists.length < 100) break;
     }
-    throw new Error("that token doesn't open the gists that were connected here.");
+    throw new Error("that token isn't from the github account that was connected here.");
   }
 
   // ---- The pages ----
@@ -191,7 +204,8 @@
       li.append(about, b);
       return li;
     }));
-    const top = !some ? [
+    // When every app saves to a repository, there is no token to paste here.
+    const top = !shared.length ? [lead(count(list) + "."), trouble()] : !some ? [
       lead(count(list) + "."),
       note(`paste your token once. it connects ${apart.length || shared.length < list.length ? inWords(shared) : `all ${list.length}`}.`),
       form(() => typed ? connect(off) : Promise.reject(new Error("paste your token first.")), "",

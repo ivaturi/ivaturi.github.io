@@ -101,7 +101,7 @@
   // An app with its own icon on an iPhone's Home Screen has storage of its own there, which this page can't see.
   const stored = key => { try { return localStorage.getItem(key); } catch (e) { return null; } };
   const tokenOf = repo => stored(repo + ".gist.token");
-  // Rasoi and Fika save to a repository instead, with a token that opens only that, so there is no gist of theirs to ask about.
+  // The apps in OWN_REPOSITORY save to a repository instead, with a token that opens only that, so there is no gist of theirs to ask about.
   const ownToken = repo => stored(repo + ".repo.token");
   const repoOf = a => decodeURIComponent(a.getAttribute("href")).replace(/\//g, "");
   // Where the dot and the time go.
