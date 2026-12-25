@@ -76,7 +76,7 @@
 :root[data-texture=linen] { --texture: url("/textures/linen.webp?1") 0 0 / 280px; }
 :root[data-texture=stone] { --texture: url("/textures/stone.webp?1") 0 0 / 400px; }
 :root[data-texture=wood] { --texture: url("/textures/wood.webp?1") 0 0 / 400px; }
-:root[data-texture=dots] { --texture: radial-gradient(circle, #8886 1px, transparent 1.4px) 0 0 / 22px 22px; }
+:root[data-texture=dots] { --texture: radial-gradient(circle, color-mix(in srgb, var(--ink) 9%, transparent) .8px, transparent 1.3px) 0 0 / 22px 22px; }
 :root[data-texture=plain][data-texture] { --texture: none; --grain: 0; }
 /* The page in every app, then Fairbairn's bars and Rasoi's, which float over it. Each app's own style.css has a grain for when this file can't be loaded. */
 :root[data-texture] :is(body, .floatbar, .actionbar, .shelfhead, .sheet, .editing .top)::before { background: var(--texture); }
