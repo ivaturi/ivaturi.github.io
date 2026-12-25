@@ -2,6 +2,21 @@
 
 Newest first. Each entry carries the stakeholder summary that also goes in the GitHub Release.
 
+## 0.23.0 · Fala (2026-12-25)
+
+**What's new for you**
+
+- Fala is here, under languages: learn to speak Brazilian Portuguese by building sentences. Its icon is a berimbau, the instrument that leads the songs of capoeira.
+- Its dot is green when it saves in your learning repo. "Connect" beside it opens Fala's own sync page.
+
+**What we're testing**
+
+- Do you recognise Fala by its icon alone, in tiles?
+
+**Known gaps**
+
+- None new.
+
 ## 0.22.3 · All learning apps save in a repo (2026-12-25)
 
 **What's new for you**

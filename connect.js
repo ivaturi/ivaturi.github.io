@@ -9,7 +9,7 @@ const Connect = (() => {
   const LINK = [".gist.token", ".gist.id"];
   // The apps that save to a repository instead, with a token for it under "<repo>.repo.token". They connect only in the app itself.
   // All but Rasoi saved in a gist before, and on a device where one hasn't been moved yet it still does.
-  const OWN_REPOSITORY = ["rasoi", "fika", "bora", "agora", "flux", "circuits"];
+  const OWN_REPOSITORY = ["rasoi", "fika", "bora", "agora", "flux", "circuits", "fala"];
   const get = key => localStorage.getItem(key), parse = text => { try { return JSON.parse(text) || {}; } catch (e) { return {}; } };
   const away = () => { const kept = parse(get(AWAY)); return kept.keys ? kept : null; };
 

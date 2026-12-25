@@ -1,5 +1,5 @@
 // Saving in a private repository called "learning", in the GitHub account of whoever connects. Every learning app has the folder of its subject there.
-// Fika, Bora, Agora, Flux and Circuits load it as /learning.js, so a change here reaches all of them at once: test it with every one. Without
+// Fika, Bora, Fala, Agora, Flux and Circuits load it as /learning.js, so a change here reaches all of them at once: test it with every one. Without
 // it an app goes on by itself and keeps everything on the device, to be saved next time.
 //
 // An app writes two files in its folder: progress.json, its record, and notebook.md, the notebook as text to read. README.md and
