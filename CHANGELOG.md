@@ -2,6 +2,25 @@
 
 Newest first. Each entry carries the stakeholder summary that also goes in the GitHub Release.
 
+## 0.22.0 · Side by side on big screens (2026-12-25)
+
+**What's new for you**
+
+- On an iPad or a computer the home page grows with the screen, so it is no longer a small page in the middle of a big one.
+- List: the groups stand side by side, two by two on an upright iPad.
+- Stripes: on a wide screen the apps stand side by side. On an upright iPad each keeps its row, with bigger text and the icon right beside it.
+- Tiles: bigger, and a last row that isn't full sits in the middle.
+- Phones look the same as before.
+
+**What we're testing**
+
+- Does the home page feel made for the iPad now, upright and sideways?
+
+**Known gaps**
+
+- Checked in simulated iPads and computer screens only.
+- The seven apps' own home screens still keep to a narrow column on big screens.
+
 ## 0.21.0 · The name on every screen (2026-12-25)
 
 **What's new for you**
