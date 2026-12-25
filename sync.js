@@ -21,7 +21,7 @@
   const apps = () => [...document.querySelectorAll("#groups a")].map(a => ({
     repo: decodeURIComponent(a.getAttribute("href")).replace(/\//g, ""), name: a.querySelector("b").firstChild.textContent }));
   const tokenOf = repo => localStorage.getItem(repo + ".gist.token");
-  const own = app => Connect.OWN_REPOSITORY.includes(app.repo);   // connects only in the app itself, with a token no other app can use
+  const own = app => Connect.OWN_REPOSITORY.includes(app.repo);   // connects only in the app itself, with a token for a repository
   const on = app => !!(own(app) && localStorage.getItem(app.repo + ".repo.token") || tokenOf(app.repo));
   const appKeys = () => Object.keys(localStorage).filter(k => !k.startsWith(OWN));
 
@@ -195,7 +195,7 @@
       lead(count(list) + "."),
       note(`paste your token once. it connects ${apart.length || shared.length < list.length ? inWords(shared) : `all ${list.length}`}.`),
       form(() => typed ? connect(off) : Promise.reject(new Error("paste your token first.")), "",
-        box("github token", { type: "password", placeholder: "github_pat_…" }), trouble(), go("connect all", true))]
+        box("github token", { type: "password", placeholder: "github_pat_…" }), trouble(), go(shared.length === 1 ? "connect " + shared[0].name : "connect all", true))]
       : off.length ? [
         lead(count(list) + "."),
         note(`${inWords(off)} can use the token your other apps already have. nothing to paste.`),

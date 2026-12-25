@@ -2,6 +2,22 @@
 
 Newest first. Each entry carries the stakeholder summary that also goes in the GitHub Release.
 
+## 0.22.3 · All learning apps save in a repo (2026-12-25)
+
+**What's new for you**
+
+- Bora, Agora, Flux and Circuits can save in your learning repo, as Fika does. Their dots are green when they do, and still when they save in a gist.
+- "Connect" beside one of them opens its own sync page. Once one learning app is connected on a device, the others have nothing to paste.
+- Only Fairbairn is left for a gist token here, so the button says "connect Fairbairn".
+
+**What we're testing**
+
+- Is it clear which apps to connect where?
+
+**Known gaps**
+
+- "Newer here" and "newer in gist" no longer show for the learning apps.
+
 ## 0.22.2 · Fika saves in a repo (2026-12-25)
 
 **What's new for you**
