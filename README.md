@@ -31,7 +31,7 @@ The github sync line in settings opens `#sync` (`sync.js`). It connects apps by 
 
 `connect.js` checks an app's progress here against its gist before connecting, and asks which to keep if they differ. The apps load it too, as `/connect.js`, and call `Connect.check(repository, token)`. A change to it reaches all of them at once.
 
-Rasoi saves to a private repository instead of a gist, with a token under `rasoi.repo.token` that opens only that. Such apps are listed in `OWN_REPOSITORY` in `connect.js`: the dot follows that token, "connect all" leaves them out, and "connect" beside the name opens the app's own `#sync`. "disconnect all" sets their storage aside like the others', but not what they keep in IndexedDB (rasoi's photos).
+Rasoi and Fika save to a private repository instead of a gist, with a token under `<repository>.repo.token` that opens only that. A device where Fika still has only its gist token counts as connected too, and goes on using the gist until Fika is moved there. Such apps are listed in `OWN_REPOSITORY` in `connect.js`: the dot follows that token, "connect all" leaves them out, and "connect" beside the name opens the app's own `#sync`. "disconnect all" sets their storage aside like the others', but not what they keep in IndexedDB (rasoi's photos).
 
 A new app fits in if it keeps everything in `localStorage`, under names that start with `<repository>.`, and finds its gist from the token alone.
 

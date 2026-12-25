@@ -101,7 +101,7 @@
   // An app with its own icon on an iPhone's Home Screen has storage of its own there, which this page can't see.
   const stored = key => { try { return localStorage.getItem(key); } catch (e) { return null; } };
   const tokenOf = repo => stored(repo + ".gist.token");
-  // Rasoi saves to a repository of its own instead, with a token that opens only that, so there is no gist of it to ask about.
+  // Rasoi and Fika save to a repository instead, with a token that opens only that, so there is no gist of theirs to ask about.
   const ownToken = repo => stored(repo + ".repo.token");
   const repoOf = a => decodeURIComponent(a.getAttribute("href")).replace(/\//g, "");
   // Where the dot and the time go.
@@ -112,7 +112,7 @@
   }
   function markSynced() {
     for (const a of place.querySelectorAll("a")) {
-      const repo = repoOf(a), own = Connect.OWN_REPOSITORY.includes(repo), on = !!(own ? ownToken(repo) : tokenOf(repo));
+      const repo = repoOf(a), own = Connect.OWN_REPOSITORY.includes(repo), on = !!(own && ownToken(repo) || tokenOf(repo));
       let dot = a.querySelector("u");
       if (!dot) {
         dot = el("u");
@@ -120,7 +120,7 @@
         stateOf(a).prepend(dot);
       }
       dot.className = on ? "on" : "";
-      dot.setAttribute("aria-label", `${on ? "connected" : "not connected"} to your ${own ? "repository" : "gist"}`);
+      dot.setAttribute("aria-label", `${on ? "connected" : "not connected"} to your ${own && ownToken(repo) ? "repository" : "gist"}`);
     }
   }
 

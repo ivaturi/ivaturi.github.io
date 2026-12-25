@@ -22,7 +22,7 @@
     repo: decodeURIComponent(a.getAttribute("href")).replace(/\//g, ""), name: a.querySelector("b").firstChild.textContent }));
   const tokenOf = repo => localStorage.getItem(repo + ".gist.token");
   const own = app => Connect.OWN_REPOSITORY.includes(app.repo);   // connects only in the app itself, with a token no other app can use
-  const on = app => !!(own(app) ? localStorage.getItem(app.repo + ".repo.token") : tokenOf(app.repo));
+  const on = app => !!(own(app) && localStorage.getItem(app.repo + ".repo.token") || tokenOf(app.repo));
   const appKeys = () => Object.keys(localStorage).filter(k => !k.startsWith(OWN));
 
   // ---- What the buttons do ----
@@ -172,7 +172,7 @@
       ...(kept.code ? [note("forgot it? paste your github token instead.")] : [])];
 
     const list = apps(), shared = list.filter(a => !own(a)), off = shared.filter(a => !on(a)), some = off.length < shared.length;
-    const apart = list.filter(a => own(a) && !on(a)), alone = apart.length ? [note(`${inWords(apart)} ${apart.length === 1 ? "saves" : "save"} to a repository of its own, so connect it in the app.`)] : [];
+    const apart = list.filter(a => own(a) && !on(a)), alone = apart.length ? [note(`${inWords(apart)} ${apart.length === 1 ? "saves to a repository, so connect it in the app" : "save to a repository, so connect them in the apps"}.`)] : [];
     const rows = el("ul");
     rows.append(...list.map(app => {
       const li = el("li"), name = el("b", app.name), dot = el("u"), b = el("button", on(app) ? "disconnect" : "connect", { type: "button", disabled: busy });

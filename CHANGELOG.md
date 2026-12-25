@@ -2,6 +2,21 @@
 
 Newest first. Each entry carries the stakeholder summary that also goes in the GitHub Release.
 
+## 0.22.2 · Fika saves in a repo (2026-12-25)
+
+**What's new for you**
+
+- Fika's dot is green when it saves in your learning repo, and still when it saves in a gist.
+- "Connect all" leaves Fika out, as it does Rasoi: both are connected in the app itself.
+
+**What we're testing**
+
+- Is it clear which apps to connect where?
+
+**Known gaps**
+
+- "Newer here" and "newer in gist" no longer show for Fika.
+
 ## 0.22.1 · Small on big screens (2026-12-25)
 
 **What's new for you**
