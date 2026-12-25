@@ -41,6 +41,8 @@ A new app fits in if it keeps everything in `localStorage`, under names that sta
 
 `looks.js` has the list of what there is to choose, with names and notes in English and Swedish, and draws the page where you choose. The apps load it too, as `/looks.js`, so a change to it reaches all of them at once.
 
+The sun switches between light and dark. It is at the top right of every screen, here and in the apps: `theme.js` puts it in each page's header, and each app's own `js/theme.js` adds it to whatever `<header class="top">` a screen draws (in Fairbairn, `render` in `js/ui.js`). A tap in an app changes only that app.
+
 - **Another theme:** its light and dark colors in `themes.css`, its strip in `settings.css`, its first and last stripe in `style.css`, and its name in `looks.js`. The apps need no change.
 - **Removing one:** take it out of the same places, and say in `GONE` in `looks.js` what takes its place.
 - **Another typeface:** its files and its `--title` in `themes.css`, its name in itself in `settings.css`, and its name in `looks.js`.

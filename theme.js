@@ -28,9 +28,9 @@
     root.dataset.mode = look.mode === "dark" ? "dark" : "light";
     root.dataset.layout = Looks.layout(look.layout) || "list";
     bar();
-    const button = document.getElementById("mode");
-    if (!button) return;   // still in the head
-    button.setAttribute("aria-checked", look.mode === "dark");
+    const suns = document.querySelectorAll(".mode");
+    if (!suns.length) return;   // still in the head
+    for (const sun of suns) sun.setAttribute("aria-checked", look.mode === "dark");
     document.getElementById("look").textContent = `${Looks.name(host)}, ${root.dataset.layout}`;
   }
   // What looks.js asks, to show the choices and make one.
@@ -50,7 +50,10 @@
   read();
   addEventListener("storage", read);
   document.addEventListener("DOMContentLoaded", () => {
-    document.getElementById("mode").onclick = () => change({ mode: root.dataset.mode === "dark" ? "light" : "dark" });
+    // The home page's sun, at the top right of every other page too.
+    const sun = document.querySelector(".mode");
+    for (const header of document.querySelectorAll("main header")) header.append(sun.cloneNode(true));
+    for (const each of document.querySelectorAll(".mode")) each.onclick = () => change({ mode: root.dataset.mode === "dark" ? "light" : "dark" });
     new MutationObserver(bar).observe(document.getElementById("home"), { attributes: true, attributeFilter: ["hidden"] });
     const route = () => {
       for (const id of ["settings", "customize"]) document.getElementById(id).hidden = location.hash !== "#" + id;

@@ -2,6 +2,22 @@
 
 Newest first. Each entry carries the stakeholder summary that also goes in the GitHub Release.
 
+## 0.18.0 · The sun on every screen (2026-12-25)
+
+**What's new for you**
+
+- The sun that switches between light and dark is at the top right of every page here now, not only the home page: settings, customize, github sync and versions too.
+- All seven apps have it on every screen as well. There, a tap still changes only that app; here, it changes every app that follows the launchpad.
+
+**What we're testing**
+
+- Is the switch where you look for it, and does it stay out of the way when you don't?
+
+**Known gaps**
+
+- Checked in a simulated phone and iPad only.
+- On a long page the sun scrolls away with the top of the page.
+
 ## 0.17.3 · What's cooking at home? (2026-12-24)
 
 **What's new for you**
