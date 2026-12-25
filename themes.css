@@ -76,3 +76,13 @@
 :root[data-texture=plain][data-texture] { --texture: none; --grain: 0; }
 /* The page in every app, then Fairbairn's bars and Rasoi's, which float over it. Each app's own style.css has a grain for when this file can't be loaded. */
 :root[data-texture] :is(body, .floatbar, .actionbar, .shelfhead, .sheet, .editing .top)::before { background: var(--texture); }
+/* An app's own drawing behind its home screen, at the lower right and off the edge, in the color of the app's name. looks.js puts it on the page.
+   Which screen is home: Fairbairn says so on #app, Fika's has .home-col, and the others' have .home. */
+#home-icon { display: none; }
+:root:has(#app[data-view=home], #app .home, #app .home-col) #home-icon {
+  --size: min(102vw, 560px);
+  display: block; z-index: -1; width: var(--size); height: var(--size); right: calc(var(--size) * -.24); bottom: calc(var(--size) * -.13);
+  fill: none; stroke: var(--name, var(--accent)); stroke-width: 4.6; stroke-linecap: round; stroke-linejoin: round; opacity: var(--faintness, .1); pointer-events: none;
+}
+:root[data-mode=dark] #home-icon { --faintness: .12; }
+#home-icon .dots { stroke-dasharray: 0 14; }

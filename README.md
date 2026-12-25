@@ -54,7 +54,7 @@ The home page is a list or, chosen in customize, stripes (a row across the page 
 
 - **Boxes:** `arrange` in `launchpad.js` gives each its width, so any number of apps fills whole rows.
 - **Colors:** tiles has six shades mixed from the theme's own colors, so a new theme has them too; slate has its own. Stripes is one gradient from `--ground` to `--to`, with nothing drawn between the apps, so that no edge cuts through the texture; `--from` is about the color behind the first app, and `style.css` has for each theme.
-- **Icons:** `ICONS` in `launchpad.js`, by repository, drawn with lines on a 512 square like the apps' `icon.svg`. Add one for a new app; until then stripes and tiles show its first letter.
+- **Icons:** `ICONS` in `looks.js`, by repository, drawn with lines on a 512 square like the apps' `icon.svg`. Add one for a new app; until then stripes and tiles show its first letter. The same drawing is behind the app's home screen, large and faint; the end of `themes.css` says how it looks and which screen is home (`.home` in a new app).
 
 ## The settings page
 

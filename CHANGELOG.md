@@ -2,6 +2,21 @@
 
 Newest first. Each entry carries the stakeholder summary that also goes in the GitHub Release.
 
+## 0.20.0 · Icons on the apps' home screens (2026-12-25)
+
+**What's new for you**
+
+- Each of the seven apps now has its icon on its home screen: large and faint, behind the words at the lower right, in the app's own color.
+
+**What we're testing**
+
+- Does it give each app a face of its own while staying quiet enough to read over?
+
+**Known gaps**
+
+- Checked in a simulated phone and iPad only.
+- An app that is already open shows the change after you close it and open it again.
+
 ## 0.19.0 · A softer blackboard, and dots (2026-12-25)
 
 **What's new for you**

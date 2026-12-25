@@ -9,6 +9,8 @@
 //       own(kind)         the id in use, or null for the same as the launchpad
 //       pick(kind, id)    choose one, or null for the same as the launchpad
 //   Looks.name(host, lang)   the theme in use, for the row in settings that opens the page
+//   Looks.icons              each app's drawing, by repository
+// It also puts the app's own drawing behind its home screen, large and faint; the end of themes.css says how it looks and when it shows.
 window.Looks = (function () {
   // Per language: name, note. Two themes for each season (Abhi, 2026-12-24).
   const CHOICES = {
@@ -44,6 +46,16 @@ window.Looks = (function () {
     en: { theme: "theme", texture: "texture", font: "typeface", layout: "layout", inUse: "in use", same: "same as launchpad", follows: { theme: "follows the theme you pick there", texture: "follows the texture you pick there", font: "follows the typeface you pick there" } },
     sv: { theme: "tema", texture: "struktur", font: "typsnitt", inUse: "används", same: "samma som launchpad", follows: { theme: "följer temat du väljer där", texture: "följer strukturen du väljer där", font: "följer typsnittet du väljer där" } },
   };
+  // Each app's drawing, on a 512 square: the lines of its own icon.svg. Fika and Fairbairn have no icon file, so theirs were drawn for the launchpad.
+  const ICONS = {
+    fika: '<path d="M212 112 222 142C262 156 282 188 290 224C322 236 352 226 384 232C410 238 416 262 412 292L406 396H354L350 336C326 324 300 324 276 336L270 396H220L216 322C206 296 208 270 208 246C194 254 172 258 158 250L146 224C160 194 176 162 194 142ZM300 228C300 288 362 288 364 229M210 270C240 270 272 254 288 222M172 188 192 252M202 172V174M232 146C228 160 234 168 246 170M256 164C250 178 256 188 268 190"/>',
+    bora: '<path d="M176 118V278H336V118M176 196H336M256 278V376M112 376H400"/>',
+    agora: '<path d="M112 200 256 120 400 200ZM160 200V360M256 200V360M352 200V360M112 372H400"/>',
+    flux: '<path class="dots" d="M112 384H400"/><path d="M112 120C140 270 220 344 400 356"/>',
+    circuits: '<path d="M236 136H128V376H384V320M384 192V136H276M236 100V172M276 80V192M340 206H428L384 290ZM340 300H428"/>',
+    fairbairn: '<path d="M256 172C216 144 164 136 112 144V356C164 348 216 356 256 384C296 356 348 348 400 356V144C348 136 296 144 256 172ZV384"/>',
+    rasoi: '<path d="M116 232H396V312A72 72 0 0 1 324 384H188A72 72 0 0 1 116 312ZM116 268H76M396 268H436M206 176C206 150 230 150 230 124M282 176C282 150 306 150 306 124"/>',
+  };
   const GONE = { autumn: "mushroom", bento: "stripes" };   // what took the place of one that has been removed
   const known = kind => id => { const now = Object.hasOwn(GONE, id) ? GONE[id] : id; return Object.hasOwn(CHOICES[kind], now) ? now : null; };
   const find = Object.fromEntries(Object.keys(CHOICES).map(kind => [kind, known(kind)]));
@@ -64,7 +76,15 @@ window.Looks = (function () {
   }
   const name = (host, lang = "en") => host.own("theme") ? CHOICES.theme[host.own("theme")][lang][0] : WORDS[lang].same;
 
+  // Behind the home screen: outside #app, which every screen redraws. The launchpad has no drawing of its own here, so it gets none.
+  // Without the end of themes.css, such as an older copy that a phone has kept, it has no size and doesn't show.
+  document.addEventListener("DOMContentLoaded", () => {
+    const app = decodeURIComponent(location.pathname.split("/")[1]);
+    if (Object.hasOwn(ICONS, app)) document.body.insertAdjacentHTML("beforeend", `<svg id="home-icon" viewBox="72 72 368 368" width="0" height="0" style="position: fixed" aria-hidden="true">${ICONS[app]}</svg>`);
+  });
+
   return {
+    icons: ICONS,
     theme: find.theme, font: find.font, layout: find.layout, show, name,
     // Until you choose a texture, simple stays plain and every other theme has the blackboard's.
     texture: (id, theme) => find.texture(id) || (theme ? theme === "simple" ? "plain" : "blackboard" : null),
