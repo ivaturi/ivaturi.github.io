@@ -10,6 +10,8 @@ const Connect = (() => {
   // The apps that save to a repository instead, with a token for it under "<repo>.repo.token". They connect only in the app itself.
   // All but Rasoi saved in a gist before, and on a device where one hasn't been moved yet it still does.
   const OWN_REPOSITORY = ["rasoi", "fika", "bora", "agora", "flux", "circuits", "fala", "fairbairn"];
+  // The apps with nothing to save. The launchpad gives them no dot, and leaves them out of its sync page and its count.
+  const NO_SYNC = ["raaga"];
   const get = key => localStorage.getItem(key), parse = text => { try { return JSON.parse(text) || {}; } catch (e) { return {}; } };
   const away = () => { const kept = parse(get(AWAY)); return kept.keys ? kept : null; };
 
@@ -136,5 +138,5 @@ const Connect = (() => {
     return { keep: which => settle(plan, which) };
   }
 
-  return { OWN_REPOSITORY, away, askGitHub, fileName, record, newer, read, look, settle, check };
+  return { OWN_REPOSITORY, NO_SYNC, away, askGitHub, fileName, record, newer, read, look, settle, check };
 })();

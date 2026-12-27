@@ -18,8 +18,9 @@
   let problem = "", typed = "", busy = false;   // typed: what was in the box, kept when the page is drawn again
   let asking = null;   // what look() found, while the page asks what to do with progress that is only here
 
+  // Every app that has something to save.
   const apps = () => [...document.querySelectorAll("#groups a")].map(a => ({
-    repo: decodeURIComponent(a.getAttribute("href")).replace(/\//g, ""), name: a.querySelector("b").firstChild.textContent }));
+    repo: decodeURIComponent(a.getAttribute("href")).replace(/\//g, ""), name: a.querySelector("b").firstChild.textContent })).filter(a => !Connect.NO_SYNC.includes(a.repo));
   const tokenOf = repo => localStorage.getItem(repo + ".gist.token");
   const own = app => Connect.OWN_REPOSITORY.includes(app.repo);   // connects only in the app itself, with a token for a repository
   const on = app => !!(own(app) && localStorage.getItem(app.repo + ".repo.token") || tokenOf(app.repo));

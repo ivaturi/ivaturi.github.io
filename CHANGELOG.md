@@ -2,6 +2,22 @@
 
 Newest first. Each entry carries the stakeholder summary that also goes in the GitHub Release.
 
+## 0.24.0 · Raaga (2026-12-27)
+
+**What's new for you**
+
+- Raaga is here, in a new group, music: all about ragas. Its icon is a veena.
+- It has nothing to save yet, so it has no dot, and github sync doesn't list or count it.
+- In stripes on an iPad held sideways, all nine apps fit in one row.
+
+**What we're testing**
+
+- Do you recognise Raaga by its icon alone, in tiles?
+
+**Known gaps**
+
+- With nine apps, the list and stripes are a little taller than a phone's screen, so Raaga is a short scroll away.
+
 ## 0.23.1 · Fairbairn saves in a repo (2026-12-25)
 
 **What's new for you**
