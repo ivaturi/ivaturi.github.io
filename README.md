@@ -25,6 +25,8 @@ The apps written in `index.html` show even without a tag, in the group they are 
 
 The dot after a name is green and filled when the app has a gist token on this device, red and hollow when not: `launchpad.js` looks for `<repository>.gist.token` in the storage the apps share with this page. A new app turns green by keeping its token under that name. The token is sent only to GitHub (see below), and never shown or kept anywhere else.
 
+An app with nothing to save (Raaga) is listed in `NO_SYNC` in `connect.js`: it has no dot, and isn't on the sync page or in its count. "disconnect all" still sets aside what it keeps in this browser, such as its own theme. Take it out of the list when it starts to sync.
+
 ## GitHub sync
 
 The github sync line in settings opens `#sync` (`sync.js`). It connects apps by saving a token under `<repository>.gist.token`, and the app does the rest when it next opens. "disconnect all" moves everything the apps keep in this browser into one entry, `launchpad.away.v1`; connecting again puts it back exactly as it was. The top of `sync.js` explains both.
