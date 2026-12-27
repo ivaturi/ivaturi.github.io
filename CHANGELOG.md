@@ -6,8 +6,8 @@ Newest first. Each entry carries the stakeholder summary that also goes in the G
 
 **What's new for you**
 
-- Tiles on a phone are about the size of the phone's own icons, with smaller names and times, and stand four across instead of three.
-- A last row that isn't full sits in the middle.
+- Tiles on a phone are about the size of the phone's own icons, with smaller names and times.
+- They are spread evenly down the screen instead of sitting together at the bottom. A last row that isn't full sits in the middle.
 
 **What we're testing**
 
@@ -15,7 +15,7 @@ Newest first. Each entry carries the stakeholder summary that also goes in the G
 
 **Known gaps**
 
-- On the narrowest phones a long time, such as "25 minutes ago", takes two lines.
+- None new.
 
 ## 0.23.1 · Fairbairn saves in a repo (2026-12-25)
 

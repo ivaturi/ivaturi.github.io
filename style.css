@@ -171,7 +171,7 @@ html:not([data-layout=list]) #home:not([hidden]) {
   @media (min-width: 700px) { & .top { padding: .9rem 1.8rem; } }
   @media (max-height: 640px) { & .top { padding: .2rem .9rem; } }
 }
-/* Tiles: the icon of each app with its name under it, low on a phone, where the thumb is. The lines are only read out. */
+/* Tiles: the icon of each app with its name under it, spread down the screen on a phone. The lines are only read out. */
 html[data-layout=tiles] #home:not([hidden]) {
   & #groups { flex: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 10rem)); place-content: center; gap: 2.4rem 2rem; padding: 1rem 1rem 2rem; }
   & li a { display: flex; flex-direction: column; align-items: center; text-align: center; }
@@ -190,11 +190,11 @@ html[data-layout=tiles] #home:not([hidden]) {
   & mark::before { content: none; }
   & li a:active svg { filter: brightness(.92); }
   @media (hover: hover) { & li a:hover svg { filter: brightness(1.07); } }
-  /* On a phone, upright or on its side: about the size of the phone's own icons, four across when upright. A last row that isn't full sits in the middle. */
+  /* On a phone, upright or on its side: about the size of the phone's own icons. Upright, three across, with the rows spread evenly down the screen; on its side, in the middle. A last row that isn't full sits in the middle. */
   @media (max-width: 559px), (max-height: 500px) {
     & h1 { font-size: 1.45rem; }
-    & #groups { display: flex; flex-wrap: wrap; justify-content: center; align-content: end; gap: 1.5rem 0; padding: 1rem .75rem 2rem; }
-    & li { width: 25%; }
+    & #groups { display: flex; flex-wrap: wrap; justify-content: center; align-content: space-evenly; gap: 1.2rem 0; padding: 0 .75rem 1.5rem; }
+    & li { width: calc(100% / 3); }
     & li svg { width: 4rem; margin-bottom: .4rem; padding: .68rem; stroke-width: 1.4px; }
     & b { font-size: .82rem; letter-spacing: -.01em; }
     & :is(small, time, b i) { font-size: .66rem; line-height: 1.4; }
