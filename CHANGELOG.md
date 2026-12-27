@@ -2,6 +2,21 @@
 
 Newest first. Each entry carries the stakeholder summary that also goes in the GitHub Release.
 
+## 0.23.2 · Smaller tiles on the phone (2026-12-27)
+
+**What's new for you**
+
+- Tiles on a phone are about the size of the phone's own icons, with smaller names and times, and stand four across instead of three.
+- A last row that isn't full sits in the middle.
+
+**What we're testing**
+
+- Do the tiles still feel like Duplo, or do they now sit quietly on the screen?
+
+**Known gaps**
+
+- On the narrowest phones a long time, such as "25 minutes ago", takes two lines.
+
 ## 0.23.1 · Fairbairn saves in a repo (2026-12-25)
 
 **What's new for you**
