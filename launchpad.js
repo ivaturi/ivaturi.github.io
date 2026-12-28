@@ -7,6 +7,7 @@
 // The groups in index.html are the starting point. A tagged repository is added to them, or, if it is
 // already there, takes the place its tags say (and its description, when it has one).
 // The dot after a name: green and filled when the app holds a token here, red and hollow when not (see markSynced).
+// An app with nothing to save has none (NO_SYNC in connect.js).
 // After the dot: when you last changed something in the app (see markUpdated).
 // Both sit together in a <small> in the name, which stripes and tiles put under the rest.
 // Stripes and tiles also need an icon and a shade for each app (ICONS, arrange); as a list, neither shows.
@@ -111,6 +112,7 @@
   }
   function markSynced() {
     for (const a of place.querySelectorAll("a")) {
+      if (Connect.NO_SYNC.includes(repoOf(a))) { stateOf(a); continue; }   // empty, so its icon stays level with the others in stripes
       const repo = repoOf(a), own = Connect.OWN_REPOSITORY.includes(repo), on = !!(own && ownToken(repo) || tokenOf(repo));
       let dot = a.querySelector("u");
       if (!dot) {
@@ -223,7 +225,7 @@
     if (asking) { again = true; return; }
     asking = true;
     try {
-      const kept = Connect.away(), repos = [...place.querySelectorAll("a")].map(repoOf).filter(r => !Connect.OWN_REPOSITORY.includes(r)).filter(r => !kept || (kept.back || []).includes(r));
+      const kept = Connect.away(), repos = [...place.querySelectorAll("a")].map(repoOf).filter(r => ![...Connect.OWN_REPOSITORY, ...Connect.NO_SYNC].includes(r)).filter(r => !kept || (kept.back || []).includes(r));
       const left = new Set(repos);
       const own = new Map(repos.filter(tokenOf).map(r => [r, tokenOf(r)]));
       for (const token of new Set(own.values())) {

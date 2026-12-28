@@ -2,12 +2,12 @@
 
 Newest first. Each entry carries the stakeholder summary that also goes in the GitHub Release.
 
-## 0.23.2 · Smaller tiles on the phone (2026-12-27)
+## 0.25.1 · Smaller tiles on the phone (2026-12-28)
 
 **What's new for you**
 
 - Tiles on a phone are about the size of the phone's own icons, with smaller names and times.
-- They are spread evenly down the screen instead of sitting together at the bottom. A last row that isn't full sits in the middle.
+- They are spread evenly down the screen instead of sitting together at the bottom, and all ten apps fit without scrolling. A last row that isn't full sits in the middle.
 
 **What we're testing**
 
@@ -15,7 +15,38 @@ Newest first. Each entry carries the stakeholder summary that also goes in the G
 
 **Known gaps**
 
-- None new.
+- On a small phone, such as an iPhone SE in Safari, the last row is a short scroll away.
+
+## 0.25.0 · Taala (2026-12-28)
+
+**What's new for you**
+
+- Taala is here, in music, after Raaga: keep the beat cycles of Carnatic music by hand, then carry them alone. Its icon is a mridangam.
+- It has nothing to save yet, so it has no dot, and github sync doesn't list or count it.
+
+**What we're testing**
+
+- Do you recognise Taala by its icon alone, in tiles?
+
+**Known gaps**
+
+- With ten apps, the last one sits alone in its row in tiles on the phone.
+
+## 0.24.0 · Raaga (2026-12-27)
+
+**What's new for you**
+
+- Raaga is here, in a new group, music: all about ragas. Its icon is a veena.
+- It has nothing to save yet, so it has no dot, and github sync doesn't list or count it.
+- In stripes on an iPad held sideways, all nine apps fit in one row.
+
+**What we're testing**
+
+- Do you recognise Raaga by its icon alone, in tiles?
+
+**Known gaps**
+
+- With nine apps, the list and stripes are a little taller than a phone's screen, so Raaga is a short scroll away.
 
 ## 0.23.1 · Fairbairn saves in a repo (2026-12-25)
 
