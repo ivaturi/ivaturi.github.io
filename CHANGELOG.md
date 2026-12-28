@@ -2,6 +2,21 @@
 
 Newest first. Each entry carries the stakeholder summary that also goes in the GitHub Release.
 
+## 0.25.0 · Taala (2026-12-28)
+
+**What's new for you**
+
+- Taala is here, in music, after Raaga: keep the beat cycles of Carnatic music by hand, then carry them alone. Its icon is a mridangam.
+- It has nothing to save yet, so it has no dot, and github sync doesn't list or count it.
+
+**What we're testing**
+
+- Do you recognise Taala by its icon alone, in tiles?
+
+**Known gaps**
+
+- With ten apps, the last one sits alone in its row in tiles on the phone.
+
 ## 0.24.0 · Raaga (2026-12-27)
 
 **What's new for you**

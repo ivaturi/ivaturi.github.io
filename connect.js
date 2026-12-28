@@ -11,7 +11,7 @@ const Connect = (() => {
   // All but Rasoi saved in a gist before, and on a device where one hasn't been moved yet it still does.
   const OWN_REPOSITORY = ["rasoi", "fika", "bora", "agora", "flux", "circuits", "fala", "fairbairn"];
   // The apps with nothing to save. The launchpad gives them no dot, and leaves them out of its sync page and its count.
-  const NO_SYNC = ["raaga"];
+  const NO_SYNC = ["raaga", "taala"];
   const get = key => localStorage.getItem(key), parse = text => { try { return JSON.parse(text) || {}; } catch (e) { return {}; } };
   const away = () => { const kept = parse(get(AWAY)); return kept.keys ? kept : null; };
 
