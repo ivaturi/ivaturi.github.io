@@ -2,6 +2,12 @@
 
 Newest first. Each entry carries the stakeholder summary that also goes in the GitHub Release.
 
+## 0.25.2 · A shorter line for Taala (2026-12-29)
+
+**What's new for you**
+
+- The line under Taala is now: all about talas. It matches Raaga's.
+
 ## 0.25.1 · Smaller tiles on the phone (2026-12-29)
 
 **What's new for you**
