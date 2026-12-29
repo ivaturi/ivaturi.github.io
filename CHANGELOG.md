@@ -2,6 +2,21 @@
 
 Newest first. Each entry carries the stakeholder summary that also goes in the GitHub Release.
 
+## 0.25.1 · Smaller tiles on the phone (2026-12-29)
+
+**What's new for you**
+
+- Tiles on a phone are about the size of the phone's own icons, with smaller names and times.
+- They are spread evenly down the screen instead of sitting together at the bottom, and all ten apps fit without scrolling. A last row that isn't full sits in the middle.
+
+**What we're testing**
+
+- Do the tiles still feel like Duplo, or do they now sit quietly on the screen?
+
+**Known gaps**
+
+- On a small phone, such as an iPhone SE in Safari, the last row is a short scroll away.
+
 ## 0.25.0 · Taala (2026-12-28)
 
 **What's new for you**
