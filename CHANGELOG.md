@@ -2,7 +2,7 @@
 
 Newest first. Each entry carries the stakeholder summary that also goes in the GitHub Release.
 
-## 0.25.1 · Smaller tiles on the phone (2026-12-28)
+## 0.25.1 · Smaller tiles on the phone (2026-12-29)
 
 **What's new for you**
 
