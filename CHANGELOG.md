@@ -2,6 +2,21 @@
 
 Newest first. Each entry carries the stakeholder summary that also goes in the GitHub Release.
 
+## 0.26.0 · Varv (2026-12-31)
+
+**What's new for you**
+
+- Varv is here, in a group of its own, running: your plan and your runs, one run at a time. Its icon is a running track.
+- It saves in its own private repository, so connect it in Varv itself, as with Rasoi.
+
+**What we're testing**
+
+- Do you recognise Varv by its icon alone, in tiles?
+
+**Known gaps**
+
+- With eleven apps, tiles on a small phone may need a short scroll.
+
 ## 0.25.2 · A shorter line for Taala (2026-12-29)
 
 **What's new for you**
