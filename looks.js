@@ -58,7 +58,7 @@ window.Looks = (function () {
     rasoi: '<path d="M116 232H396V312A72 72 0 0 1 324 384H188A72 72 0 0 1 116 312ZM116 268H76M396 268H436M206 176C206 150 230 150 230 124M282 176C282 150 306 150 306 124"/>',
     raaga: '<path d="M102 402A77 77 0 1 1 218 298A77 77 0 1 1 102 402ZM197 283L353 143M230 320L386 180M353 143C405 96 463 148 428 185M353 143L386 180M235 249L268 286M274 214L307 251M314 179L347 215M311 247A40 40 0 1 0 364 200M124 349L157 386"/>',
     taala: '<path d="M113 302A44 84 -18 1 1 197 275A44 84 -18 1 1 113 302ZM129 209C182 143 264 138 376 158M181 369C262 391 332 347 410 265M376 158C406 182 421 228 410 265M190 256C237 218 306 204 402 192M203 298C264 300 328 270 412 222"/><ellipse cx="155" cy="289" rx="17" ry="36" transform="rotate(-18 155 289)" style="fill:currentColor;stroke:none"/>',
-    varv: '<path d="M160 248C180 190 226 176 288 184C304 232 340 246 398 228M288 184C262 222 242 252 238 290C306 304 322 334 290 418M238 290C222 352 182 378 104 368"/><path d="M330 116h.01" style="stroke-width:68;vector-effect:none"/>',
+    varv: '<g style="stroke-width:44"><path d="M168 236L212 182H290L336 232H392M286 190L236 286L306 330L280 408M210 342L184 380H112"/><path d="M338 112h.01" style="stroke-width:84"/></g>',   // bold on purpose (Abhi, 2027-01-01); inside the g, the launchpad's fixed line width doesn't reach it
   };
   const GONE = { autumn: "mushroom", bento: "stripes" };   // what took the place of one that has been removed
   const known = kind => id => { const now = Object.hasOwn(GONE, id) ? GONE[id] : id; return Object.hasOwn(CHOICES[kind], now) ? now : null; };

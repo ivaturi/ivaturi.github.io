@@ -6,7 +6,7 @@ Newest first. Each entry carries the stakeholder summary that also goes in the G
 
 **What's new for you**
 
-- Varv's icon is a runner now, in stripes, in tiles and in Varv itself.
+- Varv's icon is a bold runner now, in stripes, in tiles and in Varv itself.
 
 **What we're testing**
 
