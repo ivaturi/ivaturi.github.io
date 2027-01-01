@@ -2,6 +2,20 @@
 
 Newest first. Each entry carries the stakeholder summary that also goes in the GitHub Release.
 
+## 0.26.1 · A runner for Varv (2027-01-01)
+
+**What's new for you**
+
+- Varv's icon is a runner now, in stripes, in tiles and in Varv itself.
+
+**What we're testing**
+
+- Do you recognise Varv by its icon alone, in tiles?
+
+**Known gaps**
+
+- Varv's own pages show it from Varv 0.17.1.
+
 ## 0.26.0 · Varv (2026-12-31)
 
 **What's new for you**
